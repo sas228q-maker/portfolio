@@ -835,3 +835,187 @@ a { color: inherit; text-decoration: none; }
   0%, 100% { opacity: .72; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.06); }
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   ПЕРВЫЙ ЭКРАН НА ВЕСЬ ЭКРАН - фото за текстом, затемнение слева.
+   Приём как у KUKLA: модель справа, левый край уходит в тень,
+   текст читается за счёт градиента и тени букв.
+   ═══════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  padding: 96px 0 90px;
+  overflow: clip;
+}
+
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 76% 26%;
+  filter: saturate(1.06) contrast(1.03);
+}
+.hero-bg::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg,
+      var(--bg) 0%,
+      rgba(11, 9, 16, .96) 26%,
+      rgba(11, 9, 16, .72) 46%,
+      rgba(11, 9, 16, .32) 66%,
+      rgba(11, 9, 16, .06) 100%),
+    linear-gradient(180deg,
+      rgba(11, 9, 16, .82) 0%,
+      rgba(11, 9, 16, .18) 26%,
+      rgba(11, 9, 16, .10) 62%,
+      var(--bg) 100%);
+}
+
+/* неоновое свечение за моделью: мягкое, без жёсткого контура,
+   чтобы не резалось краем экрана */
+.hero-ring {
+  position: absolute;
+  right: 6%;
+  top: 34%;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 46, 136, .34) 0%,
+    rgba(255, 46, 136, .16) 42%,
+    rgba(255, 46, 136, 0) 70%);
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-in { position: relative; z-index: 1; width: 100%; }
+.hero-tx { max-width: 40ch; }
+
+.hero h1 {
+  max-width: none;
+  font-family: var(--disp);
+  font-size: clamp(46px, 6.8vw, 100px);
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, .85), 0 1px 3px rgba(0, 0, 0, .6);
+}
+.hero h1 span, .hero h1 em { color: var(--hot); font-style: normal; }
+
+.hero .kicker { text-shadow: 0 2px 14px rgba(0, 0, 0, .9); }
+.hero-sub {
+  margin-top: 22px;
+  max-width: 40ch;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: #D8D0DA;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .95), 0 1px 2px rgba(0, 0, 0, .8);
+}
+.hero-note { text-shadow: 0 2px 14px rgba(0, 0, 0, .9); }
+
+/* ───────── РАЗДЕЛЫ ПРАЙСА */
+.svc-block { margin-bottom: 58px; }
+.svc-block:last-of-type { margin-bottom: 40px; }
+
+.svc-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 16px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line-2);
+}
+.svc-head .svc-ic { margin: 0; flex: none; }
+.svc-head .svc-ic svg { width: 30px; height: 30px; }
+.svc-head h3 {
+  font-family: var(--disp);
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+.svc-price {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--hot);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pb-t {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--hot); padding-bottom: 12px; border-bottom: 1px solid var(--line-2);
+}
+.pb-t.mt { margin-top: 28px; }
+.pb-ic svg { width: 17px; height: 17px; fill: none; stroke: var(--hot); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ───────── INSTAGRAM В ШАПКЕ */
+.nav .ig {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  border-bottom: 1px solid var(--line-2);
+  transition: border-color .2s ease, transform .25s ease, background-color .2s ease;
+}
+.nav .ig svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.nav .ig:hover {
+  border-color: var(--hot);
+  background: rgba(255, 46, 136, .1);
+  transform: rotate(-8deg) scale(1.08);
+}
+.nav .ig:hover svg { stroke: var(--hot); }
+
+/* ───────── ССЫЛКА «БОЛЬШЕ В INSTAGRAM» */
+.gal-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 56px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--hot);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease, gap .2s ease;
+}
+.gal-more svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .22s ease; }
+.gal-more:hover { border-color: var(--hot); }
+.gal-more:hover svg { transform: translateX(4px); }
+
+@media (max-width: 980px) {
+  .hero { min-height: 0; padding: 72px 0 64px; }
+  .hero-bg::after {
+    background:
+      linear-gradient(180deg,
+        rgba(11, 9, 16, .72) 0%,
+        rgba(11, 9, 16, .82) 42%,
+        rgba(11, 9, 16, .94) 72%,
+        var(--bg) 100%);
+  }
+  .hero-bg img { object-position: 62% 22%; }
+  .hero-ring { right: -6%; top: 18%; width: 380px; height: 380px; filter: blur(22px); }
+  .hero-tx { max-width: none; }
+}
+
+@media (max-width: 620px) {
+  .hero { padding: 56px 0 52px; }
+  .hero h1 { font-size: clamp(40px, 13vw, 58px); }
+  .hero-sub { font-size: 17px; line-height: 1.62; }
+  .hero-note { font-size: 17px; }
+  .svc-head h3 { font-size: 21px; }
+  .pr li span { font-size: 15.5px; }
+  .pr li i { font-size: 16px; }
+  .hero-ring { width: 300px; height: 300px; right: -14%; top: 14%; filter: blur(20px); }
+  .svc-head { flex-wrap: wrap; gap: 10px 12px; }
+  .svc-price { margin-left: 0; width: 100%; }
+  .svc-block { margin-bottom: 44px; }
+  .gal-more { margin-top: 40px; }
+}
