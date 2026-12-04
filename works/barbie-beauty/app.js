@@ -111,6 +111,28 @@
 
   document.querySelectorAll("form[data-form]").forEach(bind);
 
+  // ───────────────────────── выпадающее меню «Послуги»
+  document.querySelectorAll("[data-drop]").forEach(function (drop) {
+    var btn = drop.querySelector(".nav-drop-btn");
+    if (!btn) return;
+    function setOpen(open) {
+      drop.toggleAttribute("data-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(!drop.hasAttribute("data-open"));
+    });
+    document.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setOpen(false);
+    });
+    drop.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { setOpen(false); });
+    });
+  });
+
+
   // появление блоков при прокрутке
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var items = document.querySelectorAll(".rv");

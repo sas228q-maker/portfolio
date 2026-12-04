@@ -4,14 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barbie Beauty - студія краси у Дубні</title>
-<meta name="description" content="Манікюр, педикюр, макіяж, зачіски, брови та вії у Дубні. Ціни, запис через сайт.">
+<meta name="description" content="Манікюр, педикюр, макіяж, зачіски, брови та вії у Дубні. Прайс, запис через сайт.">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0910">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:title" content="Barbie Beauty - студія краси у Дубні">
 <meta property="og:description" content="Манікюр, макіяж, зачіски, брови та вії. Запис через сайт.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,46 +25,137 @@
 
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="#top" aria-label="Barbie Beauty, на початок">
-      <img src="img/mark.jpg" width="44" height="44" alt="">
+    <a class="brand" href="index.html" aria-label="Barbie Beauty, на головну">
+      <img src="img/mark.jpg" width="42" height="42" alt="">
       <span class="brand-tx">Barbie<em>Beauty</em></span>
     </a>
+
     <nav class="nav" aria-label="Основна навігація">
-      <a href="#manicure">Манікюр</a>
-      <a href="#makeup">Макіяж</a>
-      <a href="#brows">Брови</a>
+      <a href="index.html">Головна</a>
+      <div class="nav-drop" data-drop>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">
+          Послуги
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a role="menuitem" href="manicure.html"><b>Манікюр і педикюр</b><span>Гель-лак, нарощення, педикюр</span></a>
+          <a role="menuitem" href="makeup.html"><b>Макіяж і волосся</b><span>Образи, укладки, зачіски</span></a>
+          <a role="menuitem" href="brows.html"><b>Брови, вії, депіляція</b><span>Корекція, фарбування, ламінування</span></a>
+        </div>
+      </div>
+      <a href="#works">Роботи</a>
+      <a href="#book">Записатися</a>
     </nav>
-    <a class="btn btn--ghost btn--sm" href="#book">Записатися</a>
+
+    <a class="btn btn--ghost btn--sm hdr-cta" href="#book">Записатися</a>
   </div>
 </header>
 
-<main id="top">
+<main>
 
   <!-- ─────────────────────────── ПЕРВЫЙ ЭКРАН -->
   <section class="hero">
     <div class="hero-depth" aria-hidden="true"><img src="img/depth.jpg" alt=""></div>
-    <div class="wrap">
-      <p class="kicker rv">Студія краси, Дубно</p>
-      <h1 class="rv">Нігті<br>макіяж<br><span>образи</span></h1>
-      <div class="hero-mark" aria-hidden="true">
-        <span class="hero-mark-line"></span>
-      </div>
-      <div class="hero-row">
-        <div class="hero-tx rv">
-          <p class="hero-sub">Акуратний манікюр, вечірній макіяж, весільна зачіска і доглянуті брови. Усе в одному місці, за попереднім записом.</p>
-          <div class="hero-cta">
-            <a class="btn btn--hot" href="#book">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h2.2c.7 0 1.3.5 1.5 1.2l.7 2.7c.1.6-.1 1.2-.6 1.5l-1.3.9a12 12 0 0 0 5.7 5.7l.9-1.3c.3-.5.9-.7 1.5-.6l2.7.7c.7.2 1.2.8 1.2 1.5v2.2c0 .8-.7 1.5-1.5 1.5A15.5 15.5 0 0 1 4 5.5Z"/></svg>
-              Передзвоніть мені
-            </a>
-            <a class="btn btn--ghost" href="#services">Дивитись ціни</a>
-          </div>
-          <p class="hero-note">Ціни - <b>від 50 ₴</b></p>
+    <div class="wrap hero-in">
+      <div class="hero-tx">
+        <p class="kicker rv">Студія краси, Дубно</p>
+        <h1 class="rv">Нігті<br>макіяж<br><span>образи</span></h1>
+        <p class="hero-sub rv">Акуратний манікюр, вечірній макіяж, весільна зачіска і доглянуті брови. Усе в одному місці, за попереднім записом.</p>
+        <div class="hero-cta rv">
+          <a class="btn btn--hot" href="#book">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h2.2c.7 0 1.3.5 1.5 1.2l.7 2.7c.1.6-.1 1.2-.6 1.5l-1.3.9a12 12 0 0 0 5.7 5.7l.9-1.3c.3-.5.9-.7 1.5-.6l2.7.7c.7.2 1.2.8 1.2 1.5v2.2c0 .8-.7 1.5-1.5 1.5A15.5 15.5 0 0 1 4 5.5Z"/></svg>
+            Передзвоніть мені
+          </a>
+          <a class="btn btn--ghost" href="#services">Дивитись ціни</a>
         </div>
+        <p class="hero-note rv">Ціни - <b>від 50 ₴</b></p>
+      </div>
+
+      <div class="hero-ph rv">
+        <div class="hero-halo" aria-hidden="true"></div>
+        <img src="img/hero.jpg" width="760" height="950" alt="Образ у студії Barbie Beauty" fetchpriority="high" decoding="async">
+        <span class="hero-badge">З 2019 року</span>
       </div>
     </div>
   </section>
 
+  <!-- ─────────────────────────── ПРЕИМУЩЕСТВА -->
+  <section class="adv">
+    <div class="wrap adv-in">
+      <div class="adv-i rv">
+        <span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span>
+        <b>Один майстер на весь образ</b>
+        <span>Не треба їздити по місту - нігті, макіяж і волосся в одному кабінеті</span>
+      </div>
+      <div class="adv-i rv">
+        <span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <b>Стерильні інструменти</b>
+        <span>Обробка після кожного клієнта, одноразові матеріали</span>
+      </div>
+      <div class="adv-i rv">
+        <span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
+        <b>Запис без дзвінків</b>
+        <span>Залиште номер на сайті - передзвонимо і підберемо час</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── УСЛУГИ -->
+  <section class="svc" id="services">
+    <div class="wrap">
+      <div class="svc-hd rv">
+        <h2>Послуги</h2>
+        <p>Три напрямки. Натисніть, щоб побачити повний прайс</p>
+      </div>
+
+      <div class="svc-grid">
+        <a class="svc-card rv" href="manicure.html">
+          <span class="svc-num">01</span>
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8.5" y="2.5" width="7" height="4.5" rx="1.2"/>
+              <path d="M7 10h10l-1 9.3a2 2 0 0 1-2 1.7h-4a2 2 0 0 1-2-1.7L7 10Z"/>
+              <path d="M9.2 7h5.6"/>
+            </svg>
+          </span>
+          <b>Манікюр і педикюр</b>
+          <span class="svc-sub">Гель-лак, нарощення, апаратний педикюр</span>
+          <span class="svc-from">від 350 ₴</span>
+          <span class="svc-go">Дивитись прайс <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="svc-card rv" href="makeup.html">
+          <span class="svc-num">02</span>
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="11.5" width="6" height="9" rx="1.2"/>
+              <path d="M9.4 11.5V7.2L14.6 4v7.5"/>
+              <path d="M9.4 15h5.2"/>
+            </svg>
+          </span>
+          <b>Макіяж і волосся</b>
+          <span class="svc-sub">Весілля, випускний, укладки, локони</span>
+          <span class="svc-from">від 800 ₴</span>
+          <span class="svc-go">Дивитись прайс <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="svc-card rv" href="brows.html">
+          <span class="svc-num">03</span>
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 13.5s3.6-5.2 9.5-5.2 9.5 5.2 9.5 5.2-3.6 5.2-9.5 5.2-9.5-5.2-9.5-5.2Z"/>
+              <circle cx="12" cy="13.5" r="2.3"/>
+              <path d="M5.5 7.2 6.8 8.8M12 5.3v1.8M18.5 7.2 17.2 8.8"/>
+            </svg>
+          </span>
+          <b>Брови, вії, депіляція</b>
+          <span class="svc-sub">Корекція, фарбування, ламінування</span>
+          <span class="svc-from">від 50 ₴</span>
+          <span class="svc-go">Дивитись прайс <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- ─────────────────────────── РАБОТИ -->
   <section class="gal" id="works">
@@ -69,166 +165,26 @@
         <p>Манікюр, макіяж, брови - те, що робимо щодня</p>
       </div>
       <div class="gal-strip">
-        <figure class="rv"><img src="img/gal-1.jpg" width="720" height="900" loading="lazy" alt="Макіяж: робота візажиста"></figure>
-        <figure class="rv"><img src="img/gal-2.jpg" width="720" height="900" loading="lazy" alt="Макіяж очей і брови"></figure>
-        <figure class="rv"><img src="img/gal-3.jpg" width="720" height="900" loading="lazy" alt="Нюдовий манікюр"></figure>
-        <figure class="rv"><img src="img/gal-4.jpg" width="720" height="900" loading="lazy" alt="Манікюр у процесі"></figure>
-        <figure class="rv"><img src="img/gal-5.jpg" width="720" height="900" loading="lazy" alt="Догляд за обличчям"></figure>
-        <figure class="rv"><img src="img/gal-6.jpg" width="720" height="900" loading="lazy" alt="Догляд обличчя у салоні"></figure>
+        <figure class="rv"><img src="img/gal-1.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Макіяж: робота візажиста"></figure>
+        <figure class="rv"><img src="img/gal-2.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Макіяж очей і брови"></figure>
+        <figure class="rv"><img src="img/gal-3.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Нюдовий манікюр"></figure>
+        <figure class="rv"><img src="img/gal-4.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Манікюр у процесі"></figure>
+        <figure class="rv"><img src="img/gal-5.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Догляд за обличчям"></figure>
+        <figure class="rv"><img src="img/gal-6.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Догляд обличчя у салоні"></figure>
       </div>
       <p class="gal-note">Фото - приклад. Тут будуть ваші роботи.</p>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────── ПРЕИМУЩЕСТВА -->
-  <section class="adv">
-    <div class="wrap adv-in">
-      <div class="adv-i rv">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
-        <b>Один майстер на весь образ</b>
-        <span>Не треба їздити по місту - нігті, макіяж і волосся в одному кабінеті</span>
-      </div>
-      <div class="adv-i rv">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        <b>Стерильні інструменти</b>
-        <span>Обробка після кожного клієнта, одноразові матеріали</span>
-      </div>
-      <div class="adv-i rv">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-        <b>Запис без дзвінків</b>
-        <span>Залиште номер на сайті - передзвонимо і підберемо час</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────── ПРАЙС: МАНІКЮР -->
-  <section class="menu" id="services">
-    <div class="wrap">
-      <div class="menu-hd rv">
-        <h2 id="manicure">Манікюр і педикюр</h2>
-        <p>Гель-лак, нарощення, апаратний педикюр. Ціна залежить від довжини.</p>
-      </div>
-      <div class="price-grid">
-        <div class="price-col rv">
-          <h3>Манікюр</h3>
-          <ul class="pr">
-            <li><span>Корекція гель-лак</span><i>600</i></li>
-            <li><span>Покриття гель, S (1-2)</span><i>700</i></li>
-            <li><span>Покриття гель, M (3-4)</span><i>800</i></li>
-            <li><span>Покриття гель, L (5+)</span><i>1000</i></li>
-            <li><span>Нарощення, S (1-2)</span><i>800</i></li>
-            <li><span>Нарощення, M (3-4)</span><i>900</i></li>
-            <li><span>Нарощення, L (5+)</span><i>1050</i></li>
-          </ul>
-        </div>
-        <div class="price-col rv">
-          <h3>Педикюр</h3>
-          <ul class="pr">
-            <li><span>Повний педикюр, без покриття</span><i>600</i></li>
-            <li><span>Повний педикюр + покриття</span><i>800</i></li>
-            <li><span>Гігієна, пальчики + покриття</span><i>550</i></li>
-            <li><span>Гігієна, пальчики без покриття</span><i>350</i></li>
-          </ul>
-          <h3 class="mt">Додатково</h3>
-          <ul class="pr">
-            <li><span>Дизайн, 1 нігтик</span><i>60</i></li>
-            <li><span>Обробка оніхолізису</span><i>100</i></li>
-            <li><span>Для чоловіків</span><i>150</i></li>
-          </ul>
-        </div>
-      </div>
-      <a class="btn btn--hot btn--wide" href="#book">Записатися на манікюр</a>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────── ПРАЙС: МАКИЯЖ -->
-  <section class="menu menu--alt" id="makeup">
-    <div class="wrap">
-      <div class="menu-hd rv">
-        <h2>Макіяж і волосся</h2>
-        <p>Вечірній і весільний образ, укладки, локони, зачіски.</p>
-      </div>
-      <div class="price-grid">
-        <div class="price-col rv">
-          <h3>Образ</h3>
-          <ul class="pr">
-            <li><span>Весільний, макіяж + зачіска</span><i>2500</i></li>
-            <li><span>Випускний, макіяж + зачіска</span><i>2500</i></li>
-            <li><span>Великі церковні свята</span><i>2500</i></li>
-          </ul>
-          <h3 class="mt">Макіяж</h3>
-          <ul class="pr">
-            <li><span>Нюд</span><i>1000</i></li>
-            <li><span>Інстаграм, яскравий</span><i>1000</i></li>
-            <li><span>Вечірній</span><i>1000</i></li>
-          </ul>
-        </div>
-        <div class="price-col rv">
-          <h3>Волосся</h3>
-          <ul class="pr">
-            <li><span>Укладка браш, з миттям</span><i>800</i></li>
-            <li><span>Локони, голлівудська хвиля</span><i>1000</i></li>
-            <li><span>Напівзібрана зачіска</span><i>1000</i></li>
-            <li><span>Пучок, ракушка, хвіст + елемент</span><i>1000</i></li>
-          </ul>
-          <p class="price-note">Усі стайлери, невидимки та шпильки - свої. Купувати нічого не треба, окрім ваших аксесуарів.</p>
-        </div>
-      </div>
-      <a class="btn btn--hot btn--wide" href="#book">Записатися на образ</a>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────── ПРАЙС: БРОВИ -->
-  <section class="menu" id="brows">
-    <div class="wrap">
-      <div class="menu-hd rv">
-        <h2>Брови, вії, депіляція</h2>
-        <p>Корекція форми, фарбування, ламінування.</p>
-      </div>
-      <div class="price-grid">
-        <div class="price-col rv">
-          <h3>Брови</h3>
-          <ul class="pr">
-            <li><span>Фарбування + корекція форми</span><i>400</i></li>
-            <li><span>Корекція форми</span><i>300</i></li>
-            <li><span>Ламінування</span><i>450</i></li>
-            <li><span>Ламінування + фарбування</span><i>600</i></li>
-          </ul>
-          <h3 class="mt">Вії</h3>
-          <ul class="pr">
-            <li><span>Фарбування вій</span><i>150</i></li>
-            <li><span>Ламінування вій</span><i>600</i></li>
-          </ul>
-        </div>
-        <div class="price-col rv">
-          <h3>Депіляція</h3>
-          <ul class="pr">
-            <li><span>Обличчя</span><i>150</i></li>
-            <li><span>Вушка</span><i>70</i></li>
-            <li><span>Ніс</span><i>50</i></li>
-            <li><span>Шия</span><i>100</i></li>
-            <li><span>Вусики</span><i>100</i></li>
-          </ul>
-          <h3 class="mt">Комплекс</h3>
-          <ul class="pr">
-            <li><span>Вії або брови + фарбування</span><i>1100</i></li>
-          </ul>
-        </div>
-      </div>
-      <a class="btn btn--hot btn--wide" href="#book">Записатися</a>
     </div>
   </section>
 
   <!-- ─────────────────────────── ЗАЯВКИ -->
   <section class="book" id="book">
     <div class="wrap">
-      <div class="book-hd">
+      <div class="book-hd rv">
         <h2>Записатися</h2>
-        <p>Оберіть зручний спосіб - заявка прийде майстру в Telegram, і він звʼяжеться з вами.</p>
+        <p>Оберіть зручний спосіб - заявка прийде майстру в Telegram</p>
       </div>
 
       <div class="book-grid">
-        <!-- 1. передзвонити -->
         <form class="card rv" data-form="callback" novalidate>
           <h3>Передзвоніть мені</h3>
           <p class="card-sub">Залиште номер - зателефонуємо і підберемо час</p>
@@ -245,7 +201,6 @@
           <p class="frm-note" role="status" aria-live="polite"></p>
         </form>
 
-        <!-- 2. записатися -->
         <form class="card rv" data-form="booking" novalidate>
           <h3>Записатися</h3>
           <p class="card-sub">Напишіть, коли вам зручно - підтвердимо час</p>
@@ -287,15 +242,12 @@
         </form>
       </div>
 
-      <div class="book-call">
+      <div class="book-call rv">
         <span>Або телефоном</span>
         <a href="tel:+380632012055">+380 63 201 20 55</a>
       </div>
     </div>
   </section>
-
-</main>
-
 
   <!-- ─────────────────────────── УМОВИ -->
   <section class="legal" id="legal">
@@ -317,6 +269,8 @@
       </div>
     </div>
   </section>
+
+</main>
 
 <footer class="ftr">
   <div class="wrap ftr-in">
