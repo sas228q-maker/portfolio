@@ -164,6 +164,45 @@
     });
   }
 
+  // ───────────────────────── СЛАЙДЕР ВІДГУКІВ (ПК-повзунок + моб. стрілки)
+  var revGrid = document.getElementById("rev-grid");
+  var revRange = document.getElementById("rev-range");
+  var revPrev = document.querySelector(".rev-arrow--prev");
+  var revNext = document.querySelector(".rev-arrow--next");
+
+  if (revGrid) {
+    function syncRevControls() {
+      var max = revGrid.scrollWidth - revGrid.clientWidth;
+      var cur = revGrid.scrollLeft;
+      if (revPrev) revPrev.hidden = cur <= 4;
+      if (revNext) revNext.hidden = max <= 4 || cur >= max - 4;
+      if (revRange && max > 0) {
+        revRange.value = Math.round((cur / max) * 100);
+      }
+    }
+
+    revGrid.addEventListener("scroll", syncRevControls, { passive: true });
+    window.addEventListener("resize", syncRevControls);
+    syncRevControls();
+
+    if (revRange) {
+      revRange.addEventListener("input", function () {
+        var max = revGrid.scrollWidth - revGrid.clientWidth;
+        revGrid.scrollTo({ left: (Number(revRange.value) / 100) * max, behavior: "auto" });
+      });
+    }
+    if (revPrev) {
+      revPrev.addEventListener("click", function () {
+        revGrid.scrollBy({ left: -Math.round(revGrid.clientWidth * 0.85), behavior: "smooth" });
+      });
+    }
+    if (revNext) {
+      revNext.addEventListener("click", function () {
+        revGrid.scrollBy({ left: Math.round(revGrid.clientWidth * 0.85), behavior: "smooth" });
+      });
+    }
+  }
+
   // ───────────────────────── ВІДПРАВКА ЗАЯВОК У TELEGRAM
   function field(form, name) {
     var el = form.querySelector('[name="' + name + '"]');

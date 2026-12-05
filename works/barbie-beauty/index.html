@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-mob.jpg?v=4" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero.jpg?v=4" media="(min-width: 721px)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -96,7 +96,7 @@
     <div class="wrap hero-in">
       <div class="hero-tx">
         <p class="kicker rv">Студія краси · Дубно</p>
-        <h1 class="rv">Краса з<br><span>характером</span></h1>
+        <h1 class="rv">Всі послуги<br><span>краси</span></h1>
         <p class="hero-sub rv">Манікюр, макіяж, зачіски, брови та вії. Робота в 6 рук в одному просторі — щоб усе встигнути за один візит.</p>
 
         <div class="hero-meta rv">
@@ -362,27 +362,27 @@
 
       <div class="gal-strip" id="gal-strip">
         <figure class="gal-card rv" data-caption="Перлинний рожевий манікюр мигдалеподібної форми">
-          <img src="img/gal-5.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Перлинний рожевий манікюр мигдалеподібної форми">
+          <img src="img/gal-5.jpg?v=5" width="896" height="1120" loading="lazy" decoding="async" alt="Перлинний рожевий манікюр мигдалеподібної форми">
           <figcaption><span>01</span>Манікюр</figcaption>
         </figure>
         <figure class="gal-card rv" data-caption="Вечірній макіяж та голлівудська хвиля">
-          <img src="img/gal-4.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Вечірній макіяж та локони">
+          <img src="img/gal-4.jpg?v=5" width="896" height="1120" loading="lazy" decoding="async" alt="Вечірній макіяж та локони">
           <figcaption><span>02</span>Макіяж і волосся</figcaption>
         </figure>
         <figure class="gal-card rv" data-caption="Ламінування та архітектура брів">
-          <img src="img/gal-3.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Ламінування брів і вій">
+          <img src="img/gal-3.jpg?v=5" width="896" height="1120" loading="lazy" decoding="async" alt="Ламінування брів і вій">
           <figcaption><span>03</span>Брови і вії</figcaption>
         </figure>
-        <figure class="gal-card rv" data-caption="Святковий образ у неоновому світлі студії">
-          <img src="img/gal-6.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Святковий макіяж та укладка у неоновому світлі">
+        <figure class="gal-card rv" data-caption="Святковий образ у студії Barbie Beauty">
+          <img src="img/gal-6.jpg?v=5" width="760" height="950" loading="lazy" decoding="async" alt="Святковий макіяж та укладка у студії Barbie Beauty">
           <figcaption><span>04</span>Святковий образ</figcaption>
         </figure>
         <figure class="gal-card rv" data-caption="Нюдовий квадрат з мінімалістичним дизайном">
-          <img src="img/gal-1.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Нюдовий манікюр квадратної форми">
+          <img src="img/gal-1.jpg?v=5" width="760" height="950" loading="lazy" decoding="async" alt="Нюдовий манікюр квадратної форми">
           <figcaption><span>05</span>Гель-лак</figcaption>
         </figure>
-        <figure class="gal-card rv" data-caption="Вечірня укладка та глянцевий макіяж">
-          <img src="img/gal-2.jpg?v=4" width="614" height="768" loading="lazy" decoding="async" alt="Вечірня укладка та глянцевий макіяж">
+        <figure class="gal-card rv" data-caption="Чорний глянцевий манікюр">
+          <img src="img/gal-2.jpg?v=5" width="760" height="950" loading="lazy" decoding="async" alt="Чорний глянцевий манікюр">
           <figcaption><span>06</span>Глянець</figcaption>
         </figure>
       </div>
@@ -417,7 +417,11 @@
         </a>
       </div>
 
-      <div class="rev-grid">
+      <div class="rev-wrap">
+        <button class="rev-arrow rev-arrow--prev" type="button" aria-label="Попередній відгук" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="rev-grid" id="rev-grid">
         <article class="rev-card rv">
           <div class="rev-top">
             <span class="rev-av" aria-hidden="true">О</span>
@@ -505,6 +509,13 @@
           </div>
           <p>«Місце — просто дівочий рай, продумана кожна деталь інтерʼєру. Анастасія — профі своєї справи, не раз робила тут манікюр, зачіски та макіяж.»</p>
         </article>
+        </div>
+        <button class="rev-arrow rev-arrow--next" type="button" aria-label="Наступний відгук">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="rev-slider-bar">
+        <input class="rev-range" id="rev-range" type="range" min="0" max="100" value="0" aria-label="Гортати відгуки">
       </div>
     </div>
   </section>
@@ -563,7 +574,7 @@
 
         <div class="book-panel rv">
           <div class="book-switch" role="tablist" aria-label="Спосіб запису">
-            <button class="book-sw is-active" type="button" role="tab" aria-selected="true" data-mode="callback">Передзвоніть</button>
+            <button class="book-sw is-active" type="button" role="tab" aria-selected="true" data-mode="callback">Передзвоніть мені</button>
             <button class="book-sw" type="button" role="tab" aria-selected="false" data-mode="booking">Записатися</button>
           </div>
 
@@ -672,6 +683,6 @@
 </div>
 
 <script src="lead-config.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
