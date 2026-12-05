@@ -189,6 +189,7 @@ svg {
   background: rgba(11, 9, 16, .94);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
+  transform: translateZ(0);
 }
 .hdr-in {
   display: flex;
