@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-mob.jpg?v=4" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero.jpg?v=4" media="(min-width: 721px)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -59,11 +59,26 @@
 </header>
 
 <div class="drawer" id="mob-drawer" hidden>
-  <div class="drawer-in wrap">
-    <div class="drawer-top">
-      <span class="sec-kicker">Меню</span>
-      <button class="drawer-close" type="button" aria-label="Закрити меню">×</button>
+  <div class="drawer-hdr">
+    <div class="wrap hdr-in">
+      <a class="brand" href="#top" aria-label="Barbie Beauty, на початок">
+        <img src="img/mark.jpg" width="44" height="44" alt="">
+        <span class="brand-tx">Barbie<em>Beauty</em></span>
+      </a>
+      <div class="hdr-actions">
+        <a class="icon-btn" href="https://www.instagram.com/barbie_beauty_dubno/" target="_blank" rel="noopener" aria-label="Instagram студії">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a class="btn btn--hot btn--sm hdr-cta" href="#book" data-book-tab="booking">Записатися</a>
+        <button class="drawer-close" type="button" aria-label="Закрити меню">×</button>
+      </div>
     </div>
+  </div>
+  <div class="drawer-in wrap">
     <nav class="drawer-nav" aria-label="Мобільне меню">
       <a href="#services">Послуги та прайс</a>
       <a href="#works">Портфоліо робіт</a>
@@ -378,7 +393,7 @@
           <figcaption><span>03</span>Брови і вії</figcaption>
         </figure>
         <figure class="gal-card rv" data-caption="Святковий образ у студії Barbie Beauty">
-          <img src="img/gal-6.jpg?v=7" width="485" height="606" loading="lazy" decoding="async" alt="Святковий макіяж та укладка у студії Barbie Beauty">
+          <img src="img/gal-6.jpg?v=8" width="760" height="950" loading="lazy" decoding="async" alt="Святковий макіяж та укладка у студії Barbie Beauty">
           <figcaption><span>04</span>Святковий образ</figcaption>
         </figure>
         <figure class="gal-card rv" data-caption="Чорний френч з блиском і сердечками">
@@ -434,57 +449,13 @@
         <div class="rev-grid" id="rev-grid">
         <article class="rev-card rv">
           <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">Д</span>
+            <span class="rev-av" aria-hidden="true">О</span>
             <div>
-              <b>Дарина Мусійчук</b>
-              <span>рік тому · Google</span>
+              <b>Олександра Самчук</b>
+              <span>3 тижні тому · Google</span>
             </div>
           </div>
-          <p>«Затишна атмосфера, уважні майстри та чудовий сервіс. Кожна процедура виконується акуратно та професійно. Завжди виходжу з чудовим настроєм і красивим результатом. Рекомендую всім!»</p>
-        </article>
-
-        <article class="rev-card rv">
-          <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">К</span>
-            <div>
-              <b>Каріна Тимощук</b>
-              <span>8 місяців тому · Google</span>
-            </div>
-          </div>
-          <p>«Мені дуже сподобалося відвідування цього салону. Атмосфера приємна і затишна, персонал привітний та уважний. Майстер зробив свою роботу акуратно і професійно, результатом я повністю задоволена. Обов’язково прийду ще раз і буду рекомендувати цей салон іншим»</p>
-        </article>
-
-        <article class="rev-card rv">
-          <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">A</span>
-            <div>
-              <b>Ania Jarkewycz</b>
-              <span>7 місяців тому · Google</span>
-            </div>
-          </div>
-          <p>«Чудовий салон з професійним майстрами. Раджу всім хто шукає собі майстрів з "beauty сфери" завітати в Barbie beauty.»</p>
-        </article>
-
-        <article class="rev-card rv">
-          <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">J</span>
-            <div>
-              <b>Julia Samantsova</b>
-              <span>рік тому · Google</span>
-            </div>
-          </div>
-          <p>«Майстрині свою роботу знають і роблять її чудово. Приємна та затишна атмосфера. Мої рекомендації!»</p>
-        </article>
-
-        <article class="rev-card rv">
-          <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">Н</span>
-            <div>
-              <b>Ніна Котульська</b>
-              <span>11 місяців тому · Google</span>
-            </div>
-          </div>
-          <p>«Прекрасна робота приємні люди неперевершені нігті»</p>
+          <p>«Хочу залишити найщиріший відгук і подякувати салону за чудове обслуговування! Дуже приємна атмосфера, затишок, привітний персонал і професійний підхід до кожного клієнта. З перших хвилин відчувається турбота, уважність та бажання зробити все якнайкраще. Майстри справжні професіонали своєї справи, уважно прислухаються до побажань, враховують усі деталі та виконують роботу з любовʼю. Залишилася неймовірно задоволена результатом! Усе було на найвищому рівні — від спілкування до кінцевого результату. Однозначно рекомендую!»</p>
         </article>
 
         <article class="rev-card rv">
@@ -500,24 +471,13 @@
 
         <article class="rev-card rv">
           <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">І</span>
+            <span class="rev-av" aria-hidden="true">В</span>
             <div>
-              <b>Ірина Голобородько</b>
-              <span>3 роки тому · Google</span>
+              <b>Вікторія Малюта</b>
+              <span>4 місяці тому · Google</span>
             </div>
           </div>
-          <p>«Місце просто дівочий рай, настільки продумана кожна деталька інтерʼєру це щось неймовірне. Анастасія профі своєї справи, не раз користувалася її послугами, манікюр, зачіски, стрижки , макіяж — постійний клієнт незалежно від місця розташування»</p>
-        </article>
-
-        <article class="rev-card rv">
-          <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">Н</span>
-            <div>
-              <b>Наталія Хміль</b>
-              <span>3 роки тому · Google</span>
-            </div>
-          </div>
-          <p>«Все супер, робила макіяж і зачіску трималось чудово, красиво, якісно. Всім рекомендую»</p>
+          <p>«Неодноразово робила у милої та найкращої власниці студії: макіяж та зачіску. І кожен раз, я дуже тішусь та отримую саме задоволення від результату. Яка б подія чи свято не було, я знаю, що можу довіритись лише Анастасії та дівчаткам, які працюють у студії, адже манікюр вони теж роблять швидко, акуратно, ніжно та дуже професійно. Атмосфера у студії - чудова. Хочеться приходити сюди знову і знову»</p>
         </article>
 
         <article class="rev-card rv">
@@ -529,6 +489,61 @@
             </div>
           </div>
           <p>«Доброго дня! Думаю час залишити відгук. Як зачіска так і макіяж, суперово витримали цю пекельну спеку, дуже дякую вам дівчатка що зробили цей день ще особливішим, у вас золоті ручки»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">A</span>
+            <div>
+              <b>Ania Jarkewycz</b>
+              <span>7 місяців тому · Google</span>
+            </div>
+          </div>
+          <p>«Чудовий салон з професійним майстрами. Раджу всім хто шукає собі майстрів з "beauty сфери" завітати в Barbie beauty.»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">К</span>
+            <div>
+              <b>Каріна Тимощук</b>
+              <span>8 місяців тому · Google</span>
+            </div>
+          </div>
+          <p>«Мені дуже сподобалося відвідування цього салону. Атмосфера приємна і затишна, персонал привітний та уважний. Майстер зробив свою роботу акуратно і професійно, результатом я повністю задоволена. Обов’язково прийду ще раз і буду рекомендувати цей салон іншим»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">Н</span>
+            <div>
+              <b>Ніна Котульська</b>
+              <span>11 місяців тому · Google</span>
+            </div>
+          </div>
+          <p>«Прекрасна робота приємні люди неперевершені нігті»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">Д</span>
+            <div>
+              <b>Дарина Мусійчук</b>
+              <span>рік тому · Google</span>
+            </div>
+          </div>
+          <p>«Затишна атмосфера, уважні майстри та чудовий сервіс. Кожна процедура виконується акуратно та професійно. Завжди виходжу з чудовим настроєм і красивим результатом. Рекомендую всім!»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">J</span>
+            <div>
+              <b>Julia Samantsova</b>
+              <span>рік тому · Google</span>
+            </div>
+          </div>
+          <p>«Майстрині свою роботу знають і роблять її чудово. Приємна та затишна атмосфера. Мої рекомендації!»</p>
         </article>
         </div>
         <button class="rev-arrow rev-arrow--next" type="button" aria-label="Наступні відгуки">
@@ -701,6 +716,6 @@
 </div>
 
 <script src="lead-config.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

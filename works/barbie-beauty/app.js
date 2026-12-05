@@ -4,7 +4,9 @@
 
   var cfg = window.SH_LEAD || {};
   var COOLDOWN = 60 * 1000;
+  var LS_KEY = "bb_last_send";
   var lastSend = 0;
+  try { lastSend = Number(localStorage.getItem(LS_KEY) || 0); } catch (e) {}
 
   // ───────────────────────── ПРОГРЕС ПРОКРУТКИ
   function updateScrollBar() {
@@ -16,18 +18,30 @@
   window.addEventListener("scroll", updateScrollBar, { passive: true });
   updateScrollBar();
 
-  // ───────────────────────── МОБІЛЬНЕ МЕНЮ
+  // ───────────────────────── МОБІЛЬНЕ МЕНЮ (з анімацією відкриття й закриття)
   var burger = document.querySelector(".burger");
   var drawer = document.getElementById("mob-drawer");
   var drawerClose = drawer ? drawer.querySelector(".drawer-close") : null;
+  var closeTimer = null;
+
   function setDrawer(open) {
     if (!burger || !drawer) return;
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-    drawer.hidden = !open;
+    if (open) {
+      drawer.classList.remove("is-closing");
+      drawer.hidden = false;
+    } else if (!drawer.hidden) {
+      drawer.classList.add("is-closing");
+      closeTimer = setTimeout(function () {
+        drawer.hidden = true;
+        drawer.classList.remove("is-closing");
+      }, 210);
+    }
   }
   if (burger && drawer) {
     burger.addEventListener("click", function () {
-      setDrawer(drawer.hidden);
+      setDrawer(drawer.hidden || drawer.classList.contains("is-closing"));
     });
     if (drawerClose) {
       drawerClose.addEventListener("click", function () { setDrawer(false); });
@@ -225,7 +239,7 @@
   // ───────────────────────── ВІДПРАВКА ЗАЯВОК У TELEGRAM
   function field(form, name) {
     var el = form.querySelector('[name="' + name + '"]');
-    return el && el.value ? el.value.trim() : "";
+    return el && el.value ? el.value.trim().slice(0, 120) : "";
   }
 
   function prettyDate(iso) {
@@ -312,6 +326,7 @@
         if (btn) { btn.disabled = false; btn.textContent = label; }
         if (ok) {
           lastSend = Date.now();
+          try { localStorage.setItem(LS_KEY, String(lastSend)); } catch (e) {}
           setNote(form, "Дякуємо! Заявку надіслано, звʼяжемось найближчим часом", true);
           form.reset();
         } else {
