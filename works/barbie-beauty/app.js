@@ -356,8 +356,6 @@
       lines.push("Дата: " + (prettyDate(field(form, "date")) || "-"));
       lines.push("Час: " + (field(form, "time") || "-"));
     }
-    lines.push("");
-    lines.push("Сайт: Barbie Beauty");
     return lines.join("\n");
   }
 

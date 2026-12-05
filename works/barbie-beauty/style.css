@@ -936,6 +936,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .rev-grid {
   display: flex;
+  align-items: flex-start;
   gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
