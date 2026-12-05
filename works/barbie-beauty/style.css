@@ -1269,6 +1269,101 @@ a.contact-item:hover {
   gap: 10px;
 }
 
+/* Кастомні дропдауни у стилі сайту */
+.cselect { position: relative; }
+.cselect-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(11, 9, 16, .88);
+  color: var(--ink);
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.cselect-btn.is-placeholder .cselect-val { color: var(--ink-3); }
+.cselect-btn:hover { border-color: var(--line-2); }
+.cselect-btn[aria-expanded="true"] {
+  border-color: var(--hot);
+  box-shadow: 0 0 0 3px rgba(255, 46, 136, .18);
+}
+.cselect-val {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cselect-price {
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hot-2);
+  font-variant-numeric: tabular-nums;
+}
+.cselect-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--hot-2);
+  flex: none;
+  transition: transform .22s var(--ease);
+}
+.cselect-btn[aria-expanded="true"] .cselect-chev { transform: rotate(180deg); }
+
+.cselect-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  list-style: none;
+  padding: 6px;
+  border-radius: 14px;
+  background: #14101D;
+  border: 1px solid rgba(255, 46, 136, .35);
+  box-shadow: 0 22px 50px -10px rgba(0, 0, 0, .9), 0 0 24px -8px rgba(255, 46, 136, .35);
+  max-height: 250px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: dropIn .18s var(--ease) both;
+}
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.cselect-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.cselect-opt:hover { background: rgba(255, 46, 136, .12); }
+.cselect-opt.is-selected {
+  background: rgba(255, 46, 136, .18);
+  color: var(--hot-2);
+  font-weight: 700;
+}
+.cselect-opt i {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hot-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .hp {
   position: absolute;
   left: -9999px;

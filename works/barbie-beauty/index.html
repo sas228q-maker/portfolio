@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-mob.jpg?v=4" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero.jpg?v=4" media="(min-width: 721px)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -463,6 +463,17 @@
 
         <article class="rev-card rv">
           <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">О</span>
+            <div>
+              <b>Оксана Галуха</b>
+              <span>5 місяців тому · Google</span>
+            </div>
+          </div>
+          <p>«Хочу щиро подякувати за неймовірну роботу! Я в захваті від свого образу! Зачіска вийшла саме такою, як я мріяла: красиві локони, обʼєм і кожна деталь продумана до дрібниць. Макіяж дуже ніжний, гармонійний та водночас святковий, чудово підкреслив риси обличчя і виглядав бездоганно. Особливо сподобалося уважне ставлення, професійний підхід та приємна атмосфера під час роботи. Майстер врахувала всі мої побажання і допомогла створити образ, у якому я почувалася впевненою, красивою та особливою. Отримала дуже багато компліментів від рідних і друзів, а це найкращий показник чудової роботи. Щиро рекомендую всім, хто шукає справжнього професіонала своєї справи. Дякую за вашу працю, талант, терпіння та любов до своєї роботи! Бажаю вам багато вдячних клієнтів, натхнення та успіхів. Обовʼязково звертатимусь ще!»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
             <span class="rev-av" aria-hidden="true">М</span>
             <div>
               <b>Марина Король</b>
@@ -474,13 +485,13 @@
 
         <article class="rev-card rv">
           <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">A</span>
+            <span class="rev-av" aria-hidden="true">I</span>
             <div>
-              <b>Ania Jarkewycz</b>
+              <b>Irynka Biliak</b>
               <span>7 місяців тому · Google</span>
             </div>
           </div>
-          <p>«Чудовий салон з професійним майстрами. Раджу всім хто шукає собі майстрів з "beauty сфери" завітати в Barbie beauty.»</p>
+          <p>«Робила макіяж і зачіску — і, чесно, кожного разу результат перевищує очікування. Все настільки акуратно, стильно і зі смаком, що ти просто дивишся в дзеркало і не хочеш йти. Окремий кайф — це атмосфера. Тебе не просто “обслуговують”, а реально відчувають і ми навіть пили чай і їли бутерброди. Настя — майстер своєї справи. Дякую за красу і настрій»</p>
         </article>
 
         <article class="rev-card rv">
@@ -496,13 +507,13 @@
 
         <article class="rev-card rv">
           <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">Н</span>
+            <span class="rev-av" aria-hidden="true">С</span>
             <div>
-              <b>Ніна Котульська</b>
-              <span>11 місяців тому · Google</span>
+              <b>Софія Сидорова</b>
+              <span>рік тому · Google</span>
             </div>
           </div>
-          <p>«Прекрасна робота приємні люди неперевершені нігті»</p>
+          <p>«Дівчата, дуже рекомендую салон Barbie Beauty у Дубно! Ходжу сюди регулярно на манікюр, вже багато разів, і кожного разу виходить ідеально: акуратно, стерильно, покриття носиться по 4–5 тижнів без жодного сколу. Макіяж і зачіску теж робила один раз на свято, була в повному захваті: все трималося до ранку, виглядало ніжно й стійко одночасно. Приємна атмосфера, завжди чисто, дівчата привітні, ціни адекватні. Тепер це мій улюблений салон у Дубно, приходжу із задоволенням і йду завжди щаслива й красива. Дякую величезне команді!»</p>
         </article>
 
         <article class="rev-card rv">
@@ -514,17 +525,6 @@
             </div>
           </div>
           <p>«Затишна атмосфера, уважні майстри та чудовий сервіс. Кожна процедура виконується акуратно та професійно. Завжди виходжу з чудовим настроєм і красивим результатом. Рекомендую всім!»</p>
-        </article>
-
-        <article class="rev-card rv">
-          <div class="rev-top">
-            <span class="rev-av" aria-hidden="true">J</span>
-            <div>
-              <b>Julia Samantsova</b>
-              <span>рік тому · Google</span>
-            </div>
-          </div>
-          <p>«Майстрині свою роботу знають і роблять її чудово. Приємна та затишна атмосфера. Мої рекомендації!»</p>
         </article>
         </div>
         <button class="rev-arrow rev-arrow--next" type="button" aria-label="Наступні відгуки">
@@ -623,29 +623,44 @@
           <form class="card" data-form="booking" hidden novalidate>
             <h3>Запис на послугу</h3>
             <p class="card-sub">Оберіть послугу, майстра та зручний час — ми підтвердимо візит</p>
-            <label class="fld">
+            <div class="fld">
               <span>Послуга</span>
-              <select name="service" required>
-                <option value="">Оберіть послугу</option>
-                <option value="Манікюр">Манікюр · від 600 ₴</option>
-                <option value="Педикюр">Педикюр · від 350 ₴</option>
-                <option value="Макіяж">Макіяж · 1000 ₴</option>
-                <option value="Зачіска, укладка">Зачіска, укладка · від 800 ₴</option>
-                <option value="Образ повністю">Образ повністю · 2500 ₴</option>
-                <option value="Брови">Брови · від 300 ₴</option>
-                <option value="Вії">Вії · від 150 ₴</option>
-                <option value="Депіляція">Депіляція · від 50 ₴</option>
-              </select>
-            </label>
-            <label class="fld">
+              <div class="cselect" data-cselect="service">
+                <input type="hidden" name="service" value="">
+                <button class="cselect-btn is-placeholder" type="button" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="cselect-val">Оберіть послугу</span>
+                  <span class="cselect-price"></span>
+                  <svg class="cselect-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="cselect-list" role="listbox" hidden>
+                  <li class="cselect-opt" role="option" data-val="Манікюр" data-price="від 600 ₴"><span>Манікюр</span><i>від 600 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Педикюр" data-price="від 350 ₴"><span>Педикюр</span><i>від 350 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Макіяж" data-price="1000 ₴"><span>Макіяж</span><i>1000 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Зачіска, укладка" data-price="від 800 ₴"><span>Зачіска, укладка</span><i>від 800 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Образ повністю" data-price="2500 ₴"><span>Образ повністю</span><i>2500 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Брови" data-price="від 300 ₴"><span>Брови</span><i>від 300 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Вії" data-price="від 150 ₴"><span>Вії</span><i>від 150 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Депіляція" data-price="від 50 ₴"><span>Депіляція</span><i>від 50 ₴</i></li>
+                </ul>
+              </div>
+            </div>
+            <div class="fld">
               <span>Майстер</span>
-              <select name="master">
-                <option value="Будь-який вільний майстер">Майстер не важливий — найшвидший час</option>
-                <option value="Майстер №1">Майстер №1</option>
-                <option value="Майстер №2">Майстер №2</option>
-                <option value="Майстер №3">Майстер №3</option>
-              </select>
-            </label>
+              <div class="cselect" data-cselect="master">
+                <input type="hidden" name="master" value="Будь-який вільний майстер">
+                <button class="cselect-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="cselect-val">Майстер не важливий — найшвидший час</span>
+                  <span class="cselect-price"></span>
+                  <svg class="cselect-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="cselect-list" role="listbox" hidden>
+                  <li class="cselect-opt is-selected" role="option" data-val="Будь-який вільний майстер"><span>Майстер не важливий — найшвидший час</span></li>
+                  <li class="cselect-opt" role="option" data-val="Майстер №1"><span>Майстер №1</span></li>
+                  <li class="cselect-opt" role="option" data-val="Майстер №2"><span>Майстер №2</span></li>
+                  <li class="cselect-opt" role="option" data-val="Майстер №3"><span>Майстер №3</span></li>
+                </ul>
+              </div>
+            </div>
             <div class="fld-row">
               <label class="fld">
                 <span>Дата</span>
@@ -725,6 +740,6 @@
 </div>
 
 <script src="lead-config.js"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

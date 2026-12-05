@@ -97,11 +97,64 @@
     });
   });
 
+  // ───────────────────────── КАСТОМНІ ДРОПДАУНИ
+  var cselects = document.querySelectorAll("[data-cselect]");
+  function closeAllSelects(except) {
+    cselects.forEach(function (cs) {
+      if (cs === except) return;
+      var btn = cs.querySelector(".cselect-btn");
+      var list = cs.querySelector(".cselect-list");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (list) list.hidden = true;
+    });
+  }
+  function setSelectValue(cs, val) {
+    var input = cs.querySelector("input[type='hidden']");
+    var btn = cs.querySelector(".cselect-btn");
+    var valEl = cs.querySelector(".cselect-val");
+    var priceEl = cs.querySelector(".cselect-price");
+    var opts = cs.querySelectorAll(".cselect-opt");
+    var found = null;
+    opts.forEach(function (o) {
+      var match = o.getAttribute("data-val") === val;
+      o.classList.toggle("is-selected", match);
+      if (match) found = o;
+    });
+    if (input) input.value = found ? val : "";
+    if (found && valEl) {
+      valEl.textContent = found.querySelector("span").textContent;
+      if (btn) btn.classList.remove("is-placeholder");
+      if (priceEl) priceEl.textContent = found.getAttribute("data-price") || "";
+    }
+  }
+  cselects.forEach(function (cs) {
+    var btn = cs.querySelector(".cselect-btn");
+    var list = cs.querySelector(".cselect-list");
+    if (!btn || !list) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = list.hidden;
+      closeAllSelects(cs);
+      list.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    cs.querySelectorAll(".cselect-opt").forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        setSelectValue(cs, opt.getAttribute("data-val"));
+        closeAllSelects(null);
+      });
+    });
+  });
+  document.addEventListener("click", function () { closeAllSelects(null); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAllSelects(null);
+  });
+
   document.querySelectorAll("[data-pick-service]").forEach(function (el) {
     el.addEventListener("click", function () {
       setBookMode("booking");
-      var sel = document.querySelector('form[data-form="booking"] select[name="service"]');
-      if (sel) sel.value = el.getAttribute("data-pick-service");
+      var cs = document.querySelector('[data-cselect="service"]');
+      if (cs) setSelectValue(cs, el.getAttribute("data-pick-service"));
     });
   });
 
@@ -205,7 +258,7 @@
     var gSvg = '<svg class="rev-g-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" stroke="none" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" stroke="none" d="M5.2 14.2a7.2 7.2 0 0 1 0-4.4V6.7H1.2a12 12 0 0 0 0 10.6l4-3.1Z"/><path fill="#EA4335" stroke="none" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.2 6.7l4 3.1c1-2.9 3.6-5 6.8-5Z"/></svg>';
     revGrid.querySelectorAll(".rev-card").forEach(function (card) {
       var p = card.querySelector("p");
-      if (p && p.scrollHeight > p.clientHeight + 2) {
+      if (p && p.scrollHeight > p.clientHeight + 4) {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "rev-more";
