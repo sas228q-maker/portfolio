@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дубно — жильё на Новый год (31.12.2026 – 01.01.2027)</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #262b36;
+      --text: #e6e9ef;
+      --muted: #9aa4b2;
+      --accent: #6ea8fe;
+      --green: #3fb950;
+      --yellow: #d29922;
+      --red: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .box h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .box li { margin-bottom: 4px; }
+    nav.filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 22px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      padding: 10px 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b0e14;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    section.group {
+      margin-bottom: 30px;
+    }
+    section.group h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.hidden { display: none; }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      background: #0a0c10;
+      border-bottom: 1px solid var(--border);
+      cursor: zoom-in;
+      display: block;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.ok { color: var(--green); border-color: rgba(63, 185, 80, 0.4); }
+    .badge.warn { color: var(--yellow); border-color: rgba(210, 153, 34, 0.4); }
+    .badge.bad { color: var(--red); border-color: rgba(248, 81, 73, 0.4); }
+    .title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .meta strong { color: var(--text); font-weight: 600; }
+    .actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .link {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid rgba(110, 168, 254, 0.35);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .link:hover { background: rgba(110, 168, 254, 0.1); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Дубно (Ровенская обл.) — жильё на 31.12.2026 – 01.01.2027</h1>
+      <p class="sub">Сводка по всем актуальным отелям, домам и квартирам. Проверка: 05.12.2026 (Booking, Hotels24, OLX, DIM.RIA, Doba, Dobovo).</p>
+    </header>
+
+    <div class="box">
+      <h2>Возраст (18 + 16 лет) и правила</h2>
+      <ul>
+        <li><strong>Девушка (18 лет):</strong> совершеннолетняя, оформляет бронь/аренду на свой паспорт, согласие родителей не нужно.</li>
+        <li><strong>Парень (16 лет):</strong> по закону Украины самостоятельное перемещение разрешено, но <strong>отели сами устанавливают правила</strong> и могут не заселить до 18 лет без родителей/опекуна.</li>
+        <li><strong>Отель «Хмеляр»:</strong> прямо запрещает заезд до 18 лет без родителей и запрещает вечеринки.</li>
+        <li><strong>Отель «Дубно»:</strong> в правилах на Booking указано «Без возрастных ограничений», но перед бронью всё равно позвоните (<code>+38 097 256-13-15</code>) и уточните про 18 + 16.</li>
+        <li><strong>Частные квартиры/дома (OLX, DIM.RIA):</strong> лучший вариант — есть кухня, дешевле, бронь на девушку (18+). Почти все владельцы на Новый год поднимают цену (ориентир ×1.5–2 от обычной), цену уточнять при звонке.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Коротко по площадкам</h2>
+      <ul>
+        <li><strong>Booking.com / Hotels24:</strong> свободно 2 отеля (Дубно, Хмеляр); 3 объекта рядом (Fermerska Hata, Golden Lion, Lukas) — распроданы.</li>
+        <li><strong>OLX.ua:</strong> 12 актуальных объявлений в Дубно (2 дома + 10 квартир).</li>
+        <li><strong>DIM.RIA:</strong> 2 актуальных дома в Дубно (квартир нет).</li>
+        <li><strong>Doba.ua и Dobovo.com:</strong> 0 объявлений в Дубно.</li>
+      </ul>
+    </div>
+
+    <nav class="filters" aria-label="Фильтр">
+      <button class="filter-btn active" data-filter="all">Всё (19)</button>
+      <button class="filter-btn" data-filter="hotel">Отели (5)</button>
+      <button class="filter-btn" data-filter="house">Дома (4)</button>
+      <button class="filter-btn" data-filter="apt-open">Квартиры без 18+ (5)</button>
+      <button class="filter-btn" data-filter="apt-18">Квартиры 18+ / без тус (5)</button>
+    </nav>
+
+    <section class="group" data-group="hotel">
+      <h2>Отели (Booking.com / Hotels24)</h2>
+      <div class="grid">
+        <article class="card" data-cat="hotel">
+          <img class="thumb" src="screenshots/hotel_dubno.jpg" alt="Готель Дубно" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Свободно на 31.12–01.01</span>
+              <span class="badge ok">Без возрастных ограничений*</span>
+            </div>
+            <h3 class="title">Готель «Дубно»</h3>
+            <div class="price">950 – 3 000 грн (+43 грн налоги)</div>
+            <p class="meta"><strong>Адрес:</strong> ул. Д. Галицкого, 9, Дубно</p>
+            <p class="meta"><strong>Номера:</strong> с общей ванной 950 грн; стандарт 1 700 грн; делюкс 2 200 грн; <strong>Апартаменты с мини-кухней и холодильником — 3 000 грн</strong>.</p>
+            <p class="meta"><strong>Условия:</strong> бесплатная отмена до 30.12, оплата на месте, запрета на празднование нет. Тел: <code>+38 (097) 256-13-15</code>, <code>+38 (050) 147-28-21</code>.</p>
+            <div class="actions">
+              <a class="link" href="https://www.booking.com/hotel/ua/dubno.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="hotel">
+          <img class="thumb" src="screenshots/hotel_khmelyar.jpg" alt="Готель Хмеляр" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Свободно</span>
+              <span class="badge bad">До 18 лет только с родителями</span>
+              <span class="badge bad">Без вечеринок</span>
+            </div>
+            <h3 class="title">Готель «Хмеляр»</h3>
+            <div class="price">2 185 – 2 645 грн (+86 грн налоги)</div>
+            <p class="meta"><strong>Адрес:</strong> ул. Свободы, 48, Дубно</p>
+            <p class="meta"><strong>Кухня:</strong> нет (только мини-бар/холодильник).</p>
+            <p class="meta"><strong>Условия:</strong> в правилах Booking прямо указано: гости до 18 лет заселяются только с родителем/опекуном.</p>
+            <div class="actions">
+              <a class="link" href="https://www.booking.com/hotel/ua/khmeliar.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+              <a class="link" href="https://hotels24.ua/uk/Dubno/Hotel-and-restaurant-complex-Hmelyar-15325.html?dateArrival=31.12.2026&dateDeparture=01.01.2027&highlighted_blocks=59823_2_0_0_1" target="_blank" rel="noopener">Hotels24</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="hotel">
+          <img class="thumb" src="screenshots/hotel_fermerska_hata.jpg" alt="Fermerska Hata" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge bad">Распродано на 31.12–01.01</span>
+            </div>
+            <h3 class="title">Fermerska Hata</h3>
+            <div class="price">Мест нет на Booking</div>
+            <p class="meta"><strong>Адрес:</strong> с. Мирогоща, ул. Мира, 2А (возле Дубно)</p>
+            <p class="meta"><strong>Кухня:</strong> общая кухня. Все 5 категорий номеров на эти даты заняты.</p>
+            <div class="actions">
+              <a class="link" href="https://www.booking.com/hotel/ua/fermerska-hata.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="hotel">
+          <img class="thumb" src="screenshots/hotel_golden_lion.jpg" alt="Hotel Golden Lion" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge bad">Распродано на 31.12–01.01</span>
+            </div>
+            <h3 class="title">Hotel Golden Lion &amp; SPA</h3>
+            <div class="price">Мест нет на Booking</div>
+            <p class="meta"><strong>Адрес:</strong> пгт Смыга (Дубенский р-н)</p>
+            <p class="meta"><strong>Статус:</strong> все 16 вариантов размещения заняты на эти даты.</p>
+            <div class="actions">
+              <a class="link" href="https://www.booking.com/hotel/ua/grk-quot-golden-lion-quot.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="hotel">
+          <img class="thumb" src="screenshots/hotel_lukas.jpg" alt="Lukas Hotel" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge bad">Распродано на 31.12–01.01</span>
+            </div>
+            <h3 class="title">Lukas Hotel</h3>
+            <div class="price">Мест нет на Booking</div>
+            <p class="meta"><strong>Адрес:</strong> с. Муравица (возле Дубно)</p>
+            <p class="meta"><strong>Статус:</strong> все 3 категории номеров заняты, вечеринки запрещены.</p>
+            <div class="actions">
+              <a class="link" href="https://www.booking.com/hotel/ua/lukas.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" data-group="house">
+      <h2>Дома посуточно (OLX / DIM.RIA)</h2>
+      <div class="grid">
+        <article class="card" data-cat="house">
+          <img class="thumb" src="screenshots/olx_house_sadova.jpg" alt="Дом на Садовой" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Полная кухня</span>
+              <span class="badge ok">Ограничений нет</span>
+            </div>
+            <h3 class="title">Жилой дом на ул. Садовой</h3>
+            <div class="price">1 500 грн / сутки (уточнять на НГ)</div>
+            <p class="meta"><strong>Параметры:</strong> 40 м², до 5 спальных мест, большой двор, р-н Садовая.</p>
+            <p class="meta"><strong>Кухня:</strong> плита, холодильник, микроволновка, электрочайник, посуда.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/orenda-zhitloviy-budinok-podobovo-po-msyachno-ta-dovgostrokovo-dubno-ID10g2vp.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="house">
+          <img class="thumb" src="screenshots/dimria_house_lvivska.jpg" alt="Дом на Львовской" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Без предоплаты</span>
+              <span class="badge ok">Ограничений нет</span>
+            </div>
+            <h3 class="title">Дом на ул. Львовской</h3>
+            <div class="price">900 грн / сутки (уточнять на НГ)</div>
+            <p class="meta"><strong>Параметры:</strong> 3 комнаты, 4 спальных места, отдельный двор.</p>
+            <p class="meta"><strong>Кухня:</strong> в описании «все удобства в доме» — наличие плиты и посуды уточнить по телефону.</p>
+            <div class="actions">
+              <a class="link" href="https://dom.ria.com/uk/realty-arenda-posutochnaya-dom-dubno-lvovskaya-ulitsa-31356165.html" target="_blank" rel="noopener">DIM.RIA</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="house">
+          <img class="thumb" src="screenshots/dimria_house_hrebinky.jpg" alt="Дом на Гребенки 44" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Полная кухня + мангал</span>
+              <span class="badge ok">Ограничений нет</span>
+            </div>
+            <h3 class="title">Дом на ул. Евгения Гребенки, 44</h3>
+            <div class="price">2 500 грн / сутки (уточнять на НГ)</div>
+            <p class="meta"><strong>Параметры:</strong> 1 комната, 4 места, огороженный участок, мангальная зона.</p>
+            <p class="meta"><strong>Кухня:</strong> электроплита, духовка, микроволновка, холодильник, посудомойка, посуда.</p>
+            <div class="actions">
+              <a class="link" href="https://dom.ria.com/uk/realty-arenda-posutochnaya-dom-dubno-evgeniya-grebenki-ulitsa-34202381.html" target="_blank" rel="noopener">DIM.RIA</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="house">
+          <img class="thumb" src="screenshots/olx_house_irvit.jpg" alt="Дом у кафе ИрВит" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Можно для вечеринок</span>
+              <span class="badge warn">Нет плиты/холодильника в описании</span>
+            </div>
+            <h3 class="title">2-этажный дом у кафе «ІрВіт»</h3>
+            <div class="price">1 300 грн / сутки (за 2 чел.)</div>
+            <p class="meta"><strong>Параметры:</strong> 75 м², до 3 мест, на территории кафе «ІрВіт». Есть доп. опции: сауна/бассейн (от 1 800 грн/3 ч), терраса с мангалом (от 700 грн).</p>
+            <p class="meta"><strong>Кухня:</strong> из техники указан только электрочайник.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/zdacha-zhitla-v-orendu-podobovopodobovo-IDU6B64.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" data-group="apt-open">
+      <h2>Квартиры на OLX (без возрастных ограничений в тексте)</h2>
+      <div class="grid">
+        <article class="card" data-cat="apt-open">
+          <img class="thumb" src="screenshots/olx_apt_pushkina.jpg" alt="Квартира на Пушкина 2" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Полная кухня</span>
+              <span class="badge ok">Ограничений нет</span>
+            </div>
+            <h3 class="title">1-комн. на ул. Пушкина, 2 (р-н 5 школы)</h3>
+            <div class="price">1 000 грн (пт–вс 1 200 грн, залог 50%)</div>
+            <p class="meta"><strong>Параметры:</strong> новостройка, 34 м², 4 этаж, 3 спальных места.</p>
+            <p class="meta"><strong>Кухня:</strong> плита, варочная поверхность, холодильник, микроволновка, чайник, посуда.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/orenda-kvartir-podobovo-IDRTaKA.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="apt-open">
+          <img class="thumb" src="screenshots/olx_apt_850.jpg" alt="Квартира р-н 5 школа" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Есть плита</span>
+              <span class="badge ok">Ограничений нет</span>
+            </div>
+            <h3 class="title">1-комн. в новостройке (р-н 5 школы)</h3>
+            <div class="price">1 000 грн (пт–вс 1 200 грн)</div>
+            <p class="meta"><strong>Параметры:</strong> 33 м², 6 этаж, 2 спальных места.</p>
+            <p class="meta"><strong>Кухня:</strong> плита, холодильник, электрочайник.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-850-grn-IDSAZo4.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="apt-open">
+          <img class="thumb" src="screenshots/olx_apt_novobud.jpg" alt="Квартира новостройка 34м2" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Есть варочная поверхность</span>
+              <span class="badge ok">Ограничений нет</span>
+            </div>
+            <h3 class="title">1-комн. в новостройке (34 м²)</h3>
+            <div class="price">1 000 грн (пт–вс 1 200 грн)</div>
+            <p class="meta"><strong>Параметры:</strong> 34 м², 6 этаж, 3 спальных места.</p>
+            <p class="meta"><strong>Кухня:</strong> варочная поверхность, холодильник, микроволновка, чайник, минимум посуды.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-IDS3DLu.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="apt-open">
+          <img class="thumb" src="screenshots/olx_apt_2k.jpg" alt="2-комн квартира" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Есть варочная поверхность</span>
+              <span class="badge ok">Ограничений нет</span>
+            </div>
+            <h3 class="title">2-комн. квартира (50 м²)</h3>
+            <div class="price">1 000 грн / сутки (уточнять на НГ)</div>
+            <p class="meta"><strong>Параметры:</strong> 50 м², 1 этаж, 2 спальных места + доп. кровать (у автора несколько вариантов).</p>
+            <p class="meta"><strong>Кухня:</strong> варочная поверхность, холодильник, микроволновка, чайник.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-orenda-posutochno-kvartira-posutochno-zdam-kvartiru-IDRGJ2p.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="apt-open">
+          <img class="thumb" src="screenshots/olx_apt_trio.jpg" alt="Студия у Трио" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge warn">Нет плиты/духовки</span>
+              <span class="badge ok">Ограничений нет</span>
+            </div>
+            <h3 class="title">1-комн. студия возле супермаркета «Трио»</h3>
+            <div class="price">1 000 грн / сутки</div>
+            <p class="meta"><strong>Параметры:</strong> 35 м², 5 этаж, макс. 2 гостя.</p>
+            <p class="meta"><strong>Кухня:</strong> холодильник, микроволновка, электрочайник (готовить на плите нельзя, только разогреть).</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/zdam-kvartiru-orenda-podobovo-IDF0uOo.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" data-group="apt-18">
+      <h2>Квартиры на OLX с пометкой «18+ и без массовых празднований»</h2>
+      <div class="grid">
+        <article class="card" data-cat="apt-18">
+          <img class="thumb" src="screenshots/olx_apt_inverter.jpg" alt="Теплая квартира с инвертором" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ok">Инвертор + АКБ (свет есть)</span>
+              <span class="badge warn">18+ по паспорту, без тус</span>
+            </div>
+            <h3 class="title">Тёплая 1-комн. в центре (резервное питание)</h3>
+            <div class="price">1 000 грн (выходные/праздники 1 300 грн)</div>
+            <p class="meta"><strong>Параметры:</strong> 44 м², 1 этаж, центр. <strong>Кухня:</strong> плита, варочная, духовка, микроволновка, холодильник.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/tepla-kvartira-pri-vdklyuchenn-svtla-ID11uPOi.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="apt-18">
+          <img class="thumb" src="screenshots/olx_apt_epicentr.jpg" alt="Квартира у Эпицентра" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge warn">18+ по паспорту, без тус</span>
+            </div>
+            <h3 class="title">1-комн. возле Эпицентра</h3>
+            <div class="price">1 000 – 1 200 грн (праздники дороже)</div>
+            <p class="meta"><strong>Параметры:</strong> 25 м², 1 этаж, макс. 2 гостя, 100% предоплата. <strong>Кухня:</strong> варочная поверхность, духовка, холодильник.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-obl-IDZ7lps.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="apt-18">
+          <img class="thumb" src="screenshots/olx_apt_center2k.jpg" alt="2-комн в центре" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge warn">18+ по паспорту, без тус</span>
+            </div>
+            <h3 class="title">2-комн. в центре</h3>
+            <div class="price">1 150 – 1 250 грн (праздники дороже)</div>
+            <p class="meta"><strong>Параметры:</strong> 45 м², 2 этаж. <strong>Кухня:</strong> плита, кофеварка, холодильник, микроволновка, чайник.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-oblast-IDKS4yV.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="apt-18">
+          <img class="thumb" src="screenshots/olx_apt_torba2k.jpg" alt="2-комн у Торбы" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge warn">18+ по паспорту, без тус</span>
+            </div>
+            <h3 class="title">2-комн. р-н Механический (возле «Торбы»)</h3>
+            <div class="price">1 000 – 1 150 грн (праздники дороже)</div>
+            <p class="meta"><strong>Параметры:</strong> 54.1 м², 5 этаж. <strong>Кухня:</strong> плита, варочная, духовка, холодильник, микроволновка.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-oblast-ID10bb5Y.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="apt-18">
+          <img class="thumb" src="screenshots/olx_apt_bazarchyk3k.jpg" alt="3-комн Базарчик" loading="lazy" />
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge warn">18+ по паспорту, без тус</span>
+            </div>
+            <h3 class="title">3-комн. р-н Базарчик (возле Кольца)</h3>
+            <div class="price">1 350 грн (праздники дороже)</div>
+            <p class="meta"><strong>Параметры:</strong> 65 м², 5 этаж. <strong>Кухня:</strong> варочная поверхность, холодильник, микроволновка, чайник.</p>
+            <div class="actions">
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-dubno-3-kmnatna-IDLuUe6.html" target="_blank" rel="noopener">OLX</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Местные отели/мотели без онлайн-брони (звонить напрямую)</h2>
+      <table>
+        <thead>
+          <tr><th>Название</th><th>Адрес</th><th>Телефон</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Антік Хаус (Antique House)</td><td>ул. Замковая, 17, Дубно</td><td><code>050 579 5905</code></td></tr>
+          <tr><td>Гостевой дом «Гостинний Боцюн»</td><td>ул. Замковая, 14, Дубно</td><td><code>063 225 5437</code></td></tr>
+          <tr><td>Едем</td><td>ул. Старая, 2а, Дубно</td><td><code>099 301 5026</code></td></tr>
+          <tr><td>Визит</td><td>с. Панталия, 2</td><td><code>093 642 2882</code></td></tr>
+          <tr><td>Мотель «Вежа»</td><td>с. Молодава Друга, ул. Независимости, 84</td><td><code>098 205 6047</code></td></tr>
+          <tr><td>Club Archi'e</td><td>трасса М06, Зелёный Гай</td><td><code>098 051 0571</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="Скриншот" />
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const groups = document.querySelectorAll('section.group');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => {
+          c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f);
+        });
+        groups.forEach(g => {
+          const visible = g.querySelectorAll('.card:not(.hidden)').length;
+          g.style.display = visible ? '' : 'none';
+        });
+      });
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.thumb').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+  </script>
+</body>
+</html>
