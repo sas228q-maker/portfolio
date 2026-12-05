@@ -1089,8 +1089,14 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .book-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
+}
+.book-info,
+.book-panel,
+.fld,
+.cselect {
+  min-width: 0;
 }
 .book-lead {
   margin-top: 12px;
@@ -1265,7 +1271,7 @@ a.contact-item:hover {
 
 .fld-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -1810,7 +1816,7 @@ a.contact-item:hover {
   .rev-arrow--next { right: -20px; }
 
   .book-layout {
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 48px;
     align-items: start;
   }

@@ -97,7 +97,26 @@
     });
   });
 
-  // ───────────────────────── КАСТОМНІ ДРОПДАУНИ
+  // ───────────────────────── КАСТОМНІ ДРОПДАУНИ (послуга, майстер, дата, час)
+  var dateCs = document.querySelector('[data-cselect="date"]');
+  if (dateCs) {
+    var dateList = dateCs.querySelector(".cselect-list");
+    var days = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+    var now = new Date();
+    for (var d = 0; d < 14; d++) {
+      var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
+      var iso = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+      var ddmm = String(dt.getDate()).padStart(2, "0") + "." + String(dt.getMonth() + 1).padStart(2, "0");
+      var prefix = d === 0 ? "Сьогодні" : (d === 1 ? "Завтра" : days[dt.getDay()]);
+      var li = document.createElement("li");
+      li.className = "cselect-opt";
+      li.setAttribute("role", "option");
+      li.setAttribute("data-val", iso);
+      li.innerHTML = "<span>" + prefix + ", " + ddmm + "</span>";
+      dateList.appendChild(li);
+    }
+  }
+
   var cselects = document.querySelectorAll("[data-cselect]");
   function closeAllSelects(except) {
     cselects.forEach(function (cs) {
@@ -407,6 +426,22 @@
           try { localStorage.setItem(LS_KEY, String(lastSend)); } catch (e) {}
           setNote(form, "Дякуємо! Заявку надіслано, звʼяжемось найближчим часом", true);
           form.reset();
+          cselects.forEach(function (cs) {
+            var kindSel = cs.getAttribute("data-cselect");
+            if (kindSel === "master") {
+              setSelectValue(cs, "Будь-який вільний майстер");
+            } else {
+              var inp = cs.querySelector("input[type='hidden']");
+              var b = cs.querySelector(".cselect-btn");
+              var v = cs.querySelector(".cselect-val");
+              var pr = cs.querySelector(".cselect-price");
+              if (inp) inp.value = "";
+              if (b) b.classList.add("is-placeholder");
+              if (pr) pr.textContent = "";
+              if (v) v.textContent = kindSel === "service" ? "Оберіть послугу" : (kindSel === "date" ? "Оберіть дату" : "Оберіть час");
+              cs.querySelectorAll(".cselect-opt").forEach(function (o) { o.classList.remove("is-selected"); });
+            }
+          });
         } else {
           setNote(form, why || "Помилка надсилання", false);
         }

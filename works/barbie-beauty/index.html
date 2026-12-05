@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-mob.jpg?v=4" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero.jpg?v=4" media="(min-width: 721px)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -662,14 +662,48 @@
               </div>
             </div>
             <div class="fld-row">
-              <label class="fld">
+              <div class="fld">
                 <span>Дата</span>
-                <input type="date" name="date" required>
-              </label>
-              <label class="fld">
+                <div class="cselect" data-cselect="date">
+                  <input type="hidden" name="date" value="">
+                  <button class="cselect-btn is-placeholder" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="cselect-val">Оберіть дату</span>
+                    <svg class="cselect-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <ul class="cselect-list" role="listbox" hidden></ul>
+                </div>
+              </div>
+              <div class="fld">
                 <span>Час</span>
-                <input type="time" name="time" required>
-              </label>
+                <div class="cselect" data-cselect="time">
+                  <input type="hidden" name="time" value="">
+                  <button class="cselect-btn is-placeholder" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="cselect-val">Оберіть час</span>
+                    <svg class="cselect-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <ul class="cselect-list" role="listbox" hidden>
+                    <li class="cselect-opt" role="option" data-val="09:00"><span>09:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="09:30"><span>09:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="10:00"><span>10:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="10:30"><span>10:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="11:00"><span>11:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="11:30"><span>11:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="12:00"><span>12:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="12:30"><span>12:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="13:00"><span>13:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="13:30"><span>13:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="14:00"><span>14:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="14:30"><span>14:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="15:00"><span>15:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="15:30"><span>15:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="16:00"><span>16:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="16:30"><span>16:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="17:00"><span>17:00</span></li>
+                    <li class="cselect-opt" role="option" data-val="17:30"><span>17:30</span></li>
+                    <li class="cselect-opt" role="option" data-val="18:00"><span>18:00</span></li>
+                  </ul>
+                </div>
+              </div>
             </div>
             <label class="fld">
               <span>Імʼя</span>
@@ -740,6 +774,6 @@
 </div>
 
 <script src="lead-config.js"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
