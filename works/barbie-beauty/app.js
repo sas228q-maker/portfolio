@@ -19,16 +19,19 @@
   // ───────────────────────── МОБІЛЬНЕ МЕНЮ
   var burger = document.querySelector(".burger");
   var drawer = document.getElementById("mob-drawer");
+  var drawerClose = drawer ? drawer.querySelector(".drawer-close") : null;
   function setDrawer(open) {
     if (!burger || !drawer) return;
     burger.setAttribute("aria-expanded", open ? "true" : "false");
     drawer.hidden = !open;
-    document.body.style.overflow = open ? "hidden" : "";
   }
   if (burger && drawer) {
     burger.addEventListener("click", function () {
       setDrawer(drawer.hidden);
     });
+    if (drawerClose) {
+      drawerClose.addEventListener("click", function () { setDrawer(false); });
+    }
     drawer.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { setDrawer(false); });
     });

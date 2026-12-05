@@ -44,6 +44,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   caret-color: var(--hot);
+  padding-top: 66px;
 }
 
 ::selection {
@@ -181,10 +182,12 @@ svg {
 
 /* ───────────────────────── ШАПКА */
 .hdr {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 50;
-  background: rgba(11, 9, 16, .88);
+  left: 0;
+  right: 0;
+  z-index: 70;
+  background: rgba(11, 9, 16, .92);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
 }
@@ -316,13 +319,35 @@ svg {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 45;
-  background: rgba(11, 9, 16, .97);
+  z-index: 65;
+  background: rgba(11, 9, 16, .98);
   backdrop-filter: blur(18px);
   overscroll-behavior: contain;
   overflow-y: auto;
   animation: drawerIn .24s var(--ease) both;
 }
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.drawer-top .sec-kicker { margin-bottom: 0; }
+.drawer-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 46, 136, .1);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.drawer-close:hover { background: var(--hot); color: #14000B; }
 @keyframes drawerIn {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: none; }
@@ -1629,6 +1654,7 @@ a.contact-item:hover {
 }
 
 @media (min-width: 960px) {
+  body { padding-top: 74px; }
   .hdr-in { height: 74px; }
   .nav {
     display: flex;
