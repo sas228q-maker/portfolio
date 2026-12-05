@@ -164,43 +164,59 @@
     });
   }
 
-  // ───────────────────────── СЛАЙДЕР ВІДГУКІВ (ПК-повзунок + моб. стрілки)
+  // ───────────────────────── СЛАЙДЕР ВІДГУКІВ (стрілки на ПК і телефоні + перемикач стилю)
   var revGrid = document.getElementById("rev-grid");
-  var revRange = document.getElementById("rev-range");
   var revPrev = document.querySelector(".rev-arrow--prev");
   var revNext = document.querySelector(".rev-arrow--next");
+  var gmapsUrl = "https://www.google.com/maps/place/Barbie+beauty/data=!4m7!3m6!1s0x472f9dbf8cca3af3:0x9f88e9499ed58a12!8m2!3d50.4177265!4d25.7396978!16s%2Fg%2F11y1xm83k6!19sChIJ8zrKjL-dL0cREorVnknpiJ8?authuser=0&hl=uk";
 
   if (revGrid) {
+    // Додаємо зірки та посилання Google у кожну картку для режиму «Як у Google»
+    var starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>';
+    var gSvg = '<svg class="rev-g-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" stroke="none" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" stroke="none" d="M5.2 14.2a7.2 7.2 0 0 1 0-4.4V6.7H1.2a12 12 0 0 0 0 10.6l4-3.1Z"/><path fill="#EA4335" stroke="none" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.2 6.7l4 3.1c1-2.9 3.6-5 6.8-5Z"/></svg>';
+    revGrid.querySelectorAll(".rev-card").forEach(function (card) {
+      var meta = document.createElement("div");
+      meta.className = "rev-g-meta";
+      meta.innerHTML = '<span class="rev-g-stars">' + starSvg + starSvg + starSvg + starSvg + starSvg + '</span>' +
+        '<a class="rev-g-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">' + gSvg + '<span>Відгук у Google ↗</span></a>';
+      card.appendChild(meta);
+    });
+
     function syncRevControls() {
       var max = revGrid.scrollWidth - revGrid.clientWidth;
       var cur = revGrid.scrollLeft;
       if (revPrev) revPrev.hidden = cur <= 4;
       if (revNext) revNext.hidden = max <= 4 || cur >= max - 4;
-      if (revRange && max > 0) {
-        revRange.value = Math.round((cur / max) * 100);
-      }
     }
 
     revGrid.addEventListener("scroll", syncRevControls, { passive: true });
     window.addEventListener("resize", syncRevControls);
     syncRevControls();
 
-    if (revRange) {
-      revRange.addEventListener("input", function () {
-        var max = revGrid.scrollWidth - revGrid.clientWidth;
-        revGrid.scrollTo({ left: (Number(revRange.value) / 100) * max, behavior: "auto" });
-      });
-    }
     if (revPrev) {
       revPrev.addEventListener("click", function () {
-        revGrid.scrollBy({ left: -Math.round(revGrid.clientWidth * 0.85), behavior: "smooth" });
+        var step = revGrid.clientWidth + 16;
+        revGrid.scrollBy({ left: -step, behavior: "smooth" });
       });
     }
     if (revNext) {
       revNext.addEventListener("click", function () {
-        revGrid.scrollBy({ left: Math.round(revGrid.clientWidth * 0.85), behavior: "smooth" });
+        var step = revGrid.clientWidth + 16;
+        revGrid.scrollBy({ left: step, behavior: "smooth" });
       });
     }
+
+    document.querySelectorAll("[data-rev-style]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var isG = btn.getAttribute("data-rev-style") === "google";
+        revGrid.classList.toggle("is-google", isG);
+        document.querySelectorAll("[data-rev-style]").forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      });
+    });
   }
 
   // ───────────────────────── ВІДПРАВКА ЗАЯВОК У TELEGRAM

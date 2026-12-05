@@ -883,13 +883,43 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--ink-2);
 }
 
+.rev-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.rev-style-sw {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.rev-style-sw button {
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.rev-style-sw button.is-active {
+  background: var(--hot);
+  color: #14000B;
+}
+
 .rev-wrap {
   position: relative;
 }
 
 .rev-grid {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: 8px;
@@ -902,20 +932,20 @@ h1, h2, h3 { text-wrap: balance; }
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 3;
-  width: 36px;
-  height: 36px;
+  z-index: 4;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid var(--line-2);
-  background: rgba(11, 9, 16, .88);
+  background: rgba(11, 9, 16, .92);
   color: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
-  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .65);
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .2s var(--ease);
 }
 .rev-arrow svg { width: 18px; height: 18px; }
 .rev-arrow--prev { left: -6px; }
@@ -926,47 +956,8 @@ h1, h2, h3 { text-wrap: balance; }
   color: #14000B;
 }
 
-.rev-slider-bar {
-  display: none;
-  margin-top: 18px;
-}
-.rev-range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .1);
-  outline: none;
-  cursor: pointer;
-}
-.rev-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 68px;
-  height: 12px;
-  border-radius: 999px;
-  background: var(--hot);
-  box-shadow: 0 0 14px rgba(255, 46, 136, .75);
-  cursor: grab;
-  transition: transform .15s ease, background-color .15s ease;
-}
-.rev-range::-webkit-slider-thumb:hover {
-  background: var(--hot-2);
-  transform: scaleY(1.15);
-}
-.rev-range::-moz-range-thumb {
-  width: 68px;
-  height: 12px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--hot);
-  box-shadow: 0 0 14px rgba(255, 46, 136, .75);
-  cursor: grab;
-}
-
 .rev-card {
-  flex: 0 0 86%;
+  flex: 0 0 100%;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -1005,6 +996,52 @@ h1, h2, h3 { text-wrap: balance; }
   line-height: 1.58;
   color: var(--ink-2);
 }
+
+/* Стиль Google Карт (світлі картки як у Chrome/Google) */
+.rev-g-meta { display: none; }
+.rev-grid.is-google .rev-card {
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  color: #202124;
+  font-family: "Roboto", system-ui, -apple-system, sans-serif;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+}
+.rev-grid.is-google .rev-top b { color: #202124; font-weight: 600; }
+.rev-grid.is-google .rev-top > div span { color: #70757a; }
+.rev-grid.is-google .rev-av {
+  background: #1a73e8;
+  border-color: transparent;
+  color: #ffffff;
+  font-family: inherit;
+}
+.rev-grid.is-google .rev-card:nth-child(3n+2) .rev-av { background: #e91e63; }
+.rev-grid.is-google .rev-card:nth-child(3n+3) .rev-av { background: #0f9d58; }
+.rev-grid.is-google .rev-card p { color: #3c4043; }
+.rev-grid.is-google .rev-g-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #f1f3f4;
+}
+.rev-g-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #fbbc04;
+}
+.rev-g-stars svg { width: 15px; height: 15px; }
+.rev-g-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #1a73e8;
+}
+.rev-g-link:hover { text-decoration: underline; }
+.rev-g-icon { width: 15px; height: 15px; flex: none; }
 
 /* ───────────────────────── ЗАПИС І КОНТАКТИ */
 .book {
@@ -1570,8 +1607,12 @@ a.contact-item:hover {
   .rev-card {
     flex: 0 0 calc((100% - 32px) / 3);
   }
-  .rev-arrow { display: none !important; }
-  .rev-slider-bar { display: block; }
+  .rev-arrow {
+    width: 42px;
+    height: 42px;
+  }
+  .rev-arrow--prev { left: -20px; }
+  .rev-arrow--next { right: -20px; }
 
   .book-layout {
     grid-template-columns: 1fr 1.05fr;

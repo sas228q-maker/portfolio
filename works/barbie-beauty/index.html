@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-mob.jpg?v=4" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero.jpg?v=4" media="(min-width: 721px)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -404,17 +404,23 @@
           <p class="sec-kicker">Google Карти</p>
           <h2>Відгуки <span>клієнтів</span></h2>
         </div>
-        <a class="rev-badge" href="https://www.google.com/maps/place/Barbie+beauty/data=!4m7!3m6!1s0x472f9dbf8cca3af3:0x9f88e9499ed58a12!8m2!3d50.4177265!4d25.7396978!16s%2Fg%2F11y1xm83k6!19sChIJ8zrKjL-dL0cREorVnknpiJ8?authuser=0&hl=uk" target="_blank" rel="noopener">
-          <span class="rev-score">4.9</span>
-          <span class="rev-stars" aria-label="Рейтинг 4.9 з 5">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
-          </span>
-          <span class="rev-cnt">32 відгуки у Google</span>
-        </a>
+        <div class="rev-controls">
+          <div class="rev-style-sw" role="tablist" aria-label="Стиль карток відгуків">
+            <button class="is-active" type="button" role="tab" aria-selected="true" data-rev-style="studio">Стиль студії</button>
+            <button type="button" role="tab" aria-selected="false" data-rev-style="google">Як у Google</button>
+          </div>
+          <a class="rev-badge" href="https://www.google.com/maps/place/Barbie+beauty/data=!4m7!3m6!1s0x472f9dbf8cca3af3:0x9f88e9499ed58a12!8m2!3d50.4177265!4d25.7396978!16s%2Fg%2F11y1xm83k6!19sChIJ8zrKjL-dL0cREorVnknpiJ8?authuser=0&hl=uk" target="_blank" rel="noopener">
+            <span class="rev-score">4.9</span>
+            <span class="rev-stars" aria-label="Рейтинг 4.9 з 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="rev-cnt">32 відгуки у Google</span>
+          </a>
+        </div>
       </div>
 
       <div class="rev-wrap">
@@ -509,13 +515,21 @@
           </div>
           <p>«Місце — просто дівочий рай, продумана кожна деталь інтерʼєру. Анастасія — профі своєї справи, не раз робила тут манікюр, зачіски та макіяж.»</p>
         </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">Н</span>
+            <div>
+              <b>Наталія Хміль</b>
+              <span>3 роки тому · Google</span>
+            </div>
+          </div>
+          <p>«Все супер! Робила макіяж і зачіску — трималось чудово, красиво та якісно. Всім рекомендую!»</p>
+        </article>
         </div>
-        <button class="rev-arrow rev-arrow--next" type="button" aria-label="Наступний відгук">
+        <button class="rev-arrow rev-arrow--next" type="button" aria-label="Наступні відгуки">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </button>
-      </div>
-      <div class="rev-slider-bar">
-        <input class="rev-range" id="rev-range" type="range" min="0" max="100" value="0" aria-label="Гортати відгуки">
       </div>
     </div>
   </section>
@@ -683,6 +697,6 @@
 </div>
 
 <script src="lead-config.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
