@@ -238,15 +238,24 @@
       flex-wrap: wrap;
     }
     .link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 13px;
+      font-weight: 500;
       color: var(--accent);
       text-decoration: none;
-      border: 1px solid rgba(110, 168, 254, 0.35);
-      padding: 5px 10px;
+      border: 1px solid rgba(110, 168, 254, 0.4);
+      background: rgba(110, 168, 254, 0.08);
+      padding: 6px 11px;
       border-radius: 6px;
     }
-    .link:hover { background: rgba(110, 168, 254, 0.1); }
+    .link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .link:hover { background: rgba(110, 168, 254, 0.16); }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -294,6 +303,25 @@
     }
     .lb-prev { left: 14px; }
     .lb-next { right: 14px; }
+    .lb-close {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      background: rgba(23, 26, 33, 0.9);
+      color: #fff;
+      border: 1px solid var(--border);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 101;
+    }
+    .lb-close:hover { background: rgba(38, 43, 54, 0.98); }
     .lb-cap {
       position: fixed;
       bottom: 14px;
@@ -341,7 +369,7 @@
       <button class="filter-btn" data-filter="hotel">Готелі (5)</button>
       <button class="filter-btn" data-filter="house">Будинки (4)</button>
       <button class="filter-btn" data-filter="apt-open">Квартири без 18+ (5)</button>
-      <button class="filter-btn" data-filter="apt-18">Квартири 18+ / без тус (5)</button>
+      <button class="filter-btn" data-filter="apt-18">Квартири 18+ / без вечірок (5)</button>
     </nav>
 
     <section class="group" data-group="hotel">
@@ -366,7 +394,7 @@
             <p class="meta"><strong>Номери:</strong> зі спільною ванною 950 грн; стандарт 1 700 грн; делюкс 2 200 грн; <strong>Апартаменти з мінікухнею та холодильником — 3 000 грн</strong>.</p>
             <p class="meta"><strong>Умови:</strong> безкоштовне скасування до 30.12, оплата на місці, заборони на святкування немає. Тел: <code>+38 (097) 256-13-15</code>, <code>+38 (050) 147-28-21</code>.</p>
             <div class="actions">
-              <a class="link" href="https://www.booking.com/hotel/ua/dubno.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+              <a class="link" href="https://www.booking.com/hotel/ua/dubno.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Booking.com</span></a>
             </div>
           </div>
         </article>
@@ -391,8 +419,8 @@
             <p class="meta"><strong>Кухня:</strong> немає (лише мінібар/холодильник).</p>
             <p class="meta"><strong>Умови:</strong> у правилах Booking прямо вказано: гості до 18 років заселяються лише з батьками/опікуном.</p>
             <div class="actions">
-              <a class="link" href="https://www.booking.com/hotel/ua/khmeliar.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
-              <a class="link" href="https://hotels24.ua/uk/Dubno/Hotel-and-restaurant-complex-Hmelyar-15325.html?dateArrival=31.12.2026&dateDeparture=01.01.2027&highlighted_blocks=59823_2_0_0_1" target="_blank" rel="noopener">Hotels24</a>
+              <a class="link" href="https://www.booking.com/hotel/ua/khmeliar.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Booking.com</span></a>
+              <a class="link" href="https://hotels24.ua/uk/Dubno/Hotel-and-restaurant-complex-Hmelyar-15325.html?dateArrival=31.12.2026&dateDeparture=01.01.2027&highlighted_blocks=59823_2_0_0_1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Hotels24</span></a>
             </div>
           </div>
         </article>
@@ -414,7 +442,7 @@
             <p class="meta"><strong>Адреса:</strong> с. Мирогоща, вул. Миру, 2А (біля Дубно)</p>
             <p class="meta"><strong>Кухня:</strong> спільна кухня. Усі 5 категорій номерів на ці дати зайняті.</p>
             <div class="actions">
-              <a class="link" href="https://www.booking.com/hotel/ua/fermerska-hata.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+              <a class="link" href="https://www.booking.com/hotel/ua/fermerska-hata.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Booking.com</span></a>
             </div>
           </div>
         </article>
@@ -436,7 +464,7 @@
             <p class="meta"><strong>Адреса:</strong> смт Смига (Дубенський р-н)</p>
             <p class="meta"><strong>Статус:</strong> усі 16 варіантів розміщення зайняті на ці дати.</p>
             <div class="actions">
-              <a class="link" href="https://www.booking.com/hotel/ua/grk-quot-golden-lion-quot.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+              <a class="link" href="https://www.booking.com/hotel/ua/grk-quot-golden-lion-quot.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Booking.com</span></a>
             </div>
           </div>
         </article>
@@ -458,7 +486,7 @@
             <p class="meta"><strong>Адреса:</strong> с. Муравиця (біля Дубно)</p>
             <p class="meta"><strong>Статус:</strong> усі 3 категорії номерів зайняті, вечірки заборонені.</p>
             <div class="actions">
-              <a class="link" href="https://www.booking.com/hotel/ua/lukas.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener">Booking.com</a>
+              <a class="link" href="https://www.booking.com/hotel/ua/lukas.ru.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&group_children=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Booking.com</span></a>
             </div>
           </div>
         </article>
@@ -486,7 +514,7 @@
             <p class="meta"><strong>Параметри:</strong> 40 м², до 5 спальних місць, велике подвір'я, р-н Садова.</p>
             <p class="meta"><strong>Кухня:</strong> плита, холодильник, мікрохвильовка, електрочайник, посуд.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/orenda-zhitloviy-budinok-podobovo-po-msyachno-ta-dovgostrokovo-dubno-ID10g2vp.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/orenda-zhitloviy-budinok-podobovo-po-msyachno-ta-dovgostrokovo-dubno-ID10g2vp.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -509,7 +537,7 @@
             <p class="meta"><strong>Параметри:</strong> 3 кімнати, 4 спальних місця, окреме подвір'я.</p>
             <p class="meta"><strong>Кухня:</strong> в описі «усі зручності в будинку» — наявність плити та посуду уточнити телефоном.</p>
             <div class="actions">
-              <a class="link" href="https://dom.ria.com/uk/realty-arenda-posutochnaya-dom-dubno-lvovskaya-ulitsa-31356165.html" target="_blank" rel="noopener">DIM.RIA</a>
+              <a class="link" href="https://dom.ria.com/uk/realty-arenda-posutochnaya-dom-dubno-lvovskaya-ulitsa-31356165.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>DIM.RIA</span></a>
             </div>
           </div>
         </article>
@@ -532,7 +560,7 @@
             <p class="meta"><strong>Параметри:</strong> 1 кімната, 4 місця, огороджена ділянка, мангальна зона.</p>
             <p class="meta"><strong>Кухня:</strong> електроплита, духовка, мікрохвильовка, холодильник, посудомийка, посуд.</p>
             <div class="actions">
-              <a class="link" href="https://dom.ria.com/uk/realty-arenda-posutochnaya-dom-dubno-evgeniya-grebenki-ulitsa-34202381.html" target="_blank" rel="noopener">DIM.RIA</a>
+              <a class="link" href="https://dom.ria.com/uk/realty-arenda-posutochnaya-dom-dubno-evgeniya-grebenki-ulitsa-34202381.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>DIM.RIA</span></a>
             </div>
           </div>
         </article>
@@ -555,7 +583,7 @@
             <p class="meta"><strong>Параметри:</strong> 75 м², до 3 місць, на території кафе «ІрВіт». Є дод. опції: сауна/басейн (від 1 800 грн/3 год), тераса з мангалом (від 700 грн).</p>
             <p class="meta"><strong>Кухня:</strong> з техніки вказано лише електрочайник.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/zdacha-zhitla-v-orendu-podobovopodobovo-IDU6B64.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/zdacha-zhitla-v-orendu-podobovopodobovo-IDU6B64.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -583,7 +611,7 @@
             <p class="meta"><strong>Параметри:</strong> новобудова, 34 м², 4 поверх, 3 спальних місця.</p>
             <p class="meta"><strong>Кухня:</strong> плита, варильна поверхня, холодильник, мікрохвильовка, чайник, посуд.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/orenda-kvartir-podobovo-IDRTaKA.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/orenda-kvartir-podobovo-IDRTaKA.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -606,7 +634,7 @@
             <p class="meta"><strong>Параметри:</strong> 33 м², 6 поверх, 2 спальних місця.</p>
             <p class="meta"><strong>Кухня:</strong> плита, холодильник, електрочайник.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-850-grn-IDSAZo4.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-850-grn-IDSAZo4.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -629,7 +657,7 @@
             <p class="meta"><strong>Параметри:</strong> 34 м², 6 поверх, 3 спальних місця.</p>
             <p class="meta"><strong>Кухня:</strong> варильна поверхня, холодильник, мікрохвильовка, чайник, мінімум посуду.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-IDS3DLu.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-IDS3DLu.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -652,7 +680,7 @@
             <p class="meta"><strong>Параметри:</strong> 50 м², 1 поверх, 2 спальних місця + доп. ліжко (у автора кілька варіантів).</p>
             <p class="meta"><strong>Кухня:</strong> варильна поверхня, холодильник, мікрохвильовка, чайник.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-orenda-posutochno-kvartira-posutochno-zdam-kvartiru-IDRGJ2p.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-orenda-posutochno-kvartira-posutochno-zdam-kvartiru-IDRGJ2p.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -675,7 +703,7 @@
             <p class="meta"><strong>Параметри:</strong> 35 м², 5 поверх, макс. 2 гості.</p>
             <p class="meta"><strong>Кухня:</strong> холодильник, мікрохвильовка, електрочайник (готувати на плиті не можна, лише розігріти).</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/zdam-kvartiru-orenda-podobovo-IDF0uOo.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/zdam-kvartiru-orenda-podobovo-IDF0uOo.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -696,13 +724,13 @@
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Інвертор + АКБ (світло є)</span>
-              <span class="badge warn">18+ за паспортом, без тус</span>
+              <span class="badge warn">18+ за паспортом, без вечірок</span>
             </div>
             <h3 class="title">Тепла 1-кімн. у центрі (резервне живлення)</h3>
             <div class="price">1 000 грн (вихідні/свята 1 300 грн)</div>
             <p class="meta"><strong>Параметри:</strong> 44 м², 1 поверх, центр. <strong>Кухня:</strong> плита, варильна, духовка, мікрохвильовка, холодильник.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/tepla-kvartira-pri-vdklyuchenn-svtla-ID11uPOi.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/tepla-kvartira-pri-vdklyuchenn-svtla-ID11uPOi.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -717,13 +745,13 @@
           </div>
           <div class="card-body">
             <div class="badges">
-              <span class="badge warn">18+ за паспортом, без тус</span>
+              <span class="badge warn">18+ за паспортом, без вечірок</span>
             </div>
             <h3 class="title">1-кімн. біля Епіцентру</h3>
             <div class="price">1 000 – 1 200 грн (свята дорожче)</div>
             <p class="meta"><strong>Параметри:</strong> 25 м², 1 поверх, макс. 2 гості, 100% передоплата. <strong>Кухня:</strong> варильна поверхня, духовка, холодильник.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-obl-IDZ7lps.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-obl-IDZ7lps.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -738,13 +766,13 @@
           </div>
           <div class="card-body">
             <div class="badges">
-              <span class="badge warn">18+ за паспортом, без тус</span>
+              <span class="badge warn">18+ за паспортом, без вечірок</span>
             </div>
             <h3 class="title">2-кімн. у центрі</h3>
             <div class="price">1 150 – 1 250 грн (свята дорожче)</div>
             <p class="meta"><strong>Параметри:</strong> 45 м², 2 поверх. <strong>Кухня:</strong> плита, кавоварка, холодильник, мікрохвильовка, чайник.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-oblast-IDKS4yV.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-oblast-IDKS4yV.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -759,13 +787,13 @@
           </div>
           <div class="card-body">
             <div class="badges">
-              <span class="badge warn">18+ за паспортом, без тус</span>
+              <span class="badge warn">18+ за паспортом, без вечірок</span>
             </div>
             <h3 class="title">2-кімн. р-н Механічний (біля «Торби»)</h3>
             <div class="price">1 000 – 1 150 грн (свята дорожче)</div>
             <p class="meta"><strong>Параметри:</strong> 54.1 м², 5 поверх. <strong>Кухня:</strong> плита, варильна, духовка, холодильник, мікрохвильовка.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-oblast-ID10bb5Y.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-m-dubno-rvnenska-oblast-ID10bb5Y.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -780,13 +808,13 @@
           </div>
           <div class="card-body">
             <div class="badges">
-              <span class="badge warn">18+ за паспортом, без тус</span>
+              <span class="badge warn">18+ за паспортом, без вечірок</span>
             </div>
             <h3 class="title">3-кімн. р-н Базарчик (біля Кільця)</h3>
             <div class="price">1 350 грн (свята дорожче)</div>
             <p class="meta"><strong>Параметри:</strong> 65 м², 5 поверх. <strong>Кухня:</strong> варильна поверхня, холодильник, мікрохвильовка, чайник.</p>
             <div class="actions">
-              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-dubno-3-kmnatna-IDLuUe6.html" target="_blank" rel="noopener">OLX</a>
+              <a class="link" href="https://www.olx.ua/d/uk/obyavlenie/kvartira-podobovo-dubno-3-kmnatna-IDLuUe6.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>OLX</span></a>
             </div>
           </div>
         </article>
@@ -800,18 +828,19 @@
           <tr><th>Назва</th><th>Адреса</th><th>Телефон</th></tr>
         </thead>
         <tbody>
-          <tr><td>Антік Хаус (Antique House)</td><td>вул. Замкова, 17, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380505795905">050 579 5905</a></td></tr>
-          <tr><td>Гостьовий будинок «Гостинний Боцюн»</td><td>вул. Замкова, 14, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380632255437">063 225 5437</a></td></tr>
-          <tr><td>Едем</td><td>вул. Стара, 2а, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380993015026">099 301 5026</a></td></tr>
-          <tr><td>Візит</td><td>с. Панталія, 2</td><td style="white-space:nowrap"><a class="link" href="tel:+380936422882">093 642 2882</a></td></tr>
-          <tr><td>Мотель «Вежа»</td><td>с. Молодава Друга, вул. Незалежності, 84</td><td style="white-space:nowrap"><a class="link" href="tel:+380982056047">098 205 6047</a></td></tr>
-          <tr><td>Club Archi'e</td><td>траса М06, Зелений Гай</td><td style="white-space:nowrap"><a class="link" href="tel:+380980510571">098 051 0571</a></td></tr>
+          <tr><td>Антік Хаус (Antique House)</td><td>вул. Замкова, 17, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380505795905"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>050 579 5905</span></a></td></tr>
+          <tr><td>Гостьовий будинок «Гостинний Боцюн»</td><td>вул. Замкова, 14, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380632255437"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>063 225 5437</span></a></td></tr>
+          <tr><td>Едем</td><td>вул. Стара, 2а, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380993015026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>099 301 5026</span></a></td></tr>
+          <tr><td>Візит</td><td>с. Панталія, 2</td><td style="white-space:nowrap"><a class="link" href="tel:+380936422882"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>093 642 2882</span></a></td></tr>
+          <tr><td>Мотель «Вежа»</td><td>с. Молодава Друга, вул. Незалежності, 84</td><td style="white-space:nowrap"><a class="link" href="tel:+380982056047"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>098 205 6047</span></a></td></tr>
+          <tr><td>Club Archi'e</td><td>траса М06, Зелений Гай</td><td style="white-space:nowrap"><a class="link" href="tel:+380980510571"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>098 051 0571</span></a></td></tr>
         </tbody>
       </table>
     </section>
   </div>
 
   <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Закрити">×</button>
     <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Назад">‹</button>
     <img id="lightbox-img" src="" alt="Фото" />
     <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Вперед">›</button>
@@ -902,6 +931,10 @@
     document.getElementById('lb-next').addEventListener('click', e => {
       e.stopPropagation();
       if (lbSlug) openLightbox(lbSlug, lbIdx + 1);
+    });
+    document.getElementById('lb-close').addEventListener('click', e => {
+      e.stopPropagation();
+      lb.classList.remove('open');
     });
     lb.addEventListener('click', () => lb.classList.remove('open'));
     document.addEventListener('keydown', e => {
