@@ -1190,6 +1190,132 @@ a.contact-item:hover {
   color: var(--ink-2);
 }
 
+/* ───────────────────────── АНІМАЦІЇ ІКОНОК (лише переваги й головні теми послуг) */
+@media (prefers-reduced-motion: no-preference) {
+  .adv-i.rv.in .adv-ic svg {
+    animation: iconPop .55s var(--ease) both, iconFloat 4.2s ease-in-out .6s infinite;
+  }
+  .svc-head.rv.in .svc-ic svg {
+    animation: iconPop .55s var(--ease) both, iconFloat 3.8s ease-in-out .5s infinite;
+  }
+}
+@keyframes iconPop {
+  0% { transform: scale(.45); opacity: 0; }
+  65% { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.06); }
+}
+.svc-head .svc-ic svg {
+  transition: transform .35s var(--ease), color .2s ease;
+}
+.svc-head:hover .svc-ic svg {
+  transform: scale(1.16) rotate(-6deg);
+}
+
+/* ───────────────────────── ТЕСТОВА КНОПКА МОБІЛЬНОГО ПЕРЕГЛЯДУ */
+.mob-test-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 80;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: rgba(19, 16, 25, .9);
+  color: var(--hot-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .75);
+  transition: transform .2s var(--ease), border-color .2s ease, background-color .2s ease;
+}
+.mob-test-btn svg { width: 18px; height: 18px; }
+.mob-test-btn:hover {
+  border-color: var(--hot);
+  background: rgba(255, 46, 136, .16);
+  transform: scale(1.08);
+}
+@media (max-width: 720px) {
+  .mob-test-btn { display: none !important; }
+}
+
+.mob-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  background: rgba(7, 5, 10, .92);
+  backdrop-filter: blur(12px);
+  overscroll-behavior: contain;
+}
+.mob-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+}
+.mob-preview-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.mob-preview-sizes { display: flex; gap: 6px; }
+.mob-preview-sizes button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mob-preview-sizes button.is-active {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: #14000B;
+}
+.mob-preview-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.mob-preview-close:hover { border-color: var(--hot); color: var(--hot); }
+.mob-preview-frame {
+  border-radius: 28px;
+  border: 3px solid var(--line-2);
+  background: var(--bg);
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(255, 46, 136, .35);
+}
+.mob-preview-frame iframe {
+  display: block;
+  width: 390px;
+  height: min(82vh, 800px);
+  border: 0;
+}
+
 /* ───────────────────────── АНІМАЦІЇ ПОЯВИ */
 .rv {
   opacity: 0;
