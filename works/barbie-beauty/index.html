@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-mob.jpg?v=4" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero.jpg?v=4" media="(min-width: 721px)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -109,9 +109,9 @@
         </div>
 
         <div class="hero-cta rv">
-          <a class="btn btn--hot" href="#book" data-book-tab="callback">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-            Передзвоніть мені
+          <a class="btn btn--hot" href="#book" data-book-tab="booking">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            Записатися
           </a>
           <a class="btn btn--ghost" href="#services">Дивитись ціни</a>
         </div>
@@ -587,9 +587,21 @@
         </div>
 
         <div class="book-panel rv">
-          <div class="book-switch" role="tablist" aria-label="Спосіб запису">
-            <button class="book-sw is-active" type="button" role="tab" aria-selected="true" data-mode="callback">Передзвоніть мені</button>
-            <button class="book-sw" type="button" role="tab" aria-selected="false" data-mode="booking">Записатися</button>
+          <div class="book-modes" role="tablist" aria-label="Спосіб запису">
+            <button class="book-mode is-active" type="button" role="tab" aria-selected="true" data-mode="callback">
+              <span class="book-mode-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+              <span class="book-mode-tx">
+                <b>Передзвоніть мені</b>
+                <small>підберемо час і відповімо на питання</small>
+              </span>
+            </button>
+            <button class="book-mode" type="button" role="tab" aria-selected="false" data-mode="booking">
+              <span class="book-mode-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+              <span class="book-mode-tx">
+                <b>Записатися на час</b>
+                <small>послуга, майстер і бажаний час</small>
+              </span>
+            </button>
           </div>
 
           <form class="card is-active" data-form="callback" novalidate>
@@ -610,27 +622,28 @@
 
           <form class="card" data-form="booking" hidden novalidate>
             <h3>Запис на послугу</h3>
-            <p class="card-sub">Вкажіть бажану дату й час — адміністратор підтвердить вікно</p>
+            <p class="card-sub">Оберіть послугу, майстра та зручний час — ми підтвердимо візит</p>
             <label class="fld">
-              <span>Імʼя</span>
-              <input type="text" name="name" autocomplete="name" placeholder="Олена" required>
-            </label>
-            <label class="fld">
-              <span>Телефон</span>
-              <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required>
-            </label>
-            <label class="fld">
-              <span>Яка послуга</span>
+              <span>Послуга</span>
               <select name="service" required>
                 <option value="">Оберіть послугу</option>
-                <option>Манікюр</option>
-                <option>Педикюр</option>
-                <option>Макіяж</option>
-                <option>Зачіска, укладка</option>
-                <option>Брови</option>
-                <option>Вії</option>
-                <option>Депіляція</option>
-                <option>Образ повністю</option>
+                <option value="Манікюр">Манікюр · від 600 ₴</option>
+                <option value="Педикюр">Педикюр · від 350 ₴</option>
+                <option value="Макіяж">Макіяж · 1000 ₴</option>
+                <option value="Зачіска, укладка">Зачіска, укладка · від 800 ₴</option>
+                <option value="Образ повністю">Образ повністю · 2500 ₴</option>
+                <option value="Брови">Брови · від 300 ₴</option>
+                <option value="Вії">Вії · від 150 ₴</option>
+                <option value="Депіляція">Депіляція · від 50 ₴</option>
+              </select>
+            </label>
+            <label class="fld">
+              <span>Майстер</span>
+              <select name="master">
+                <option value="Будь-який вільний майстер">Майстер не важливий — найшвидший час</option>
+                <option value="Майстер №1">Майстер №1</option>
+                <option value="Майстер №2">Майстер №2</option>
+                <option value="Майстер №3">Майстер №3</option>
               </select>
             </label>
             <div class="fld-row">
@@ -643,6 +656,14 @@
                 <input type="time" name="time" required>
               </label>
             </div>
+            <label class="fld">
+              <span>Імʼя</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Олена" required>
+            </label>
+            <label class="fld">
+              <span>Телефон</span>
+              <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required>
+            </label>
             <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="btn btn--hot btn--full" type="submit">Записатися</button>
             <p class="frm-note" role="status" aria-live="polite"></p>
@@ -690,13 +711,20 @@
   <button class="lb-close" type="button" aria-label="Закрити">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
+  <button class="lb-nav lb-nav--prev" type="button" aria-label="Попереднє фото">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
   <figure class="lb-fig">
     <img src="" alt="">
     <figcaption></figcaption>
+    <span class="lb-cnt"></span>
   </figure>
+  <button class="lb-nav lb-nav--next" type="button" aria-label="Наступне фото">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
 </div>
 
 <script src="lead-config.js"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

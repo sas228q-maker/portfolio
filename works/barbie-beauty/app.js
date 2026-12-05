@@ -72,7 +72,7 @@
   });
 
   // ───────────────────────── ПЕРЕМИКАЧ ФОРМИ ЗАПИСУ
-  var swBtns = document.querySelectorAll(".book-sw");
+  var swBtns = document.querySelectorAll(".book-mode");
   var forms = document.querySelectorAll(".book-panel form[data-form]");
   function setBookMode(mode) {
     swBtns.forEach(function (b) {
@@ -105,35 +105,51 @@
     });
   });
 
-  // ───────────────────────── ЛАЙТБОКС ГАЛЕРЕЇ
+  // ───────────────────────── ЛАЙТБОКС ГАЛЕРЕЇ (з перемиканням вперед/назад)
   var lb = document.getElementById("lightbox");
   var lbImg = lb ? lb.querySelector("img") : null;
   var lbCap = lb ? lb.querySelector("figcaption") : null;
+  var lbCnt = lb ? lb.querySelector(".lb-cnt") : null;
   var lbClose = lb ? lb.querySelector(".lb-close") : null;
+  var lbPrev = lb ? lb.querySelector(".lb-nav--prev") : null;
+  var lbNext = lb ? lb.querySelector(".lb-nav--next") : null;
+  var galCards = Array.prototype.slice.call(document.querySelectorAll(".gal-card"));
+  var lbIdx = 0;
+
+  function showLightbox(idx) {
+    if (!lb || !lbImg || !galCards.length) return;
+    lbIdx = (idx + galCards.length) % galCards.length;
+    var card = galCards[lbIdx];
+    var img = card.querySelector("img");
+    if (!img) return;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    if (lbCap) lbCap.textContent = card.getAttribute("data-caption") || "";
+    if (lbCnt) lbCnt.textContent = (lbIdx + 1) + " / " + galCards.length;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
 
   function closeLightbox() {
     if (!lb) return;
     lb.hidden = true;
     document.body.style.overflow = "";
   }
-  if (lb && lbImg && lbCap) {
-    document.querySelectorAll(".gal-card").forEach(function (card) {
-      card.addEventListener("click", function () {
-        var img = card.querySelector("img");
-        if (!img) return;
-        lbImg.src = img.currentSrc || img.src;
-        lbImg.alt = img.alt;
-        lbCap.textContent = card.getAttribute("data-caption") || "";
-        lb.hidden = false;
-        document.body.style.overflow = "hidden";
-      });
+  if (lb && lbImg) {
+    galCards.forEach(function (card, i) {
+      card.addEventListener("click", function () { showLightbox(i); });
     });
     if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbPrev) lbPrev.addEventListener("click", function () { showLightbox(lbIdx - 1); });
+    if (lbNext) lbNext.addEventListener("click", function () { showLightbox(lbIdx + 1); });
     lb.addEventListener("click", function (e) {
       if (e.target === lb) closeLightbox();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !lb.hidden) closeLightbox();
+      if (lb.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showLightbox(lbIdx - 1);
+      if (e.key === "ArrowRight") showLightbox(lbIdx + 1);
     });
   }
 
@@ -188,6 +204,18 @@
     var starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>';
     var gSvg = '<svg class="rev-g-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" stroke="none" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" stroke="none" d="M5.2 14.2a7.2 7.2 0 0 1 0-4.4V6.7H1.2a12 12 0 0 0 0 10.6l4-3.1Z"/><path fill="#EA4335" stroke="none" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.2 6.7l4 3.1c1-2.9 3.6-5 6.8-5Z"/></svg>';
     revGrid.querySelectorAll(".rev-card").forEach(function (card) {
+      var p = card.querySelector("p");
+      if (p && p.scrollHeight > p.clientHeight + 2) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rev-more";
+        btn.textContent = "Читати повністю";
+        btn.addEventListener("click", function () {
+          var open = card.classList.toggle("is-expanded");
+          btn.textContent = open ? "Згорнути" : "Читати повністю";
+        });
+        card.appendChild(btn);
+      }
       var meta = document.createElement("div");
       meta.className = "rev-g-meta";
       meta.innerHTML = '<span class="rev-g-stars">' + starSvg + starSvg + starSvg + starSvg + starSvg + '</span>' +
@@ -252,6 +280,7 @@
     lines.push("Телефон: " + (field(form, "phone") || "-"));
     if (kind === "booking") {
       lines.push("Послуга: " + (field(form, "service") || "-"));
+      lines.push("Майстер: " + (field(form, "master") || "Будь-який вільний майстер"));
       lines.push("Дата: " + (prettyDate(field(form, "date")) || "-"));
       lines.push("Час: " + (field(form, "time") || "-"));
     }
