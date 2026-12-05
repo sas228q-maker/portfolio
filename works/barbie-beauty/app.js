@@ -225,46 +225,6 @@
     });
   }
 
-  // ───────────────────────── ТЕСТОВИЙ МОБІЛЬНИЙ ПЕРЕГЛЯД
-  var mobBtn = document.getElementById("mob-test-btn");
-  var mobPrev = document.getElementById("mob-preview");
-  var mobFrame = document.getElementById("mob-preview-iframe");
-  var mobLbl = document.querySelector(".mob-preview-lbl");
-  var isPreview = location.search.indexOf("preview=mobile") !== -1;
-
-  if (isPreview && mobBtn) mobBtn.hidden = true;
-
-  if (mobBtn && mobPrev && mobFrame) {
-    function closeMobPrev() {
-      mobPrev.hidden = true;
-      document.body.style.overflow = "";
-    }
-    mobBtn.addEventListener("click", function () {
-      if (!mobFrame.src) {
-        mobFrame.src = location.pathname + "?preview=mobile";
-      }
-      mobPrev.hidden = false;
-      document.body.style.overflow = "hidden";
-    });
-    mobPrev.querySelector(".mob-preview-close").addEventListener("click", closeMobPrev);
-    mobPrev.addEventListener("click", function (e) {
-      if (e.target === mobPrev) closeMobPrev();
-    });
-    mobPrev.querySelectorAll("[data-pw]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var w = b.getAttribute("data-pw");
-        mobFrame.style.width = w + "px";
-        if (mobLbl) mobLbl.textContent = "Телефон · " + w + "×844";
-        mobPrev.querySelectorAll("[data-pw]").forEach(function (x) {
-          x.classList.toggle("is-active", x === b);
-        });
-      });
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !mobPrev.hidden) closeMobPrev();
-    });
-  }
-
   // ───────────────────────── СЛАЙДЕР ВІДГУКІВ (стрілки на ПК і телефоні + перемикач стилю)
   var revGrid = document.getElementById("rev-grid");
   var revPrev = document.querySelector(".rev-arrow--prev");
