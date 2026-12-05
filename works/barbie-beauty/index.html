@@ -16,9 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-mob.jpg?v=3" media="(max-width: 720px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero.jpg?v=3" media="(min-width: 721px)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="preload" as="image" href="img/hero-mob.jpg?v=4" media="(max-width: 720px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.jpg?v=4" media="(min-width: 721px)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -87,8 +87,8 @@
   <section class="hero">
     <div class="hero-bg" aria-hidden="true">
       <picture>
-        <source media="(max-width: 720px)" srcset="img/hero-mob.jpg?v=3">
-        <img src="img/hero.jpg?v=3" width="1920" height="1080" alt="" fetchpriority="high">
+        <source media="(max-width: 720px)" srcset="img/hero-mob.jpg?v=4">
+        <img src="img/hero.jpg?v=4" width="1376" height="768" alt="" fetchpriority="high">
       </picture>
       <span class="hero-ring"></span>
     </div>
@@ -123,8 +123,8 @@
   <section class="adv">
     <div class="wrap adv-in">
       <div class="adv-i rv">
-        <span class="adv-ic">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c0-3.2 2.7-5.4 6-5.4s6 2.2 6 5.4"/><path d="M15.5 20c0-2.2 1-3.8 2.6-4.4"/></svg>
+        <span class="adv-ic adv-ic--team">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="100" class="ic-draw" cx="9" cy="8" r="3.2"/><path pathLength="100" class="ic-draw" d="M3 20c0-3.2 2.7-5.4 6-5.4s6 2.2 6 5.4"/><circle pathLength="100" class="ic-draw ic-sub" cx="17" cy="9.5" r="2.4"/><path pathLength="100" class="ic-draw ic-sub" d="M15.5 20c0-2.2 1-3.8 2.6-4.4"/></svg>
         </span>
         <div class="adv-tx">
           <b>Робота в 6 рук</b>
@@ -132,8 +132,8 @@
         </div>
       </div>
       <div class="adv-i rv">
-        <span class="adv-ic">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+        <span class="adv-ic adv-ic--shield">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" class="ic-draw ic-shield-body" d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6l-7-3Z"/><path pathLength="100" class="ic-draw ic-shield-check" d="m9 12 2.2 2.2L15.5 10"/></svg>
         </span>
         <div class="adv-tx">
           <b>Стерильні інструменти</b>
@@ -141,8 +141,8 @@
         </div>
       </div>
       <div class="adv-i rv">
-        <span class="adv-ic">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z"/><circle cx="12" cy="10.6" r="2.4"/></svg>
+        <span class="adv-ic adv-ic--pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-pin-group"><path pathLength="100" class="ic-draw" d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z"/><circle pathLength="100" class="ic-draw ic-pin-dot" cx="12" cy="10.6" r="2.4"/></g></svg>
         </span>
         <div class="adv-tx">
           <b>Центр Дубна · Парковка</b>
@@ -173,11 +173,13 @@
       <!-- Блок 1: Манікюр і педикюр -->
       <div class="svc-block" data-cat="nails">
         <div class="svc-head rv">
-          <span class="svc-ic">
+          <span class="svc-ic svc-ic--nails">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="8.5" y="2.5" width="7" height="4.5" rx="1.2"/>
-              <path d="M7 10h10l-1 9.3a2 2 0 0 1-2 1.7h-4a2 2 0 0 1-2-1.7L7 10Z"/>
-              <path d="M9.2 7h5.6"/>
+              <g class="ic-polish-cap">
+                <rect pathLength="100" class="ic-draw" x="8.5" y="2.5" width="7" height="4.5" rx="1.2"/>
+                <path pathLength="100" class="ic-draw" d="M9.2 7h5.6"/>
+              </g>
+              <path pathLength="100" class="ic-draw" d="M7 10h10l-1 9.3a2 2 0 0 1-2 1.7h-4a2 2 0 0 1-2-1.7L7 10Z"/>
             </svg>
           </span>
           <h3>Манікюр і педикюр</h3>
@@ -230,11 +232,11 @@
       <!-- Блок 2: Макіяж і волосся -->
       <div class="svc-block" data-cat="beauty">
         <div class="svc-head rv">
-          <span class="svc-ic">
+          <span class="svc-ic svc-ic--makeup">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="9" y="11.5" width="6" height="9" rx="1.2"/>
-              <path d="M9.4 11.5V7.2L14.6 4v7.5"/>
-              <path d="M9.4 15h5.2"/>
+              <path pathLength="100" class="ic-draw ic-lip-tip" d="M9.4 11.5V7.2L14.6 4v7.5"/>
+              <rect pathLength="100" class="ic-draw" x="9" y="11.5" width="6" height="9" rx="1.2"/>
+              <path pathLength="100" class="ic-draw" d="M9.4 15h5.2"/>
             </svg>
           </span>
           <h3>Макіяж і волосся</h3>
@@ -284,11 +286,11 @@
       <!-- Блок 3: Брови, вії, депіляція -->
       <div class="svc-block" data-cat="brows">
         <div class="svc-head rv">
-          <span class="svc-ic">
+          <span class="svc-ic svc-ic--brows">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M2.5 13.5s3.6-5.2 9.5-5.2 9.5 5.2 9.5 5.2-3.6 5.2-9.5 5.2-9.5-5.2-9.5-5.2Z"/>
-              <circle cx="12" cy="13.5" r="2.3"/>
-              <path d="M5.5 7.2 6.8 8.8M12 5.3v1.8M18.5 7.2 17.2 8.8"/>
+              <path pathLength="100" class="ic-draw ic-eye-arc" d="M2.5 13.5s3.6-5.2 9.5-5.2 9.5 5.2 9.5 5.2-3.6 5.2-9.5 5.2-9.5-5.2-9.5-5.2Z"/>
+              <circle pathLength="100" class="ic-draw ic-eye-pupil" cx="12" cy="13.5" r="2.3"/>
+              <path pathLength="100" class="ic-draw ic-eye-lash" d="M5.5 7.2 6.8 8.8M12 5.3v1.8M18.5 7.2 17.2 8.8"/>
             </svg>
           </span>
           <h3>Брови, вії, депіляція</h3>
@@ -360,27 +362,27 @@
 
       <div class="gal-strip" id="gal-strip">
         <figure class="gal-card rv" data-caption="Перлинний рожевий манікюр мигдалеподібної форми">
-          <img src="img/gal-5.jpg?v=3" width="900" height="1125" loading="lazy" decoding="async" alt="Перлинний рожевий манікюр мигдалеподібної форми">
+          <img src="img/gal-5.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Перлинний рожевий манікюр мигдалеподібної форми">
           <figcaption><span>01</span>Манікюр</figcaption>
         </figure>
         <figure class="gal-card rv" data-caption="Вечірній макіяж та голлівудська хвиля">
-          <img src="img/gal-4.jpg?v=3" width="900" height="1125" loading="lazy" decoding="async" alt="Вечірній макіяж та локони">
+          <img src="img/gal-4.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Вечірній макіяж та локони">
           <figcaption><span>02</span>Макіяж і волосся</figcaption>
         </figure>
         <figure class="gal-card rv" data-caption="Ламінування та архітектура брів">
-          <img src="img/gal-3.jpg?v=3" width="900" height="1125" loading="lazy" decoding="async" alt="Ламінування брів і вій">
+          <img src="img/gal-3.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Ламінування брів і вій">
           <figcaption><span>03</span>Брови і вії</figcaption>
         </figure>
-        <figure class="gal-card rv" data-caption="Святковий образ у студії Barbie Beauty">
-          <img src="img/gal-6.jpg?v=3" width="1140" height="1425" loading="lazy" decoding="async" alt="Святковий макіяж та укладка у студії Barbie Beauty">
+        <figure class="gal-card rv" data-caption="Святковий образ у неоновому світлі студії">
+          <img src="img/gal-6.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Святковий макіяж та укладка у неоновому світлі">
           <figcaption><span>04</span>Святковий образ</figcaption>
         </figure>
         <figure class="gal-card rv" data-caption="Нюдовий квадрат з мінімалістичним дизайном">
-          <img src="img/gal-1.jpg?v=3" width="1140" height="1425" loading="lazy" decoding="async" alt="Нюдовий манікюр квадратної форми">
+          <img src="img/gal-1.jpg?v=4" width="896" height="1120" loading="lazy" decoding="async" alt="Нюдовий манікюр квадратної форми">
           <figcaption><span>05</span>Гель-лак</figcaption>
         </figure>
-        <figure class="gal-card rv" data-caption="Чорний глянцевий манікюр">
-          <img src="img/gal-2.jpg?v=3" width="1140" height="1425" loading="lazy" decoding="async" alt="Чорний глянцевий манікюр">
+        <figure class="gal-card rv" data-caption="Вечірня укладка та глянцевий макіяж">
+          <img src="img/gal-2.jpg?v=4" width="614" height="768" loading="lazy" decoding="async" alt="Вечірня укладка та глянцевий макіяж">
           <figcaption><span>06</span>Глянець</figcaption>
         </figure>
       </div>
@@ -459,6 +461,50 @@
           </div>
           <p>«Дуже дякую дівчаткам за чудовий макіяж, який вийшов просто супер та тримався в найкращому вигляді всю подію. Окремо спасибі за зачіску, з якою ви мене дуже виручили!»</p>
         </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">М</span>
+            <div>
+              <b>Марина Король</b>
+              <span>5 місяців тому · Google</span>
+            </div>
+          </div>
+          <p>«І зачіска, і макіяж суперово витримали спеку. Дуже дякую вам, дівчатка, що зробили цей день ще особливішим — у вас золоті ручки!»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">I</span>
+            <div>
+              <b>Irynka Biliak</b>
+              <span>7 місяців тому · Google</span>
+            </div>
+          </div>
+          <p>«Робила макіяж і зачіску — кожного разу результат перевищує очікування. Все настільки акуратно, стильно і зі смаком, що дивишся в дзеркало і не хочеш йти. Настя — майстер своєї справи!»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">С</span>
+            <div>
+              <b>Софія Сидорова</b>
+              <span>рік тому · Google</span>
+            </div>
+          </div>
+          <p>«Ходжу сюди регулярно на манікюр: акуратно, стерильно, покриття носиться по 4–5 тижнів без жодного сколу. Приємна атмосфера, завжди чисто, ціни адекватні.»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">І</span>
+            <div>
+              <b>Ірина Голобородько</b>
+              <span>3 роки тому · Google</span>
+            </div>
+          </div>
+          <p>«Місце — просто дівочий рай, продумана кожна деталь інтерʼєру. Анастасія — профі своєї справи, не раз робила тут манікюр, зачіски та макіяж.»</p>
+        </article>
       </div>
     </div>
   </section>
@@ -470,7 +516,7 @@
         <div class="book-info rv">
           <p class="sec-kicker">Запис у студію</p>
           <h2>Забронюйте <span>свій час</span></h2>
-          <p class="book-lead">Оберіть зручний формат: залиште номер для швидкого дзвінка або вкажіть бажану послугу, дату й час. Заявка миттєво прийде адміністратору в Telegram.</p>
+          <p class="book-lead">Оберіть зручний формат: залиште номер для швидкого дзвінка або вкажіть бажану послугу, дату й час — ми звʼяжемось і підтвердимо візит.</p>
 
           <div class="contact-list">
             <a class="contact-item" href="tel:+380501858368">
@@ -626,6 +672,6 @@
 </div>
 
 <script src="lead-config.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
