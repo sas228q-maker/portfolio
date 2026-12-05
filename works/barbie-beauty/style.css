@@ -185,8 +185,8 @@ svg {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 70;
-  background: rgba(11, 9, 16, .92);
+  z-index: 95;
+  background: rgba(11, 9, 16, .94);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
 }
@@ -311,11 +311,14 @@ svg {
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.8px) rotate(-45deg); }
 
-/* Мобільний дровер (перекриває весь екран із власною шапкою та кнопкою закриття) */
+/* Мобільний дровер (плавно виїжджає з-під шапки без дублювання) */
 .drawer {
   position: fixed;
-  inset: 0;
-  z-index: 90;
+  top: 66px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 85;
   background: rgba(11, 9, 16, .98);
   backdrop-filter: blur(18px);
   overscroll-behavior: contain;
@@ -327,35 +330,12 @@ svg {
   pointer-events: none;
 }
 @keyframes drawerIn {
-  from { opacity: 0; transform: translateY(-10px); }
+  from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes drawerOut {
   from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translateY(-10px); }
-}
-.drawer-hdr {
-  border-bottom: 1px solid var(--line);
-  background: rgba(11, 9, 16, .96);
-}
-.drawer-close {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--hot);
-  background: rgba(255, 46, 136, .14);
-  color: var(--ink);
-  font-size: 22px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color .2s ease, color .2s ease, transform .2s var(--ease);
-}
-.drawer-close:hover { background: var(--hot); color: #14000B; transform: rotate(90deg); }
-@media (max-width: 390px) {
-  .drawer-close { width: 34px; height: 34px; }
+  to { opacity: 0; transform: translateY(-8px); }
 }
 .drawer-in {
   padding-top: 24px;
