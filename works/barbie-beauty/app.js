@@ -1,6 +1,4 @@
-/* Barbie Beauty - отправка заявок в Telegram.
-   Две формы: «Передзвоніть мені» и «Записатися».
-   Сервера нет: браузер шлёт запрос напрямую в Bot API. */
+/* Barbie Beauty — заявки в Telegram, мобільне меню, фільтр послуг, лайтбокс і анімації. */
 (function () {
   "use strict";
 
@@ -8,6 +6,125 @@
   var COOLDOWN = 60 * 1000;
   var lastSend = 0;
 
+  // ───────────────────────── ПРОГРЕС ПРОКРУТКИ
+  function updateScrollBar() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    doc.style.setProperty("--scroll-p", p.toFixed(4));
+  }
+  window.addEventListener("scroll", updateScrollBar, { passive: true });
+  updateScrollBar();
+
+  // ───────────────────────── МОБІЛЬНЕ МЕНЮ
+  var burger = document.querySelector(".burger");
+  var drawer = document.getElementById("mob-drawer");
+  function setDrawer(open) {
+    if (!burger || !drawer) return;
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    drawer.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  if (burger && drawer) {
+    burger.addEventListener("click", function () {
+      setDrawer(drawer.hidden);
+    });
+    drawer.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { setDrawer(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !drawer.hidden) setDrawer(false);
+    });
+  }
+
+  // ───────────────────────── ФІЛЬТР КАТЕГОРІЙ ПОСЛУГ
+  var tabs = document.querySelectorAll(".svc-tab");
+  var blocks = document.querySelectorAll(".svc-block");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var cat = tab.getAttribute("data-cat");
+      tabs.forEach(function (t) {
+        var active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      blocks.forEach(function (blk) {
+        var match = cat === "all" || blk.getAttribute("data-cat") === cat;
+        blk.hidden = !match;
+        if (match) {
+          blk.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); });
+        }
+      });
+    });
+  });
+
+  // ───────────────────────── ПЕРЕМИКАЧ ФОРМИ ЗАПИСУ
+  var swBtns = document.querySelectorAll(".book-sw");
+  var forms = document.querySelectorAll(".book-panel form[data-form]");
+  function setBookMode(mode) {
+    swBtns.forEach(function (b) {
+      var active = b.getAttribute("data-mode") === mode;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    forms.forEach(function (f) {
+      var active = f.getAttribute("data-form") === mode;
+      f.hidden = !active;
+    });
+  }
+  swBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      setBookMode(b.getAttribute("data-mode"));
+    });
+  });
+
+  document.querySelectorAll("[data-book-tab]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      setBookMode(el.getAttribute("data-book-tab"));
+    });
+  });
+
+  document.querySelectorAll("[data-pick-service]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      setBookMode("booking");
+      var sel = document.querySelector('form[data-form="booking"] select[name="service"]');
+      if (sel) sel.value = el.getAttribute("data-pick-service");
+    });
+  });
+
+  // ───────────────────────── ЛАЙТБОКС ГАЛЕРЕЇ
+  var lb = document.getElementById("lightbox");
+  var lbImg = lb ? lb.querySelector("img") : null;
+  var lbCap = lb ? lb.querySelector("figcaption") : null;
+  var lbClose = lb ? lb.querySelector(".lb-close") : null;
+
+  function closeLightbox() {
+    if (!lb) return;
+    lb.hidden = true;
+    document.body.style.overflow = "";
+  }
+  if (lb && lbImg && lbCap) {
+    document.querySelectorAll(".gal-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        var img = card.querySelector("img");
+        if (!img) return;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = card.getAttribute("data-caption") || "";
+        lb.hidden = false;
+        document.body.style.overflow = "hidden";
+      });
+    });
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !lb.hidden) closeLightbox();
+    });
+  }
+
+  // ───────────────────────── ВІДПРАВКА ЗАЯВОК У TELEGRAM
   function field(form, name) {
     var el = form.querySelector('[name="' + name + '"]');
     return el && el.value ? el.value.trim() : "";
@@ -16,8 +133,7 @@
   function prettyDate(iso) {
     if (!iso) return "";
     var p = iso.split("-");
-    if (p.length !== 3) return iso;
-    return p[2] + "." + p[1] + "." + p[0];
+    return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
   }
 
   function buildText(form, kind) {
@@ -70,18 +186,16 @@
     })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j && j.ok) { done(true); }
-        else { done(false, "Не вдалося надіслати"); }
+        if (j && j.ok) done(true);
+        else done(false, "Не вдалося надіслати");
       })
       .catch(function () { done(false, "Немає звʼязку, спробуйте ще"); });
   }
 
-  function bind(form) {
+  forms.forEach(function (form) {
     var kind = form.getAttribute("data-form");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-
-      // ловушка для спам-ботов: человек это поле не видит и не заполнит
       if (field(form, "company")) return;
 
       var now = Date.now();
@@ -107,48 +221,25 @@
         }
       });
     });
-  }
-
-  document.querySelectorAll("form[data-form]").forEach(bind);
-
-  // ───────────────────────── выпадающее меню «Послуги»
-  document.querySelectorAll("[data-drop]").forEach(function (drop) {
-    var btn = drop.querySelector(".nav-drop-btn");
-    if (!btn) return;
-    function setOpen(open) {
-      drop.toggleAttribute("data-open", open);
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      setOpen(!drop.hasAttribute("data-open"));
-    });
-    document.addEventListener("click", function () { setOpen(false); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setOpen(false);
-    });
-    drop.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () { setOpen(false); });
-    });
   });
 
-
-  // появление блоков при прокрутке
+  // ───────────────────────── АНІМАЦІЯ ПОЯВИ
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var items = document.querySelectorAll(".rv");
   if (reduced || !("IntersectionObserver" in window)) {
     items.forEach(function (el) { el.classList.add("in"); });
   } else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    }, { rootMargin: "0px 0px -4% 0px", threshold: 0.05 });
+
     items.forEach(function (el, i) {
-      el.style.transitionDelay = Math.min(i % 6, 5) * 55 + "ms";
+      el.style.transitionDelay = Math.min(i % 5, 4) * 50 + "ms";
       io.observe(el);
     });
   }

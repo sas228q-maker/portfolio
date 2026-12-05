@@ -2,28 +2,30 @@
 <html lang="uk" class="t-barbie">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbie Beauty - студія краси у Дубні</title>
-<meta name="description" content="Манікюр, педикюр, макіяж, зачіски, брови, вії та депіляція у Дубні. Прайс і запис через сайт.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbie Beauty — студія краси у Дубні</title>
+<meta name="description" content="Манікюр, педикюр, макіяж, зачіски, брови, вії та депіляція у Дубні. Шість майстрів, рейтинг 4.9 у Google. Повний прайс і запис через сайт.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0910">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta property="og:title" content="Barbie Beauty - студія краси у Дубні">
-<meta property="og:description" content="Манікюр, макіяж, зачіски, брови та вії. Запис через сайт.">
+<meta property="og:title" content="Barbie Beauty — студія краси у Дубні">
+<meta property="og:description" content="Манікюр, макіяж, зачіски, брови та вії у центрі Дубна. Повний прайс і швидкий запис.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-mob.jpg?v=2" media="(max-width: 720px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.jpg?v=2" media="(min-width: 721px)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
+<div class="scroll-bar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#services">До послуг</a>
 
-<header class="hdr">
+<header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="#top" aria-label="Barbie Beauty, на початок">
       <img src="img/mark.jpg" width="44" height="44" alt="">
@@ -33,45 +35,86 @@
     <nav class="nav" aria-label="Основна навігація">
       <a href="#services">Послуги</a>
       <a href="#works">Роботи</a>
-      <a href="#book">Записатися</a>
-      <a class="ig" href="https://www.instagram.com/barbie_beauty_dubno/" target="_blank" rel="noopener" aria-label="Instagram студії">
+      <a href="#reviews">Відгуки</a>
+      <a href="#book">Контакти</a>
+    </nav>
+
+    <div class="hdr-actions">
+      <a class="icon-btn" href="https://www.instagram.com/barbie_beauty_dubno/" target="_blank" rel="noopener" aria-label="Instagram студії">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="3" width="18" height="18" rx="5"/>
           <circle cx="12" cy="12" r="4"/>
-          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
         </svg>
       </a>
-    </nav>
-
-    <a class="btn btn--hot btn--sm hdr-cta" href="#book">Записатися</a>
+      <a class="hdr-tel" href="tel:+380632012055">+380 63 201 20 55</a>
+      <a class="btn btn--hot btn--sm hdr-cta" href="#book" data-book-tab="booking">Записатися</a>
+      <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mob-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 </header>
 
+<div class="drawer" id="mob-drawer" hidden>
+  <div class="drawer-in wrap">
+    <nav class="drawer-nav" aria-label="Мобільне меню">
+      <a href="#services">Послуги та прайс</a>
+      <a href="#works">Портфоліо робіт</a>
+      <a href="#reviews">Відгуки клієнтів</a>
+      <a href="#book">Запис та контакти</a>
+    </nav>
+    <div class="drawer-meta">
+      <a class="drawer-link" href="tel:+380632012055">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        <span>+380 63 201 20 55</span>
+      </a>
+      <a class="drawer-link" href="https://www.instagram.com/barbie_beauty_dubno/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>@barbie_beauty_dubno</span>
+      </a>
+      <p class="drawer-addr">вул. Данила Галицького, 9 · Щодня 09:00–18:00</p>
+    </div>
+    <a class="btn btn--hot btn--full" href="#book" data-book-tab="booking">Записатися на візит</a>
+  </div>
+</div>
+
 <main id="top">
 
-  <!-- ─────────────────────────── ПЕРВЫЙ ЭКРАН: фото на весь экран -->
+  <!-- ─────────────────────────── ПЕРВЫЙ ЭКРАН -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true">
       <picture>
-        <source media="(max-width: 720px)" srcset="img/hero-mob.jpg">
-        <img src="img/hero.jpg" width="1800" height="1013" alt="" fetchpriority="high">
+        <source media="(max-width: 720px)" srcset="img/hero-mob.jpg?v=2">
+        <img src="img/hero.jpg?v=2" width="1920" height="1080" alt="" fetchpriority="high">
       </picture>
       <span class="hero-ring"></span>
     </div>
 
     <div class="wrap hero-in">
       <div class="hero-tx">
-        <p class="kicker rv">Студія краси, Дубно</p>
-        <h1 class="rv">Краса<br>з характером</h1>
-        <p class="hero-sub rv">Манікюр, макіяж, зачіски, брови та вії. Шість майстрів в одному просторі - щоб усе встигнути за один візит.</p>
+        <p class="kicker rv">Студія краси · Дубно</p>
+        <h1 class="rv">Краса з<br><span>характером</span></h1>
+        <p class="hero-sub rv">Манікюр, макіяж, зачіски, брови та вії. Шість майстрів в одному просторі — щоб усе встигнути за один візит.</p>
+
+        <div class="hero-meta rv">
+          <span class="hero-price">Ціни — <b>від 50 ₴</b></span>
+          <span class="hero-dot" aria-hidden="true"></span>
+          <a class="hero-rate" href="#reviews">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+            <span><b>4.9</b> · 32 відгуки</span>
+          </a>
+        </div>
+
         <div class="hero-cta rv">
-          <a class="btn btn--hot" href="#book">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h2.2c.7 0 1.3.5 1.5 1.2l.7 2.7c.1.6-.1 1.2-.6 1.5l-1.3.9a12 12 0 0 0 5.7 5.7l.9-1.3c.3-.5.9-.7 1.5-.6l2.7.7c.7.2 1.2.8 1.2 1.5v2.2c0 .8-.7 1.5-1.5 1.5A15.5 15.5 0 0 1 4 5.5Z"/></svg>
+          <a class="btn btn--hot" href="#book" data-book-tab="callback">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
             Передзвоніть мені
           </a>
           <a class="btn btn--ghost" href="#services">Дивитись ціни</a>
         </div>
-        <p class="hero-note rv">Ціни - <b>від 50 ₴</b></p>
       </div>
     </div>
   </section>
@@ -80,19 +123,31 @@
   <section class="adv">
     <div class="wrap adv-in">
       <div class="adv-i rv">
-        <span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c0-3.2 2.7-5.4 6-5.4s6 2.2 6 5.4"/><path d="M15.5 20c0-2.2 1-3.8 2.6-4.4"/></svg></span>
-        <b>Шість майстрів</b>
-        <span>Манікюр, макіяж і волосся роблять одночасно - економить ваш час</span>
+        <span class="adv-ic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c0-3.2 2.7-5.4 6-5.4s6 2.2 6 5.4"/><path d="M15.5 20c0-2.2 1-3.8 2.6-4.4"/></svg>
+        </span>
+        <div class="adv-tx">
+          <b>Шість майстрів</b>
+          <span>Манікюр, макіяж і волосся робимо паралельно — економимо ваш час</span>
+        </div>
       </div>
       <div class="adv-i rv">
-        <span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
-        <b>Стерильні інструменти</b>
-        <span>Обробка після кожного клієнта, одноразові матеріали</span>
+        <span class="adv-ic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+        </span>
+        <div class="adv-tx">
+          <b>Стерильні інструменти</b>
+          <span>Повна обробка після кожного клієнта та одноразові витратники</span>
+        </div>
       </div>
       <div class="adv-i rv">
-        <span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z"/><circle cx="12" cy="10.6" r="2.4"/></svg></span>
-        <b>Центр Дубна</b>
-        <span>Поруч з усім - приїхати зручно, є де припаркуватися</span>
+        <span class="adv-ic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z"/><circle cx="12" cy="10.6" r="2.4"/></svg>
+        </span>
+        <div class="adv-tx">
+          <b>Центр Дубна</b>
+          <span>вул. Данила Галицького, 9 · Щодня з 09:00 до 18:00</span>
+        </div>
       </div>
     </div>
   </section>
@@ -101,226 +156,427 @@
   <section class="menu" id="services">
     <div class="wrap">
       <div class="menu-hd rv">
-        <h2>Послуги</h2>
-        <p>Повний прайс. Ціна залежить від довжини, обсягу та матеріалів</p>
+        <div>
+          <p class="sec-kicker">Прайс-лист</p>
+          <h2>Послуги та <span>ціни</span></h2>
+        </div>
+        <p class="menu-lead">Актуальний прайс студії. Точну суму майстер називає до початку процедури — залежно від довжини та складності.</p>
       </div>
 
-      <div class="svc-block">
+      <div class="svc-tabs rv" role="tablist" aria-label="Фільтр категорій послуг">
+        <button class="svc-tab is-active" type="button" role="tab" aria-selected="true" data-cat="all">Усі послуги</button>
+        <button class="svc-tab" type="button" role="tab" aria-selected="false" data-cat="nails">Манікюр і педикюр</button>
+        <button class="svc-tab" type="button" role="tab" aria-selected="false" data-cat="beauty">Макіяж і волосся</button>
+        <button class="svc-tab" type="button" role="tab" aria-selected="false" data-cat="brows">Брови, вії, депіляція</button>
+      </div>
+
+      <!-- Блок 1: Манікюр і педикюр -->
+      <div class="svc-block" data-cat="nails">
         <div class="svc-head rv">
-          <span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="8.5" y="2.5" width="7" height="4.5" rx="1.2"/>
-            <path d="M7 10h10l-1 9.3a2 2 0 0 1-2 1.7h-4a2 2 0 0 1-2-1.7L7 10Z"/>
-            <path d="M9.2 7h5.6"/>
-          </svg></span>
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8.5" y="2.5" width="7" height="4.5" rx="1.2"/>
+              <path d="M7 10h10l-1 9.3a2 2 0 0 1-2 1.7h-4a2 2 0 0 1-2-1.7L7 10Z"/>
+              <path d="M9.2 7h5.6"/>
+            </svg>
+          </span>
           <h3>Манікюр і педикюр</h3>
           <span class="svc-price">від 350 ₴</span>
+          <a class="svc-pick" href="#book" data-pick-service="Манікюр">Записатися</a>
         </div>
+
         <div class="price-grid">
           <div class="price-block rv">
-            <h4 class="pb-t"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5A1.6 1.6 0 0 1 12.2 5.5V11"/><path d="M12.2 10.5V4.5a1.6 1.6 0 0 1 3.2 0v6"/><path d="M15.4 10.5V6.5a1.6 1.6 0 0 1 3.2 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-6-6v-2.5a1.6 1.6 0 0 1 3.2 0"/></svg></span>Манікюр</h4>
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5A1.6 1.6 0 0 1 12.2 5.5V11"/><path d="M12.2 10.5V4.5a1.6 1.6 0 0 1 3.2 0v6"/><path d="M15.4 10.5V6.5a1.6 1.6 0 0 1 3.2 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-6-6v-2.5a1.6 1.6 0 0 1 3.2 0"/></svg></span>
+              Манікюр
+            </h4>
             <ul class="pr">
-              <li><span>Корекція гель-лак</span><i>600</i></li>
-              <li><span>Покриття гель, S (1-2 нігті)</span><i>700</i></li>
-              <li><span>Покриття гель, M (3-4 нігті)</span><i>800</i></li>
-              <li><span>Покриття гель, L (5+ нігтів)</span><i>1000</i></li>
-              <li><span>Нарощення, S (1-2 нігті)</span><i>800</i></li>
-              <li><span>Нарощення, M (3-4 нігті)</span><i>900</i></li>
-              <li><span>Нарощення, L (5+ нігтів)</span><i>1050</i></li>
+              <li><span>Корекція гель-лак</span><i>600 ₴</i></li>
+              <li><span>Покриття гель, S (1–2 нігті)</span><i>700 ₴</i></li>
+              <li><span>Покриття гель, M (3–4 нігті)</span><i>800 ₴</i></li>
+              <li><span>Покриття гель, L (5+ нігтів)</span><i>1000 ₴</i></li>
+              <li><span>Нарощення, S (1–2 нігті)</span><i>800 ₴</i></li>
+              <li><span>Нарощення, M (3–4 нігті)</span><i>900 ₴</i></li>
+              <li><span>Нарощення, L (5+ нігтів)</span><i>1050 ₴</i></li>
             </ul>
           </div>
+
           <div class="price-block rv">
-            <h4 class="pb-t"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.4 6 10.3A6 6 0 0 1 6 13.3C6 10.4 8.5 7.2 12 3Z"/></svg></span>Педикюр</h4>
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.4 6 10.3A6 6 0 0 1 6 13.3C6 10.4 8.5 7.2 12 3Z"/></svg></span>
+              Педикюр
+            </h4>
             <ul class="pr">
-              <li><span>Повний педикюр, без покриття</span><i>600</i></li>
-              <li><span>Повний педикюр + покриття</span><i>800</i></li>
-              <li><span>Гігієна, пальчики + покриття</span><i>550</i></li>
-              <li><span>Гігієна, пальчики без покриття</span><i>350</i></li>
+              <li><span>Повний педикюр, без покриття</span><i>600 ₴</i></li>
+              <li><span>Повний педикюр + покриття</span><i>800 ₴</i></li>
+              <li><span>Гігієна, пальчики + покриття</span><i>550 ₴</i></li>
+              <li><span>Гігієна, пальчики без покриття</span><i>350 ₴</i></li>
             </ul>
-            <h4 class="pb-t mt"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6.3 6.3l3 3M14.7 14.7l3 3M17.7 6.3l-3 3M9.3 14.7l-3 3"/></svg></span>Додатково</h4>
+
+            <h4 class="pb-t mt">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="2.2"/></svg></span>
+              Додатково
+            </h4>
             <ul class="pr">
-              <li><span>Дизайн, 1 нігтик</span><i>60</i></li>
-              <li><span>Обробка оніхолізису</span><i>100</i></li>
-              <li><span>Для чоловіків</span><i>150</i></li>
+              <li><span>Дизайн, 1 нігтик</span><i>60 ₴</i></li>
+              <li><span>Обробка оніхолізису</span><i>100 ₴</i></li>
+              <li><span>Для чоловіків</span><i>150 ₴</i></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div class="svc-block">
+      <!-- Блок 2: Макіяж і волосся -->
+      <div class="svc-block" data-cat="beauty">
         <div class="svc-head rv">
-          <span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="9" y="11.5" width="6" height="9" rx="1.2"/>
-            <path d="M9.4 11.5V7.2L14.6 4v7.5"/>
-            <path d="M9.4 15h5.2"/>
-          </svg></span>
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="11.5" width="6" height="9" rx="1.2"/>
+              <path d="M9.4 11.5V7.2L14.6 4v7.5"/>
+              <path d="M9.4 15h5.2"/>
+            </svg>
+          </span>
           <h3>Макіяж і волосся</h3>
           <span class="svc-price">від 800 ₴</span>
+          <a class="svc-pick" href="#book" data-pick-service="Макіяж">Записатися</a>
         </div>
+
         <div class="price-grid">
           <div class="price-block rv">
-            <h4 class="pb-t"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6.3 6.3l3 3M14.7 14.7l3 3M17.7 6.3l-3 3M9.3 14.7l-3 3"/></svg></span>Образ</h4>
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.3L20 10.5l-5.8 2.2L12 18l-2.2-5.3L4 10.5l5.8-2.2L12 3Z"/></svg></span>
+              Образ
+            </h4>
             <ul class="pr">
-              <li><span>Весільний, макіяж + зачіска</span><i>2500</i></li>
-              <li><span>Випускний, макіяж + зачіска</span><i>2500</i></li>
-              <li><span>Великі церковні свята</span><i>2500</i></li>
+              <li><span>Весільний, макіяж + зачіска</span><i>2500 ₴</i></li>
+              <li><span>Випускний, макіяж + зачіска</span><i>2500 ₴</i></li>
+              <li><span>Великі церковні свята</span><i>2500 ₴</i></li>
             </ul>
-            <h4 class="pb-t mt"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5 20.5 9 9 20.5 3.5 15 15 3.5Z"/><path d="m14 10 2.5 2.5"/></svg></span>Макіяж</h4>
+
+            <h4 class="pb-t mt">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5 20.5 9 9 20.5 3.5 15 15 3.5Z"/><path d="m14 10 2.5 2.5"/></svg></span>
+              Макіяж
+            </h4>
             <ul class="pr">
-              <li><span>Нюд</span><i>1000</i></li>
-              <li><span>Інстаграм, яскравий</span><i>1000</i></li>
-              <li><span>Вечірній</span><i>1000</i></li>
+              <li><span>Нюд</span><i>1000 ₴</i></li>
+              <li><span>Інстаграм, яскравий</span><i>1000 ₴</i></li>
+              <li><span>Вечірній</span><i>1000 ₴</i></li>
             </ul>
           </div>
+
           <div class="price-block rv">
-            <h4 class="pb-t"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0"/></svg></span>Волосся</h4>
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5c3-3 6 3 9 0s6 3 9 0"/><path d="M3 14.5c3-3 6 3 9 0s6 3 9 0"/></svg></span>
+              Волосся
+            </h4>
             <ul class="pr">
-              <li><span>Укладка браш, з миттям</span><i>800</i></li>
-              <li><span>Локони, голлівудська хвиля</span><i>1000</i></li>
-              <li><span>Напівзібрана зачіска</span><i>1000</i></li>
-              <li><span>Пучок, ракушка, хвіст + елемент</span><i>1000</i></li>
+              <li><span>Укладка браш, з миттям</span><i>800 ₴</i></li>
+              <li><span>Локони, голлівудська хвиля</span><i>1000 ₴</i></li>
+              <li><span>Напівзібрана зачіска</span><i>1000 ₴</i></li>
+              <li><span>Пучок, ракушка, хвіст + елемент</span><i>1000 ₴</i></li>
             </ul>
-            <p class="price-note">Усі стайлери, невидимки та шпильки - свої. Купувати нічого не треба, окрім ваших аксесуарів.</p>
+            <p class="price-note">Усі стайлери, невидимки та шпильки — свої. Купувати нічого не треба, окрім ваших аксесуарів.</p>
           </div>
         </div>
       </div>
 
-      <div class="svc-block">
+      <!-- Блок 3: Брови, вії, депіляція -->
+      <div class="svc-block" data-cat="brows">
         <div class="svc-head rv">
-          <span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2.5 13.5s3.6-5.2 9.5-5.2 9.5 5.2 9.5 5.2-3.6 5.2-9.5 5.2-9.5-5.2-9.5-5.2Z"/>
-            <circle cx="12" cy="13.5" r="2.3"/>
-            <path d="M5.5 7.2 6.8 8.8M12 5.3v1.8M18.5 7.2 17.2 8.8"/>
-          </svg></span>
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 13.5s3.6-5.2 9.5-5.2 9.5 5.2 9.5 5.2-3.6 5.2-9.5 5.2-9.5-5.2-9.5-5.2Z"/>
+              <circle cx="12" cy="13.5" r="2.3"/>
+              <path d="M5.5 7.2 6.8 8.8M12 5.3v1.8M18.5 7.2 17.2 8.8"/>
+            </svg>
+          </span>
           <h3>Брови, вії, депіляція</h3>
           <span class="svc-price">від 50 ₴</span>
+          <a class="svc-pick" href="#book" data-pick-service="Брови">Записатися</a>
         </div>
+
         <div class="price-grid">
           <div class="price-block rv">
-            <h4 class="pb-t"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c4-3.5 7.5-5 10-5s6 1.5 10 5"/><path d="M4.5 16.5 6 15M8 18l1-1.6M12 18.8v-1.8M16 18l-1-1.6M19.5 16.5 18 15"/></svg></span>Брови</h4>
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c4-3.5 7.5-5 10-5s6 1.5 10 5"/><path d="M4.5 16.5 6 15M8 18l1-1.6M12 18.8v-1.8M16 18l-1-1.6M19.5 16.5 18 15"/></svg></span>
+              Брови
+            </h4>
             <ul class="pr">
-              <li><span>Фарбування + корекція форми</span><i>400</i></li>
-              <li><span>Корекція форми</span><i>300</i></li>
-              <li><span>Ламінування</span><i>450</i></li>
-              <li><span>Ламінування + фарбування</span><i>600</i></li>
+              <li><span>Фарбування + корекція форми</span><i>400 ₴</i></li>
+              <li><span>Корекція форми</span><i>300 ₴</i></li>
+              <li><span>Ламінування</span><i>450 ₴</i></li>
+              <li><span>Ламінування + фарбування</span><i>600 ₴</i></li>
             </ul>
-            <h4 class="pb-t mt"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>Вії</h4>
+
+            <h4 class="pb-t mt">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-5.5 10-5.5S22 12 22 12s-3.5 5.5-10 5.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+              Вії
+            </h4>
             <ul class="pr">
-              <li><span>Фарбування вій</span><i>150</i></li>
-              <li><span>Ламінування вій</span><i>600</i></li>
+              <li><span>Фарбування вій</span><i>150 ₴</i></li>
+              <li><span>Ламінування вій</span><i>600 ₴</i></li>
             </ul>
           </div>
+
           <div class="price-block rv">
-            <h4 class="pb-t"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.4 6 10.3A6 6 0 0 1 6 13.3C6 10.4 8.5 7.2 12 3Z"/></svg></span>Депіляція</h4>
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.4 6 10.3A6 6 0 0 1 6 13.3C6 10.4 8.5 7.2 12 3Z"/></svg></span>
+              Депіляція
+            </h4>
             <ul class="pr">
-              <li><span>Обличчя</span><i>150</i></li>
-              <li><span>Вушка</span><i>70</i></li>
-              <li><span>Ніс</span><i>50</i></li>
-              <li><span>Шия</span><i>100</i></li>
-              <li><span>Вусики</span><i>100</i></li>
+              <li><span>Обличчя</span><i>150 ₴</i></li>
+              <li><span>Вушка</span><i>70 ₴</i></li>
+              <li><span>Ніс</span><i>50 ₴</i></li>
+              <li><span>Шия</span><i>100 ₴</i></li>
+              <li><span>Вусики</span><i>100 ₴</i></li>
             </ul>
-            <h4 class="pb-t mt"><span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Комплекс</h4>
+
+            <h4 class="pb-t mt">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m9 12 2 2 4-4"/></svg></span>
+              Комплекс
+            </h4>
             <ul class="pr">
-              <li><span>Вії або брови + фарбування</span><i>1100</i></li>
+              <li><span>Вії або брови + фарбування</span><i>1100 ₴</i></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <a class="btn btn--hot btn--wide rv" href="#book">Записатися</a>
+      <a class="btn btn--hot btn--wide rv" href="#book" data-book-tab="booking">Записатися на послугу</a>
     </div>
   </section>
 
-  <!-- ─────────────────────────── РАБОТИ -->
+  <!-- ─────────────────────────── РАБОТЫ -->
   <section class="gal" id="works">
     <div class="wrap">
       <div class="gal-hd rv">
-        <h2>Роботи</h2>
-        <p>З нашого Instagram - манікюр, макіяж, інтерʼєр</p>
+        <div>
+          <p class="sec-kicker">Портфоліо</p>
+          <h2>Роботи <span>студії</span></h2>
+        </div>
+        <p class="gal-sub">Манікюр, вечірній макіяж, укладка та брови. Натисніть на фото, щоб роздивитися ближче.</p>
       </div>
-      <div class="gal-strip">
-        <figure class="rv"><img src="img/gal-1.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Нюдовий манікюр квадратної форми"></figure>
-        <figure class="rv"><img src="img/gal-2.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Чорний глянцевий манікюр"></figure>
-        <figure class="rv"><img src="img/gal-3.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Інтерʼєр студії з неоновою аркою"></figure>
-        <figure class="rv"><img src="img/gal-4.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Рожевий манікюр і образ"></figure>
-        <figure class="rv"><img src="img/gal-5.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Студія Barbie Beauty"></figure>
-        <figure class="rv"><img src="img/gal-6.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Вечірній макіяж"></figure>
+
+      <div class="gal-strip" id="gal-strip">
+        <figure class="gal-card rv" data-caption="Перлинний рожевий манікюр мигдалеподібної форми">
+          <img src="img/gal-5.jpg?v=2" width="900" height="1125" loading="lazy" decoding="async" alt="Перлинний рожевий манікюр мигдалеподібної форми">
+          <figcaption><span>01</span>Манікюр</figcaption>
+        </figure>
+        <figure class="gal-card rv" data-caption="Вечірній макіяж та голлівудська хвиля">
+          <img src="img/gal-4.jpg?v=2" width="900" height="1125" loading="lazy" decoding="async" alt="Вечірній макіяж та локони">
+          <figcaption><span>02</span>Макіяж і волосся</figcaption>
+        </figure>
+        <figure class="gal-card rv" data-caption="Ламінування та архітектура брів">
+          <img src="img/gal-3.jpg?v=2" width="900" height="1125" loading="lazy" decoding="async" alt="Ламінування брів і вій">
+          <figcaption><span>03</span>Брови і вії</figcaption>
+        </figure>
+        <figure class="gal-card rv" data-caption="Святковий образ у студії Barbie Beauty">
+          <img src="img/gal-6.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Святковий макіяж та укладка у студії Barbie Beauty">
+          <figcaption><span>04</span>Святковий образ</figcaption>
+        </figure>
+        <figure class="gal-card rv" data-caption="Нюдовий квадрат з мінімалістичним дизайном">
+          <img src="img/gal-1.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Нюдовий манікюр квадратної форми">
+          <figcaption><span>05</span>Гель-лак</figcaption>
+        </figure>
+        <figure class="gal-card rv" data-caption="Чорний глянцевий манікюр">
+          <img src="img/gal-2.jpg" width="760" height="950" loading="lazy" decoding="async" alt="Чорний глянцевий манікюр">
+          <figcaption><span>06</span>Глянець</figcaption>
+        </figure>
       </div>
-      <a class="gal-more rv" href="https://www.instagram.com/barbie_beauty_dubno/" target="_blank" rel="noopener">
-        Більше робіт в Instagram
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+
+      <div class="gal-foot rv">
+        <a class="gal-more" href="https://www.instagram.com/barbie_beauty_dubno/" target="_blank" rel="noopener">
+          Більше робіт в Instagram @barbie_beauty_dubno
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ─────────────────────────── ЗАЯВКИ -->
+  <!-- ─────────────────────────── ВІДГУКИ -->
+  <section class="rev" id="reviews">
+    <div class="wrap">
+      <div class="rev-hd rv">
+        <div>
+          <p class="sec-kicker">Google Карти</p>
+          <h2>Відгуки <span>клієнтів</span></h2>
+        </div>
+        <a class="rev-badge" href="https://www.google.com/maps/place/Barbie+beauty/data=!4m7!3m6!1s0x472f9dbf8cca3af3:0x9f88e9499ed58a12!8m2!3d50.4177265!4d25.7396978!16s%2Fg%2F11y1xm83k6!19sChIJ8zrKjL-dL0cREorVnknpiJ8?authuser=0&hl=uk" target="_blank" rel="noopener">
+          <span class="rev-score">4.9</span>
+          <span class="rev-stars" aria-label="Рейтинг 4.9 з 5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="rev-cnt">32 відгуки у Google</span>
+        </a>
+      </div>
+
+      <div class="rev-grid">
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">О</span>
+            <div>
+              <b>Олександра Самчук</b>
+              <span>3 тижні тому · Google</span>
+            </div>
+          </div>
+          <p>«Дуже приємна атмосфера, затишок, привітний персонал і професійний підхід до кожного клієнта. Майстри уважно прислухаються до побажань, враховують усі деталі та виконують роботу з любовʼю. Однозначно рекомендую!»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">О</span>
+            <div>
+              <b>Оксана Галуха</b>
+              <span>5 місяців тому · Google</span>
+            </div>
+          </div>
+          <p>«Я в захваті від свого образу! Зачіска вийшла саме такою, як я мріяла: красиві локони, обʼєм і кожна деталь продумана до дрібниць. Макіяж дуже ніжний, гармонійний та водночас святковий.»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">В</span>
+            <div>
+              <b>Вікторія Малюта</b>
+              <span>4 місяці тому · Google</span>
+            </div>
+          </div>
+          <p>«Неодноразово робила у власниці студії Анастасії макіяж та зачіску. Знаю, що можу довіритись дівчаткам — манікюр вони теж роблять швидко, акуратно, ніжно та дуже професійно.»</p>
+        </article>
+
+        <article class="rev-card rv">
+          <div class="rev-top">
+            <span class="rev-av" aria-hidden="true">Н</span>
+            <div>
+              <b>Наталя Семеренко</b>
+              <span>місяць тому · Google</span>
+            </div>
+          </div>
+          <p>«Дуже дякую дівчаткам за чудовий макіяж, який вийшов просто супер та тримався в найкращому вигляді всю подію. Окремо спасибі за зачіску, з якою ви мене дуже виручили!»</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── ЗАПИСЬ И КОНТАКТЫ -->
   <section class="book" id="book">
     <div class="wrap">
-      <div class="book-hd rv">
-        <h2>Записатися</h2>
-        <p>Оберіть зручний спосіб - заявка прийде майстру в Telegram</p>
-      </div>
+      <div class="book-layout">
+        <div class="book-info rv">
+          <p class="sec-kicker">Запис у студію</p>
+          <h2>Забронюйте <span>свій час</span></h2>
+          <p class="book-lead">Оберіть зручний формат: залиште номер для швидкого дзвінка або вкажіть бажану послугу, дату й час. Заявка миттєво прийде адміністратору в Telegram.</p>
 
-      <div class="book-grid">
-        <form class="card rv" data-form="callback" novalidate>
-          <h3>Передзвоніть мені</h3>
-          <p class="card-sub">Залиште номер - зателефонуємо і підберемо час</p>
-          <label class="fld">
-            <span>Імʼя</span>
-            <input type="text" name="name" autocomplete="name" placeholder="Олена" required>
-          </label>
-          <label class="fld">
-            <span>Телефон</span>
-            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required>
-          </label>
-          <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn--hot btn--full" type="submit">Передзвоніть мені</button>
-          <p class="frm-note" role="status" aria-live="polite"></p>
-        </form>
+          <div class="contact-list">
+            <a class="contact-item" href="tel:+380632012055">
+              <span class="contact-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              </span>
+              <div>
+                <small>Телефон</small>
+                <strong>+380 63 201 20 55</strong>
+              </div>
+            </a>
 
-        <form class="card rv" data-form="booking" novalidate>
-          <h3>Записатися</h3>
-          <p class="card-sub">Напишіть, коли вам зручно - підтвердимо час</p>
-          <label class="fld">
-            <span>Імʼя</span>
-            <input type="text" name="name" autocomplete="name" placeholder="Олена" required>
-          </label>
-          <label class="fld">
-            <span>Телефон</span>
-            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required>
-          </label>
-          <label class="fld">
-            <span>Яка послуга</span>
-            <select name="service" required>
-              <option value="">Оберіть</option>
-              <option>Манікюр</option>
-              <option>Педикюр</option>
-              <option>Макіяж</option>
-              <option>Зачіска, укладка</option>
-              <option>Брови</option>
-              <option>Вії</option>
-              <option>Депіляція</option>
-              <option>Образ повністю</option>
-            </select>
-          </label>
-          <div class="fld-row">
-            <label class="fld">
-              <span>Дата</span>
-              <input type="date" name="date" required>
-            </label>
-            <label class="fld">
-              <span>Час</span>
-              <input type="time" name="time" required>
-            </label>
+            <a class="contact-item" href="https://www.google.com/maps/place/Barbie+beauty/data=!4m7!3m6!1s0x472f9dbf8cca3af3:0x9f88e9499ed58a12!8m2!3d50.4177265!4d25.7396978!16s%2Fg%2F11y1xm83k6!19sChIJ8zrKjL-dL0cREorVnknpiJ8?authuser=0&hl=uk" target="_blank" rel="noopener">
+              <span class="contact-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z"/><circle cx="12" cy="10.6" r="2.4"/></svg>
+              </span>
+              <div>
+                <small>Адреса</small>
+                <strong>вул. Данила Галицького, 9, Дубно</strong>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <span class="contact-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <div>
+                <small>Графік роботи</small>
+                <strong>Щодня, 09:00 – 18:00</strong>
+              </div>
+            </div>
+
+            <a class="contact-item" href="https://www.instagram.com/barbie_beauty_dubno/" target="_blank" rel="noopener">
+              <span class="contact-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <div>
+                <small>Instagram</small>
+                <strong>@barbie_beauty_dubno</strong>
+              </div>
+            </a>
           </div>
-          <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn--hot btn--full" type="submit">Записатися</button>
-          <p class="frm-note" role="status" aria-live="polite"></p>
-        </form>
-      </div>
+        </div>
 
-      <div class="book-call rv">
-        <span>Або телефоном</span>
-        <a href="tel:+380632012055">+380 63 201 20 55</a>
+        <div class="book-panel rv">
+          <div class="book-switch" role="tablist" aria-label="Спосіб запису">
+            <button class="book-sw is-active" type="button" role="tab" aria-selected="true" data-mode="callback">Передзвоніть</button>
+            <button class="book-sw" type="button" role="tab" aria-selected="false" data-mode="booking">Записатися</button>
+          </div>
+
+          <form class="card is-active" data-form="callback" novalidate>
+            <h3>Швидкий дзвінок</h3>
+            <p class="card-sub">Залиште номер — зателефонуємо та підберемо зручний час</p>
+            <label class="fld">
+              <span>Імʼя</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Олена" required>
+            </label>
+            <label class="fld">
+              <span>Телефон</span>
+              <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required>
+            </label>
+            <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn--hot btn--full" type="submit">Передзвоніть мені</button>
+            <p class="frm-note" role="status" aria-live="polite"></p>
+          </form>
+
+          <form class="card" data-form="booking" hidden novalidate>
+            <h3>Запис на послугу</h3>
+            <p class="card-sub">Вкажіть бажану дату й час — адміністратор підтвердить вікно</p>
+            <label class="fld">
+              <span>Імʼя</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Олена" required>
+            </label>
+            <label class="fld">
+              <span>Телефон</span>
+              <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required>
+            </label>
+            <label class="fld">
+              <span>Яка послуга</span>
+              <select name="service" required>
+                <option value="">Оберіть послугу</option>
+                <option>Манікюр</option>
+                <option>Педикюр</option>
+                <option>Макіяж</option>
+                <option>Зачіска, укладка</option>
+                <option>Брови</option>
+                <option>Вії</option>
+                <option>Депіляція</option>
+                <option>Образ повністю</option>
+              </select>
+            </label>
+            <div class="fld-row">
+              <label class="fld">
+                <span>Дата</span>
+                <input type="date" name="date" required>
+              </label>
+              <label class="fld">
+                <span>Час</span>
+                <input type="time" name="time" required>
+              </label>
+            </div>
+            <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn--hot btn--full" type="submit">Записатися</button>
+            <p class="frm-note" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -329,20 +585,27 @@
 
 <footer class="ftr">
   <div class="wrap ftr-in">
-    <div>
+    <div class="ftr-left">
       <span class="ftr-brand">Barbie Beauty</span>
-      <span>Студія краси, Дубно</span>
+      <span>Студія краси · вул. Данила Галицького, 9, Дубно</span>
     </div>
-    <div>
+    <div class="ftr-right">
       <a href="https://www.instagram.com/barbie_beauty_dubno/" target="_blank" rel="noopener">Instagram</a>
       <a href="tel:+380632012055">+380 63 201 20 55</a>
       <a href="privacy.html">Умови та конфіденційність</a>
     </div>
   </div>
-  <div class="wrap ftr-disc">
-    Макет сайту. Ціни взяті з прайсу студії. Фото - з Instagram студії та приклад, замінимо на ваші.
-  </div>
 </footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Перегляд фото">
+  <button class="lb-close" type="button" aria-label="Закрити">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <figure class="lb-fig">
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
 
 <script src="lead-config.js"></script>
 <script src="app.js"></script>
