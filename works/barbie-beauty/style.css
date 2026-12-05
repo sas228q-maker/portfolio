@@ -1456,14 +1456,14 @@ a.contact-item:hover {
 .lb-close svg { width: 20px; height: 20px; }
 .lb-close:hover { border-color: var(--hot); color: var(--hot); }
 .lb-fig {
-  max-width: 520px;
-  width: 100%;
+  max-width: min(92vw, 560px);
   text-align: center;
 }
 .lb-fig img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   max-height: 74vh;
-  object-fit: contain;
+  height: auto;
   border-radius: 16px;
   border: 1px solid rgba(255, 46, 136, .35);
   box-shadow: 0 0 60px rgba(255, 46, 136, .2);
