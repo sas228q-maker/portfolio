@@ -114,16 +114,73 @@
       flex-direction: column;
     }
     .card.hidden { display: none; }
-    .thumb {
+    .gallery {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      object-fit: cover;
-      object-position: top center;
       background: #0a0c10;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      user-select: none;
+    }
+    .thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
       cursor: zoom-in;
       display: block;
     }
+    .thumb.is-screen {
+      object-position: top center;
+    }
+    .gal-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 17, 21, 0.72);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gal-btn:hover { background: rgba(15, 17, 21, 0.92); }
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+    .gal-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 17, 21, 0.78);
+      color: #e6e9ef;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .gal-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      display: flex;
+      gap: 4px;
+    }
+    .gal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+    .gal-dot.active { background: var(--accent); }
     .card-body {
       padding: 14px;
       display: flex;
@@ -203,9 +260,39 @@
     }
     .lightbox.open { display: flex; }
     .lightbox img {
-      max-width: 100%;
-      max-height: 92vh;
+      max-width: 92vw;
+      max-height: 88vh;
       border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(23, 26, 33, 0.88);
+      color: #fff;
+      border: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+    .lb-cap {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 17, 21, 0.85);
+      color: var(--text);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
       border: 1px solid var(--border);
     }
   </style>
@@ -250,7 +337,13 @@
       <h2>Отели (Booking.com / Hotels24)</h2>
       <div class="grid">
         <article class="card" data-cat="hotel">
-          <img class="thumb" src="screenshots/hotel_dubno.jpg" alt="Готель Дубно" loading="lazy" />
+          <div class="gallery" data-slug="hotel_dubno" data-idx="0">
+            <img class="thumb" src="photos/hotel_dubno/1.jpg" alt="Готель Дубно" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Свободно на 31.12–01.01</span>
@@ -268,7 +361,13 @@
         </article>
 
         <article class="card" data-cat="hotel">
-          <img class="thumb" src="screenshots/hotel_khmelyar.jpg" alt="Готель Хмеляр" loading="lazy" />
+          <div class="gallery" data-slug="hotel_khmelyar" data-idx="0">
+            <img class="thumb" src="photos/hotel_khmelyar/1.jpg" alt="Готель Хмеляр" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Свободно</span>
@@ -288,7 +387,13 @@
         </article>
 
         <article class="card" data-cat="hotel">
-          <img class="thumb" src="screenshots/hotel_fermerska_hata.jpg" alt="Fermerska Hata" loading="lazy" />
+          <div class="gallery" data-slug="hotel_fermerska_hata" data-idx="0">
+            <img class="thumb" src="photos/hotel_fermerska_hata/1.jpg" alt="Fermerska Hata" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge bad">Распродано на 31.12–01.01</span>
@@ -304,7 +409,13 @@
         </article>
 
         <article class="card" data-cat="hotel">
-          <img class="thumb" src="screenshots/hotel_golden_lion.jpg" alt="Hotel Golden Lion" loading="lazy" />
+          <div class="gallery" data-slug="hotel_golden_lion" data-idx="0">
+            <img class="thumb" src="photos/hotel_golden_lion/1.jpg" alt="Hotel Golden Lion" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge bad">Распродано на 31.12–01.01</span>
@@ -320,7 +431,13 @@
         </article>
 
         <article class="card" data-cat="hotel">
-          <img class="thumb" src="screenshots/hotel_lukas.jpg" alt="Lukas Hotel" loading="lazy" />
+          <div class="gallery" data-slug="hotel_lukas" data-idx="0">
+            <img class="thumb" src="photos/hotel_lukas/1.jpg" alt="Lukas Hotel" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge bad">Распродано на 31.12–01.01</span>
@@ -341,7 +458,13 @@
       <h2>Дома посуточно (OLX / DIM.RIA)</h2>
       <div class="grid">
         <article class="card" data-cat="house">
-          <img class="thumb" src="screenshots/olx_house_sadova.jpg" alt="Дом на Садовой" loading="lazy" />
+          <div class="gallery" data-slug="olx_house_sadova" data-idx="0">
+            <img class="thumb" src="photos/olx_house_sadova/1.jpg" alt="Дом на Садовой" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Полная кухня</span>
@@ -358,7 +481,13 @@
         </article>
 
         <article class="card" data-cat="house">
-          <img class="thumb" src="screenshots/dimria_house_lvivska.jpg" alt="Дом на Львовской" loading="lazy" />
+          <div class="gallery" data-slug="dimria_house_lvivska" data-idx="0">
+            <img class="thumb" src="photos/dimria_house_lvivska/1.jpg" alt="Дом на Львовской" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Без предоплаты</span>
@@ -375,7 +504,13 @@
         </article>
 
         <article class="card" data-cat="house">
-          <img class="thumb" src="screenshots/dimria_house_hrebinky.jpg" alt="Дом на Гребенки 44" loading="lazy" />
+          <div class="gallery" data-slug="dimria_house_hrebinky" data-idx="0">
+            <img class="thumb" src="photos/dimria_house_hrebinky/1.jpg" alt="Дом на Гребенки 44" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Полная кухня + мангал</span>
@@ -392,7 +527,13 @@
         </article>
 
         <article class="card" data-cat="house">
-          <img class="thumb" src="screenshots/olx_house_irvit.jpg" alt="Дом у кафе ИрВит" loading="lazy" />
+          <div class="gallery" data-slug="olx_house_irvit" data-idx="0">
+            <img class="thumb" src="photos/olx_house_irvit/1.jpg" alt="Дом у кафе ИрВит" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Можно для вечеринок</span>
@@ -414,7 +555,13 @@
       <h2>Квартиры на OLX (без возрастных ограничений в тексте)</h2>
       <div class="grid">
         <article class="card" data-cat="apt-open">
-          <img class="thumb" src="screenshots/olx_apt_pushkina.jpg" alt="Квартира на Пушкина 2" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_pushkina" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_pushkina/1.jpg" alt="Квартира на Пушкина 2" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Полная кухня</span>
@@ -431,7 +578,13 @@
         </article>
 
         <article class="card" data-cat="apt-open">
-          <img class="thumb" src="screenshots/olx_apt_850.jpg" alt="Квартира р-н 5 школа" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_850" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_850/1.jpg" alt="Квартира р-н 5 школа" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Есть плита</span>
@@ -448,7 +601,13 @@
         </article>
 
         <article class="card" data-cat="apt-open">
-          <img class="thumb" src="screenshots/olx_apt_novobud.jpg" alt="Квартира новостройка 34м2" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_novobud" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_novobud/1.jpg" alt="Квартира новостройка 34м2" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Есть варочная поверхность</span>
@@ -465,7 +624,13 @@
         </article>
 
         <article class="card" data-cat="apt-open">
-          <img class="thumb" src="screenshots/olx_apt_2k.jpg" alt="2-комн квартира" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_2k" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_2k/1.jpg" alt="2-комн квартира" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Есть варочная поверхность</span>
@@ -482,7 +647,13 @@
         </article>
 
         <article class="card" data-cat="apt-open">
-          <img class="thumb" src="screenshots/olx_apt_trio.jpg" alt="Студия у Трио" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_trio" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_trio/1.jpg" alt="Студия у Трио" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge warn">Нет плиты/духовки</span>
@@ -504,7 +675,13 @@
       <h2>Квартиры на OLX с пометкой «18+ и без массовых празднований»</h2>
       <div class="grid">
         <article class="card" data-cat="apt-18">
-          <img class="thumb" src="screenshots/olx_apt_inverter.jpg" alt="Теплая квартира с инвертором" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_inverter" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_inverter/1.jpg" alt="Теплая квартира с инвертором" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge ok">Инвертор + АКБ (свет есть)</span>
@@ -520,7 +697,13 @@
         </article>
 
         <article class="card" data-cat="apt-18">
-          <img class="thumb" src="screenshots/olx_apt_epicentr.jpg" alt="Квартира у Эпицентра" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_epicentr" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_epicentr/1.jpg" alt="Квартира у Эпицентра" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge warn">18+ по паспорту, без тус</span>
@@ -535,7 +718,13 @@
         </article>
 
         <article class="card" data-cat="apt-18">
-          <img class="thumb" src="screenshots/olx_apt_center2k.jpg" alt="2-комн в центре" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_center2k" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_center2k/1.jpg" alt="2-комн в центре" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge warn">18+ по паспорту, без тус</span>
@@ -550,7 +739,13 @@
         </article>
 
         <article class="card" data-cat="apt-18">
-          <img class="thumb" src="screenshots/olx_apt_torba2k.jpg" alt="2-комн у Торбы" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_torba2k" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_torba2k/1.jpg" alt="2-комн у Торбы" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge warn">18+ по паспорту, без тус</span>
@@ -565,7 +760,13 @@
         </article>
 
         <article class="card" data-cat="apt-18">
-          <img class="thumb" src="screenshots/olx_apt_bazarchyk3k.jpg" alt="3-комн Базарчик" loading="lazy" />
+          <div class="gallery" data-slug="olx_apt_bazarchyk3k" data-idx="0">
+            <img class="thumb" src="photos/olx_apt_bazarchyk3k/1.jpg" alt="3-комн Базарчик" loading="lazy" />
+            <button class="gal-btn gal-prev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gal-btn gal-next" type="button" aria-label="Следующее фото">›</button>
+            <div class="gal-dots"><span class="gal-dot active" data-idx="0"></span><span class="gal-dot" data-idx="1"></span><span class="gal-dot" data-idx="2"></span><span class="gal-dot" data-idx="3"></span><span class="gal-dot" data-idx="4"></span></div>
+            <span class="gal-tag">Фото 1/5</span>
+          </div>
           <div class="card-body">
             <div class="badges">
               <span class="badge warn">18+ по паспорту, без тус</span>
@@ -600,10 +801,15 @@
   </div>
 
   <div class="lightbox" id="lightbox">
-    <img id="lightbox-img" src="" alt="Скриншот" />
+    <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Назад">‹</button>
+    <img id="lightbox-img" src="" alt="Фото" />
+    <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Вперёд">›</button>
+    <div class="lb-cap" id="lb-cap"></div>
   </div>
 
   <script>
+    const GALLERY = {"hotel_dubno": ["photos/hotel_dubno/1.jpg", "photos/hotel_dubno/2.jpg", "photos/hotel_dubno/3.jpg", "photos/hotel_dubno/4.jpg", "screenshots/hotel_dubno.jpg"], "hotel_khmelyar": ["photos/hotel_khmelyar/1.jpg", "photos/hotel_khmelyar/2.jpg", "photos/hotel_khmelyar/3.jpg", "photos/hotel_khmelyar/4.jpg", "screenshots/hotel_khmelyar.jpg"], "hotel_fermerska_hata": ["photos/hotel_fermerska_hata/1.jpg", "photos/hotel_fermerska_hata/2.jpg", "photos/hotel_fermerska_hata/3.jpg", "photos/hotel_fermerska_hata/4.jpg", "screenshots/hotel_fermerska_hata.jpg"], "hotel_golden_lion": ["photos/hotel_golden_lion/1.jpg", "photos/hotel_golden_lion/2.jpg", "photos/hotel_golden_lion/3.jpg", "photos/hotel_golden_lion/4.jpg", "screenshots/hotel_golden_lion.jpg"], "hotel_lukas": ["photos/hotel_lukas/1.jpg", "photos/hotel_lukas/2.jpg", "photos/hotel_lukas/3.jpg", "photos/hotel_lukas/4.jpg", "screenshots/hotel_lukas.jpg"], "olx_house_sadova": ["photos/olx_house_sadova/1.jpg", "photos/olx_house_sadova/2.jpg", "photos/olx_house_sadova/3.jpg", "photos/olx_house_sadova/4.jpg", "screenshots/olx_house_sadova.jpg"], "olx_house_irvit": ["photos/olx_house_irvit/1.jpg", "photos/olx_house_irvit/2.jpg", "photos/olx_house_irvit/3.jpg", "photos/olx_house_irvit/4.jpg", "screenshots/olx_house_irvit.jpg"], "dimria_house_lvivska": ["photos/dimria_house_lvivska/1.jpg", "photos/dimria_house_lvivska/2.jpg", "photos/dimria_house_lvivska/3.jpg", "photos/dimria_house_lvivska/4.jpg", "screenshots/dimria_house_lvivska.jpg"], "dimria_house_hrebinky": ["photos/dimria_house_hrebinky/1.jpg", "photos/dimria_house_hrebinky/2.jpg", "photos/dimria_house_hrebinky/3.jpg", "photos/dimria_house_hrebinky/4.jpg", "screenshots/dimria_house_hrebinky.jpg"], "olx_apt_pushkina": ["photos/olx_apt_pushkina/1.jpg", "photos/olx_apt_pushkina/2.jpg", "photos/olx_apt_pushkina/3.jpg", "photos/olx_apt_pushkina/4.jpg", "screenshots/olx_apt_pushkina.jpg"], "olx_apt_850": ["photos/olx_apt_850/1.jpg", "photos/olx_apt_850/2.jpg", "photos/olx_apt_850/3.jpg", "photos/olx_apt_850/4.jpg", "screenshots/olx_apt_850.jpg"], "olx_apt_novobud": ["photos/olx_apt_novobud/1.jpg", "photos/olx_apt_novobud/2.jpg", "photos/olx_apt_novobud/3.jpg", "photos/olx_apt_novobud/4.jpg", "screenshots/olx_apt_novobud.jpg"], "olx_apt_2k": ["photos/olx_apt_2k/1.jpg", "photos/olx_apt_2k/2.jpg", "photos/olx_apt_2k/3.jpg", "photos/olx_apt_2k/4.jpg", "screenshots/olx_apt_2k.jpg"], "olx_apt_trio": ["photos/olx_apt_trio/1.jpg", "photos/olx_apt_trio/2.jpg", "photos/olx_apt_trio/3.jpg", "photos/olx_apt_trio/4.jpg", "screenshots/olx_apt_trio.jpg"], "olx_apt_inverter": ["photos/olx_apt_inverter/1.jpg", "photos/olx_apt_inverter/2.jpg", "photos/olx_apt_inverter/3.jpg", "photos/olx_apt_inverter/4.jpg", "screenshots/olx_apt_inverter.jpg"], "olx_apt_epicentr": ["photos/olx_apt_epicentr/1.jpg", "photos/olx_apt_epicentr/2.jpg", "photos/olx_apt_epicentr/3.jpg", "photos/olx_apt_epicentr/4.jpg", "screenshots/olx_apt_epicentr.jpg"], "olx_apt_center2k": ["photos/olx_apt_center2k/1.jpg", "photos/olx_apt_center2k/2.jpg", "photos/olx_apt_center2k/3.jpg", "photos/olx_apt_center2k/4.jpg", "screenshots/olx_apt_center2k.jpg"], "olx_apt_torba2k": ["photos/olx_apt_torba2k/1.jpg", "photos/olx_apt_torba2k/2.jpg", "photos/olx_apt_torba2k/3.jpg", "photos/olx_apt_torba2k/4.jpg", "screenshots/olx_apt_torba2k.jpg"], "olx_apt_bazarchyk3k": ["photos/olx_apt_bazarchyk3k/1.jpg", "photos/olx_apt_bazarchyk3k/2.jpg", "photos/olx_apt_bazarchyk3k/3.jpg", "photos/olx_apt_bazarchyk3k/4.jpg", "screenshots/olx_apt_bazarchyk3k.jpg"]};
+
     const buttons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.card');
     const groups = document.querySelectorAll('section.group');
@@ -623,15 +829,76 @@
       });
     });
 
+    function setSlide(gal, idx) {
+      const slug = gal.dataset.slug;
+      const items = GALLERY[slug] || [];
+      if (!items.length) return;
+      const n = ((idx % items.length) + items.length) % items.length;
+      gal.dataset.idx = n;
+      const img = gal.querySelector('.thumb');
+      img.src = items[n];
+      img.classList.toggle('is-screen', items[n].startsWith('screenshots/'));
+      gal.querySelectorAll('.gal-dot').forEach((d, i) => d.classList.toggle('active', i === n));
+      const isLastScreen = items[n].startsWith('screenshots/');
+      gal.querySelector('.gal-tag').textContent = isLastScreen
+        ? `Скрин объявления (${n + 1}/${items.length})`
+        : `Фото ${n + 1}/${items.length}`;
+    }
+
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.thumb').forEach(img => {
-      img.addEventListener('click', () => {
-        lbImg.src = img.src;
-        lb.classList.add('open');
+    const lbCap = document.getElementById('lb-cap');
+    let lbSlug = null;
+    let lbIdx = 0;
+
+    function openLightbox(slug, idx) {
+      lbSlug = slug;
+      const items = GALLERY[slug] || [];
+      lbIdx = ((idx % items.length) + items.length) % items.length;
+      lbImg.src = items[lbIdx];
+      const isScreen = items[lbIdx].startsWith('screenshots/');
+      lbCap.textContent = isScreen
+        ? `Скрин объявления (${lbIdx + 1}/${items.length})`
+        : `Фото жилья (${lbIdx + 1}/${items.length})`;
+      lb.classList.add('open');
+    }
+
+    document.querySelectorAll('.gallery').forEach(gal => {
+      const slug = gal.dataset.slug;
+      gal.querySelector('.gal-prev').addEventListener('click', e => {
+        e.stopPropagation();
+        setSlide(gal, Number(gal.dataset.idx) - 1);
+      });
+      gal.querySelector('.gal-next').addEventListener('click', e => {
+        e.stopPropagation();
+        setSlide(gal, Number(gal.dataset.idx) + 1);
+      });
+      gal.querySelectorAll('.gal-dot').forEach(dot => {
+        dot.addEventListener('click', e => {
+          e.stopPropagation();
+          setSlide(gal, Number(dot.dataset.idx));
+        });
+      });
+      gal.querySelector('.thumb').addEventListener('click', () => {
+        openLightbox(slug, Number(gal.dataset.idx));
       });
     });
+
+    document.getElementById('lb-prev').addEventListener('click', e => {
+      e.stopPropagation();
+      if (lbSlug) openLightbox(lbSlug, lbIdx - 1);
+    });
+    document.getElementById('lb-next').addEventListener('click', e => {
+      e.stopPropagation();
+      if (lbSlug) openLightbox(lbSlug, lbIdx + 1);
+    });
     lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') lb.classList.remove('open');
+      if (e.key === 'ArrowLeft' && lbSlug) openLightbox(lbSlug, lbIdx - 1);
+      if (e.key === 'ArrowRight' && lbSlug) openLightbox(lbSlug, lbIdx + 1);
+    });
   </script>
 </body>
 </html>
