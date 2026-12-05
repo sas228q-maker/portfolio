@@ -73,6 +73,15 @@
       z-index: 10;
       border-bottom: 1px solid var(--border);
     }
+    @media (max-width: 719px) {
+      nav.filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      nav.filters::-webkit-scrollbar { display: none; }
+    }
     .filter-btn {
       background: var(--card);
       color: var(--text);
@@ -81,6 +90,8 @@
       padding: 7px 12px;
       font-size: 13px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .filter-btn.active {
       background: var(--accent);
@@ -789,12 +800,12 @@
           <tr><th>Название</th><th>Адрес</th><th>Телефон</th></tr>
         </thead>
         <tbody>
-          <tr><td>Антік Хаус (Antique House)</td><td>ул. Замковая, 17, Дубно</td><td><code>050 579 5905</code></td></tr>
-          <tr><td>Гостевой дом «Гостинний Боцюн»</td><td>ул. Замковая, 14, Дубно</td><td><code>063 225 5437</code></td></tr>
-          <tr><td>Едем</td><td>ул. Старая, 2а, Дубно</td><td><code>099 301 5026</code></td></tr>
-          <tr><td>Визит</td><td>с. Панталия, 2</td><td><code>093 642 2882</code></td></tr>
-          <tr><td>Мотель «Вежа»</td><td>с. Молодава Друга, ул. Независимости, 84</td><td><code>098 205 6047</code></td></tr>
-          <tr><td>Club Archi'e</td><td>трасса М06, Зелёный Гай</td><td><code>098 051 0571</code></td></tr>
+          <tr><td>Антік Хаус (Antique House)</td><td>ул. Замковая, 17, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380505795905">050 579 5905</a></td></tr>
+          <tr><td>Гостевой дом «Гостинний Боцюн»</td><td>ул. Замковая, 14, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380632255437">063 225 5437</a></td></tr>
+          <tr><td>Едем</td><td>ул. Старая, 2а, Дубно</td><td style="white-space:nowrap"><a class="link" href="tel:+380993015026">099 301 5026</a></td></tr>
+          <tr><td>Визит</td><td>с. Панталия, 2</td><td style="white-space:nowrap"><a class="link" href="tel:+380936422882">093 642 2882</a></td></tr>
+          <tr><td>Мотель «Вежа»</td><td>с. Молодава Друга, ул. Независимости, 84</td><td style="white-space:nowrap"><a class="link" href="tel:+380982056047">098 205 6047</a></td></tr>
+          <tr><td>Club Archi'e</td><td>трасса М06, Зелёный Гай</td><td style="white-space:nowrap"><a class="link" href="tel:+380980510571">098 051 0571</a></td></tr>
         </tbody>
       </table>
     </section>
