@@ -175,6 +175,8 @@ if (!location.hash) {
         <button class="svc-tab" type="button" role="tab" aria-selected="false" data-cat="nails">Манікюр і педикюр</button>
         <button class="svc-tab" type="button" role="tab" aria-selected="false" data-cat="beauty">Макіяж і волосся</button>
         <button class="svc-tab" type="button" role="tab" aria-selected="false" data-cat="brows">Брови, вії, депіляція</button>
+        <button class="svc-tab" type="button" role="tab" aria-selected="false" data-cat="cosmetology">Косметологія і SMAS</button>
+        <button class="svc-tab" type="button" role="tab" aria-selected="false" data-cat="massage">Масаж</button>
       </div>
 
       <!-- Блок 1: Манікюр і педикюр -->
@@ -320,11 +322,18 @@ if (!location.hash) {
 
             <h4 class="pb-t mt">
               <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-5.5 10-5.5S22 12 22 12s-3.5 5.5-10 5.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
-              Вії
+              Вії та нарощення
             </h4>
             <ul class="pr">
               <li><span>Фарбування вій</span><i>150 ₴</i></li>
               <li><span>Ламінування вій</span><i>600 ₴</i></li>
+              <li><span>Нарощення вій — Класика</span><i>500 ₴</i></li>
+              <li><span>Нарощення вій — 2D</span><i>600 ₴</i></li>
+              <li><span>Нарощення вій — 3D</span><i>700 ₴</i></li>
+              <li><span>Нарощення вій — 4D / 6D</span><i>800 ₴</i></li>
+              <li><span>Промені та мокрий ефект</span><i>+100 ₴</i></li>
+              <li><span>Зняття іншого майстра</span><i>+100 ₴</i></li>
+              <li><span>Зняття без подальшого нарощення</span><i>+100 ₴</i></li>
             </ul>
           </div>
 
@@ -347,6 +356,191 @@ if (!location.hash) {
             </h4>
             <ul class="pr">
               <li><span>Вії або брови + фарбування</span><i>1100 ₴</i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок 4: Відновлення волосся -->
+      <div class="svc-block" data-cat="beauty">
+        <div class="svc-head rv">
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c3-2.5 6 2.5 9 0s4.5 2 7 0"/><path d="M4 12.5c3-2.5 6 2.5 9 0s4.5 2 7 0"/><path d="M4 18c3-2.5 6 2.5 9 0s4.5 2 7 0"/></svg>
+          </span>
+          <h3>Відновлення волосся (Remont Hair)</h3>
+          <span class="svc-price">від 400 ₴</span>
+          <a class="svc-pick" href="#book" data-pick-service="Відновлення волосся / ботокс">Записатися</a>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-block rv">
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 3.2 4 5.8 4 8.5a4 4 0 1 1-8 0c0-2.7 1.5-5.3 4-8.5Z"/></svg></span>
+              Гаряче та холодне відновлення
+            </h4>
+            <ul class="pr">
+              <li><span>Тотальна реконструкція (гаряче)</span><i>4000 ₴</i></li>
+              <li><span>Кератинове вирівнювання</span><i>2500 ₴</i></li>
+              <li><span>Гарячий ботокс</span><i>2500 ₴</i></li>
+              <li><span>Холодне відновлення</span><i>1500 ₴</i></li>
+              <li><span>Холодний ботокс</span><i>2500 ₴</i></li>
+            </ul>
+          </div>
+
+          <div class="price-block rv">
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.3L20 10.5l-5.8 2.2L12 18l-2.2-5.3L4 10.5l5.8-2.2L12 3Z"/></svg></span>
+              Бустери
+            </h4>
+            <ul class="pr">
+              <li><span>Системний комплекс бустерів</span><i>1800 ₴</i></li>
+              <li><span>Зволоження</span><i>600 ₴</i></li>
+              <li><span>Ліпіди</span><i>400 ₴</i></li>
+              <li><span>Протеїнове</span><i>400 ₴</i></li>
+              <li><span>Еластичність</span><i>600 ₴</i></li>
+              <li><span>Амінокислотний</span><i>600 ₴</i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок 5: Косметологія та SMAS-ліфтинг -->
+      <div class="svc-block" data-cat="cosmetology">
+        <div class="svc-head rv">
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6c0 4.5 2.7 9 6 12 3.3-3 6-7.5 6-12a6 6 0 0 0-6-6Z"/><circle cx="12" cy="9.5" r="2"/></svg>
+          </span>
+          <h3>Косметологія та SMAS-ліфтинг</h3>
+          <span class="svc-price">від 625 ₴</span>
+          <a class="svc-pick" href="#book" data-pick-service="Косметологія">Записатися</a>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-block rv">
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12c2-3 4.5-4.5 7-4.5S17 9 19 12c-2 3-4.5 4.5-7 4.5S7 15 5 12Z"/></svg></span>
+              Контурна пластика губ і обличчя
+            </h4>
+            <ul class="pr">
+              <li><span>Губи — Револакс / Айлін</span><i>4375 ₴</i></li>
+              <li><span>Губи — Стилейдж</span><i>6250 ₴</i></li>
+              <li><span>Губи — Сейфа Croma</span><i>6250 ₴</i></li>
+              <li><span>Губи — Ювідерм 2 (0,5 мл)</span><i>6875 ₴</i></li>
+              <li><span>Губи — Ретач (0,5 мл)</span><i>уточнювати</i></li>
+              <li><span>Губи — Ювідерм Волюмі</span><i>8750 ₴</i></li>
+              <li><span>Обличчя — Нижня та середня третина (1 мл)</span><i>8125–8750 ₴</i></li>
+              <li><span>Обличчя — 2 мл</span><i>11250 ₴</i></li>
+              <li><span>Обличчя — Револакс Sub Q</span><i>5625 ₴</i></li>
+            </ul>
+
+            <h4 class="pb-t mt">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-3 9a2 2 0 0 0 2 2.5h6a2 2 0 0 0 2-2.5l-3-9V3"/></svg></span>
+              Інʼєкції, догляд та апаратні процедури
+            </h4>
+            <ul class="pr">
+              <li><span>Полімолочна кислота</span><i>11250 ₴</i></li>
+              <li><span>Radiesse (1,5 мл)</span><i>12500 ₴</i></li>
+              <li><span>Чистка обличчя + пілінг</span><i>1190 ₴</i></li>
+              <li><span>Доглядові процедури</span><i>1000–1500 ₴</i></li>
+              <li><span>Видалення папілом (1–5 / 5–9 / 10–15 шт.)</span><i>625 / 1250 / 1875 ₴</i></li>
+              <li><span>Екзосомальна терапія дермапеном (2,5 мл)</span><i>1750 ₴</i></li>
+              <li><span>Мезо / біоревіталізація — Elaxen PDRN</span><i>3750 ₴</i></li>
+              <li><span>REJURAN C / REJURAN I</span><i>5000 ₴</i></li>
+              <li><span>REJURAN HB</span><i>5625 ₴</i></li>
+              <li><span>Розчинення філерів — Liporase</span><i>1250 ₴</i></li>
+              <li><span>Ліполітики — тріада / Ліпотрофін</span><i>4375 / 1625 ₴</i></li>
+              <li><span>Бланш-терапія — Belotero Soft / Balance</span><i>9000 / 10375 ₴</i></li>
+              <li><span>Бланш-терапія — Richesse</span><i>3750 ₴</i></li>
+            </ul>
+          </div>
+
+          <div class="price-block rv">
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span>
+              Ботулінотерапія та акції
+            </h4>
+            <ul class="pr">
+              <li><span>Диспорт (Франція) — Міжбрівʼя</span><i>2500 ₴</i></li>
+              <li><span>Диспорт — Лоб + міжбрівʼя</span><i>5000 ₴</i></li>
+              <li><span>Диспорт — Очі, лоб, міжбрівʼя</span><i>7500 ₴</i></li>
+              <li><span>Диспорт — Full face</span><i>10625 ₴</i></li>
+              <li><span>Ботокс Allergan (Ірландія) — Міжбрівʼя</span><i>2500 ₴</i></li>
+              <li><span>Ботокс Allergan — Лоб + міжбрівʼя</span><i>5000 ₴</i></li>
+              <li><span>Ботокс Allergan — Лоб, міжбрівʼя, очі</span><i>6875 ₴</i></li>
+              <li><span>Ботокс Allergan — Full face</span><i>10000 ₴</i></li>
+              <li><span>Медітоксин (Корея) — Лоб + міжбрівʼя</span><i>3125 ₴</i></li>
+              <li><span>Медітоксин — Лоб, міжбрівʼя, очі</span><i>4375 ₴</i></li>
+              <li><span>Медітоксин — Full face</span><i>7500 ₴</i></li>
+              <li><span>Акція — Ботокс + біо / PDRN</span><i>3125 ₴</i></li>
+            </ul>
+
+            <h4 class="pb-t mt">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c3-4 6-6 8-6s5 2 8 6"/><path d="M7 18c2-2 3.7-3 5-3s3 1 5 3"/></svg></span>
+              SMAS-ліфтинг обличчя та тіла
+            </h4>
+            <ul class="pr">
+              <li><span>SMAS-ліфтинг обличчя</span><i>3000 ₴</i></li>
+              <li><span>Овал обличчя (+ підборіддя, Aqua Recovery у подарунок)</span><i>5000 ₴</i></li>
+              <li><span>Овал обличчя + підборіддя + шия</span><i>7000 ₴</i></li>
+              <li><span>Обличчя + підборіддя + шия + декольте (+ подарунок)</span><i>8000 ₴</i></li>
+              <li><span>Живіт / Внутрішня поверхня рук / Бічні складки спини</span><i>4000 ₴</i></li>
+              <li><span>Внутрішня поверхня стегон</span><i>5000 ₴</i></li>
+              <li><span>Зовнішня поверхня стегон / Сіднична складка</span><i>7000 ₴</i></li>
+              <li><span>Зона колін</span><i>2000 ₴</i></li>
+            </ul>
+            <p class="price-note">Будь-який інший ботокс або індивідуальний комплекс — уточнюйте у майстра-косметолога.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок 6: Масаж -->
+      <div class="svc-block" data-cat="massage">
+        <div class="svc-head rv">
+          <span class="svc-ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14c2-4 5-6 7-6s5 2 7 6"/><path d="M3 18h18"/><circle cx="12" cy="5.5" r="1.5"/></svg>
+          </span>
+          <h3>Масаж</h3>
+          <span class="svc-price">від 300 ₴</span>
+          <a class="svc-pick" href="#book" data-pick-service="Масаж">Записатися</a>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-block rv">
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span>
+              Загальний масаж (все тіло)
+            </h4>
+            <ul class="pr">
+              <li><span>Спортивний масаж (60 / 80 хв)</span><i>500 / 670 ₴</i></li>
+              <li><span>Лімфодренажний (40 / 60 хв)</span><i>450 / 550 ₴</i></li>
+              <li><span>Розслабляючий (60 / 80 хв)</span><i>400 / 600 ₴</i></li>
+              <li><span>Для вагітних (40 / 60 хв)</span><i>500 / 600 ₴</i></li>
+            </ul>
+
+            <h4 class="pb-t mt">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 9l7-6 7 6"/></svg></span>
+              Частини тіла
+            </h4>
+            <ul class="pr">
+              <li><span>Спина + руки (30 / 40 хв)</span><i>300 / 400 ₴</i></li>
+              <li><span>Шийно-комірцева + руки (30 / 40 хв)</span><i>300 / 400 ₴</i></li>
+              <li><span>Обличчя (30 хв)</span><i>300 ₴</i></li>
+              <li><span>Для вагітних (60 хв)</span><i>500 ₴</i></li>
+            </ul>
+          </div>
+
+          <div class="price-block rv">
+            <h4 class="pb-t">
+              <span class="pb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.4 6 10.3A6 6 0 0 1 6 13.3C6 10.4 8.5 7.2 12 3Z"/></svg></span>
+              Антицелюлітний і медовий
+            </h4>
+            <ul class="pr">
+              <li><span>Антицелюлітний — все тіло (60 хв)</span><i>600 ₴</i></li>
+              <li><span>Антицелюлітний — живіт / бока / руки (30 / 40 хв)</span><i>350 / 400 ₴</i></li>
+              <li><span>Антицелюлітний — ноги / сідниці (30 / 40 хв)</span><i>350 / 400 ₴</i></li>
+              <li><span>Медовий — ніжки / живіт (40 хв)</span><i>500 ₴</i></li>
+              <li><span>Медовий — живіт (30 хв)</span><i>350 ₴</i></li>
+              <li><span>Медовий — ніжки (30 хв)</span><i>350 ₴</i></li>
             </ul>
           </div>
         </div>
@@ -653,9 +847,14 @@ if (!location.hash) {
                   <li class="cselect-opt" role="option" data-val="Макіяж" data-price="1000 ₴"><span>Макіяж</span><i>1000 ₴</i></li>
                   <li class="cselect-opt" role="option" data-val="Зачіска, укладка" data-price="від 800 ₴"><span>Зачіска, укладка</span><i>від 800 ₴</i></li>
                   <li class="cselect-opt" role="option" data-val="Образ повністю" data-price="2500 ₴"><span>Образ повністю</span><i>2500 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Відновлення волосся / ботокс" data-price="від 400 ₴"><span>Відновлення волосся / ботокс</span><i>від 400 ₴</i></li>
                   <li class="cselect-opt" role="option" data-val="Брови" data-price="від 300 ₴"><span>Брови</span><i>від 300 ₴</i></li>
                   <li class="cselect-opt" role="option" data-val="Вії" data-price="від 150 ₴"><span>Вії</span><i>від 150 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Нарощення вій" data-price="від 500 ₴"><span>Нарощення вій</span><i>від 500 ₴</i></li>
                   <li class="cselect-opt" role="option" data-val="Депіляція" data-price="від 50 ₴"><span>Депіляція</span><i>від 50 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Косметологія" data-price="від 625 ₴"><span>Косметологія</span><i>від 625 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="SMAS-ліфтинг" data-price="від 2000 ₴"><span>SMAS-ліфтинг</span><i>від 2000 ₴</i></li>
+                  <li class="cselect-opt" role="option" data-val="Масаж" data-price="від 300 ₴"><span>Масаж</span><i>від 300 ₴</i></li>
                 </ul>
               </div>
             </div>
