@@ -522,9 +522,20 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ───────────────────────── ПЕРЕВАГИ */
 .adv {
-  padding: 26px 0 38px;
+  padding: 56px 0;
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+.adv-hd {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.adv-lead {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  max-width: 400px;
 }
 .adv-in {
   display: grid;
@@ -1669,6 +1680,11 @@ a.contact-item:hover {
   }
   .hero-cta .btn { width: auto; }
 
+  .adv-hd {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
   .adv-in {
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
