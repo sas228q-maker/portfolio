@@ -600,6 +600,7 @@ h1, h2, h3 { text-wrap: balance; }
   gap: 10px;
   margin-bottom: 24px;
 }
+.adv-hd h2,
 .menu-hd h2,
 .gal-hd h2,
 .rev-hd h2,
@@ -610,6 +611,7 @@ h1, h2, h3 { text-wrap: balance; }
   line-height: 1;
   text-transform: uppercase;
 }
+.adv-hd h2 span,
 .menu-hd h2 span,
 .gal-hd h2 span,
 .rev-hd h2 span,
