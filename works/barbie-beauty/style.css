@@ -1792,3 +1792,76 @@ a.contact-item:hover {
   background-size: 260px 200px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200'%3E%3Cg transform='rotate(-24 130 100)' fill='%23FF55A1' font-family='Arial,sans-serif' font-weight='700' font-size='15' letter-spacing='1.8'%3E%3Ctext x='14' y='92'%3E%D0%A2%D0%95%D0%A1%D0%A2-%D0%A1%D0%A2%D0%95%D0%9D%D0%94 %C2%B7 @Sanik9991%3C/text%3E%3Ctext x='54' y='124' fill='%23ffffff' font-size='12'%3EPREVIEW ONLY%3C/text%3E%3C/g%3E%3C/svg%3E");
 }
+
+/* Клікабельні чіпи послуг на титулці */
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  max-width: 540px;
+}
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 46, 136, .28);
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.hero-chip:hover {
+  background: rgba(255, 46, 136, .16);
+  border-color: var(--hot);
+  transform: translateY(-1px);
+}
+
+/* Фільтри галереї */
+.gal-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-bottom: 20px;
+}
+.gal-tabs::-webkit-scrollbar { display: none; }
+.gal-tab {
+  flex: none;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03);
+  color: var(--ink-2);
+  font-family: var(--body);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.gal-tab:hover { border-color: var(--line-2); color: var(--ink); }
+.gal-tab.is-active {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: #fff;
+}
+
+/* Клікабельні рядки прайсу -> швидкий запис */
+.pr li {
+  cursor: pointer;
+  border-radius: 8px;
+  padding-left: 8px;
+  padding-right: 8px;
+  margin: 0 -8px;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.pr li:hover,
+.pr li:active {
+  background: rgba(255, 46, 136, .1);
+}
+.pr li:hover i { color: var(--hot-2); }

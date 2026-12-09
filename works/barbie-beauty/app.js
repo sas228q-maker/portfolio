@@ -177,15 +177,85 @@
     if (e.key === "Escape") closeAllSelects(null);
   });
 
+  function pickCustomService(label, price) {
+    setBookMode("booking");
+    var cs = document.querySelector('[data-cselect="service"]');
+    if (!cs) return;
+    var opts = cs.querySelectorAll(".cselect-opt");
+    var matched = false;
+    opts.forEach(function (o) {
+      if (o.getAttribute("data-val") === label) matched = true;
+    });
+    if (matched) {
+      setSelectValue(cs, label);
+    } else {
+      var input = cs.querySelector("input[type='hidden']");
+      var btn = cs.querySelector(".cselect-btn");
+      var valEl = cs.querySelector(".cselect-val");
+      var priceEl = cs.querySelector(".cselect-price");
+      opts.forEach(function (o) { o.classList.remove("is-selected"); });
+      if (input) input.value = label + (price ? " (" + price + ")" : "");
+      if (valEl) valEl.textContent = label;
+      if (priceEl) priceEl.textContent = price || "";
+      if (btn) btn.classList.remove("is-placeholder");
+    }
+  }
+
   document.querySelectorAll("[data-pick-service]").forEach(function (el) {
     el.addEventListener("click", function () {
-      setBookMode("booking");
-      var cs = document.querySelector('[data-cselect="service"]');
-      if (cs) setSelectValue(cs, el.getAttribute("data-pick-service"));
+      pickCustomService(el.getAttribute("data-pick-service"), "");
     });
   });
 
-  // ───────────────────────── ЛАЙТБОКС ГАЛЕРЕЇ (з перемиканням вперед/назад)
+  document.querySelectorAll("#services .pr li").forEach(function (li) {
+    li.addEventListener("click", function () {
+      var nameEl = li.querySelector("span");
+      var priceEl = li.querySelector("i");
+      var block = li.closest(".svc-block");
+      var blockTitle = block && block.querySelector(".svc-head h3") ? block.querySelector(".svc-head h3").textContent.trim() : "";
+      var svcName = nameEl ? nameEl.textContent.trim() : "";
+      var svcPrice = priceEl ? priceEl.textContent.trim() : "";
+      var fullLabel = blockTitle ? (blockTitle + " — " + svcName) : svcName;
+      pickCustomService(fullLabel, svcPrice);
+      var bookEl = document.getElementById("book");
+      if (bookEl) bookEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // ───────────────────────── ФІЛЬТР ГАЛЕРЕЇ + ЛАЙТБОКС
+  var galTabs = document.querySelectorAll(".gal-tab");
+  var galCards = Array.prototype.slice.call(document.querySelectorAll(".gal-card"));
+  var galStrip = document.getElementById("gal-strip");
+
+  function setGalleryFilter(cat) {
+    var targetCat = cat || "all";
+    var hasCat = targetCat === "all" || galCards.some(function (c) { return c.getAttribute("data-gal-cat") === targetCat; });
+    if (!hasCat) targetCat = "all";
+    galTabs.forEach(function (t) {
+      var active = t.getAttribute("data-gal-cat") === targetCat;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    galCards.forEach(function (c) {
+      var match = targetCat === "all" || c.getAttribute("data-gal-cat") === targetCat;
+      c.hidden = !match;
+      if (match) c.classList.add("in");
+    });
+    if (galStrip) galStrip.scrollTo({ left: 0, behavior: "smooth" });
+  }
+
+  galTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      setGalleryFilter(tab.getAttribute("data-gal-cat"));
+    });
+  });
+
+  document.querySelectorAll("[data-gal-go]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      setGalleryFilter(el.getAttribute("data-gal-go"));
+    });
+  });
+
   var lb = document.getElementById("lightbox");
   var lbImg = lb ? lb.querySelector("img") : null;
   var lbCap = lb ? lb.querySelector("figcaption") : null;
@@ -193,19 +263,23 @@
   var lbClose = lb ? lb.querySelector(".lb-close") : null;
   var lbPrev = lb ? lb.querySelector(".lb-nav--prev") : null;
   var lbNext = lb ? lb.querySelector(".lb-nav--next") : null;
-  var galCards = Array.prototype.slice.call(document.querySelectorAll(".gal-card"));
   var lbIdx = 0;
 
+  function visibleCards() {
+    return galCards.filter(function (c) { return !c.hidden; });
+  }
+
   function showLightbox(idx) {
-    if (!lb || !lbImg || !galCards.length) return;
-    lbIdx = (idx + galCards.length) % galCards.length;
-    var card = galCards[lbIdx];
+    var list = visibleCards();
+    if (!lb || !lbImg || !list.length) return;
+    lbIdx = (idx + list.length) % list.length;
+    var card = list[lbIdx];
     var img = card.querySelector("img");
     if (!img) return;
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt;
     if (lbCap) lbCap.textContent = card.getAttribute("data-caption") || "";
-    if (lbCnt) lbCnt.textContent = (lbIdx + 1) + " / " + galCards.length;
+    if (lbCnt) lbCnt.textContent = (lbIdx + 1) + " / " + list.length;
     lb.hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -216,8 +290,12 @@
     document.body.style.overflow = "";
   }
   if (lb && lbImg) {
-    galCards.forEach(function (card, i) {
-      card.addEventListener("click", function () { showLightbox(i); });
+    galCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        var list = visibleCards();
+        var pos = list.indexOf(card);
+        if (pos !== -1) showLightbox(pos);
+      });
     });
     if (lbClose) lbClose.addEventListener("click", closeLightbox);
     if (lbPrev) lbPrev.addEventListener("click", function () { showLightbox(lbIdx - 1); });
