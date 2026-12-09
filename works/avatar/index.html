@@ -1,491 +1,1184 @@
 <!DOCTYPE html>
-<html lang="uk" class="t-avatar">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Аватар — велосипеди, електроскутери, мото в Дубні</title>
-<meta name="description" content="Магазин Аватар у Дубні: велосипеди, електроскутери, мотоцикли, запчастини. Підбір за бюджетом і задачею, свій сервіс, зборка у вартості.">
+<title>Аватар — магазин велосипедів, електроскутерів та мото у Дубні</title>
+<meta name="description" content="Інтернет-магазин Аватар у Дубні: велосипеди, електроскутери, скутери, запчастини та свій сервіс. Збірка у вартості, гарантія, розстрочка.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Аватар — Дубно">
-<meta property="og:description" content="Велосипеди, електроскутери, мотоцикли та запчастини. Підберемо за бюджетом.">
+<meta property="og:title" content="Аватар — вело-мото магазин у Дубні">
+<meta property="og:description" content="Велосипеди, електроскутери, мотоцикли та запчастини. Каталог з фото, фільтрами, кошиком і швидким замовленням.">
 <meta property="og:image" content="https://sas228q-maker.github.io/portfolio/works/assets/img/avatar-hero.jpg">
-<meta name="theme-color" content="#12161A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2335B7BE'/%3E%3Ctext%20x='32'%20y='46'%20font-size='36'%20font-family='Arial'%20font-weight='bold'%20fill='%230B0E11'%20text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#11161C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230EA5B7'/%3E%3Ctext%20x='32'%20y='46'%20font-size='36'%20font-family='Arial'%20font-weight='bold'%20fill='%23FFFFFF'%20text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/premium.css">
-<link rel="stylesheet" href="../assets/craft.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* ============================================================
-     АВАТАР. Головний екран — не гасло, а КАТАЛОГ.
-     Заголовок короткий, далі одразу липкі фільтри й сітка товарів
-     із фотографіями. Фото товару — головна одиниця сторінки.
-     ============================================================ */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --dark: #11161C;
+  --dark-2: #1B232C;
+  --ink: #111827;
+  --ink-2: #4B5563;
+  --ink-3: #6B7280;
+  --line: #E5E7EB;
+  --line-2: #D1D5DB;
+  --brand: #0EA5B7;
+  --brand-d: #0B8796;
+  --brand-soft: #E6F7F9;
+  --ok: #16A34A;
+  --ok-bg: #DCFCE7;
+  --r: 12px;
+  --r-sm: 8px;
+  --shadow: 0 2px 10px rgba(17, 24, 39, .05);
+  --shadow-lg: 0 14px 36px rgba(17, 24, 39, .12);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(1240px, 100% - 32px); margin: 0 auto; }
 
-  .lead-in { padding: 116px var(--gut) 0; max-width: var(--w); margin: 0 auto; }
-  .lead-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px;
-    align-items: center; }
-  .lead-in h1 { font-size: clamp(34px, 4.6vw, 62px); letter-spacing: -.02em;
-    line-height: 1.02; margin: 0 0 14px; max-width: 15ch; }
-  .lead-in p { color: var(--ink-2); font-size: clamp(15.5px, 1.3vw, 18px);
-    max-width: 38ch; margin: 0 0 22px; }
-  .lead-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* ── Top utility bar ── */
+.topbar {
+  background: var(--dark);
+  color: #CBD5E1;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  flex-wrap: wrap;
+}
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.topbar a:hover { color: #fff; }
+.topbar b { color: #fff; font-weight: 600; }
 
-  .collage { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px;
-    grid-template-rows: 1fr 1fr; height: 340px; }
-  .collage figure { margin: 0; overflow: hidden; border-radius: var(--r); }
-  .collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .collage figure:first-child { grid-row: span 2; }
+/* ── Main Header ── */
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--dark-2);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,.16);
+}
+.hdr-in {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -.02em;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+.brand small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #94A3B8;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
 
-  /* ---------- каталог ---------- */
-  .cat { padding: 74px 0 90px; }
-  .cat-head { display: flex; align-items: flex-end; justify-content: space-between;
-    gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
-  .cat-head h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); }
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  padding: 0 12px;
+  max-width: 540px;
+  width: 100%;
+  justify-self: center;
+  transition: border-color .2s, background-color .2s;
+}
+.search-bar:focus-within {
+  background: rgba(255,255,255,.14);
+  border-color: var(--brand);
+}
+.search-bar svg { width: 17px; height: 17px; color: #94A3B8; flex: none; }
+.search-bar input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 10px 10px;
+  font-size: 14px;
+  outline: none;
+}
+.search-bar input::placeholder { color: #94A3B8; }
+.search-clear {
+  border: 0;
+  background: transparent;
+  color: #94A3B8;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 14px;
+}
 
-  /* липка панель фільтрів: тримається під шапкою при прокрутці каталогу */
-  .filters { position: sticky; top: 74px; z-index: 20;
-    display: grid; grid-template-columns: repeat(4, minmax(0,1fr)) auto; gap: 12px;
-    align-items: end; padding: 16px 18px; margin-bottom: 22px;
-    border: 1px solid var(--rule); border-radius: var(--r-lg);
-    background: var(--surface); transition: box-shadow 260ms ease; }
-  .filters.is-stuck { box-shadow: 0 18px 40px -28px rgba(0,0,0,.95); }
-  .filters .field { margin: 0; }
-  .f-count { display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
-    font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
-  .f-count b { color: var(--accent); font-size: 17px; font-variant-numeric: tabular-nums; }
+.hdr-actions { display: flex; align-items: center; gap: 10px; }
+.hdr-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #E2E8F0;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.hdr-tel:hover { background: rgba(255,255,255,.08); }
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.cart-btn:hover { background: var(--brand-d); }
+.cart-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+}
 
-  .c-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-  .c-item { display: flex; flex-direction: column; border: 1px solid var(--rule);
-    border-radius: var(--r-lg); overflow: hidden; background: var(--surface);
-    transition: transform 280ms cubic-bezier(.22,.61,.36,1), border-color 280ms ease,
-                box-shadow 280ms ease; }
-  .c-item:hover { transform: translateY(-5px);
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
-    box-shadow: var(--shadow-lift); }
-  .c-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-    background: var(--surface-2); }
-  .c-photo img { width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 700ms cubic-bezier(.22,.61,.36,1); }
-  .c-item:hover .c-photo img { transform: scale(1.06); }
-  .c-photo--icon { display: grid; place-items: center;
-    background: linear-gradient(150deg, var(--surface-2),
-      color-mix(in srgb, var(--accent) 13%, var(--surface-2))); }
-  /* размер задаём долей от карточки: иконка масштабируется вместе с ней */
-  .c-photo .c-photo-ic { width: 38%; height: auto; aspect-ratio: 1;
-    color: var(--accent); stroke-width: 1.35;
-    transition: transform 320ms cubic-bezier(.22,.61,.36,1); }
-  .c-item:hover .c-photo-ic { transform: scale(1.08); }
-  .c-tag { position: absolute; left: 12px; top: 12px; padding: 5px 10px;
-    border-radius: 5px; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase;
-    background: rgba(9,12,15,.82); color: #C9D4DA; }
-  .c-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-  .c-body h3 { font-size: 16.5px; margin: 0 0 10px; }
-  .c-specs { list-style: none; margin: 0 0 16px; padding: 0; display: flex;
-    flex-wrap: wrap; gap: 6px; }
-  .c-specs li { font-size: 12.3px; color: var(--ink-2); border: 1px solid var(--rule);
-    border-radius: 5px; padding: 3px 9px; }
-  .c-foot { margin-top: auto; display: flex; align-items: center;
-    justify-content: space-between; gap: 12px; }
-  .c-price { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .c-go { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--accent); color: var(--accent-ink);
-    transition: transform 220ms cubic-bezier(.22,.61,.36,1); }
-  .c-go:hover { transform: scale(1.09); text-decoration: none; }
-  .c-empty { margin-top: 22px; padding: 20px; border: 1px dashed var(--rule);
-    border-radius: var(--r); color: var(--ink-2); font-size: 14.6px; }
+/* ── Store Promo Strip / Hero ── */
+.promo { padding: 20px 0 8px; }
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 16px;
+}
+.promo-main {
+  background: linear-gradient(135deg, #131B24 0%, #1C2B38 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.promo-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(14,165,183,.18);
+  color: #5EEAD4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.promo-main h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  max-width: 18ch;
+}
+.promo-main p { color: #CBD5E1; font-size: 14.5px; max-width: 46ch; }
+.promo-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color .18s, border-color .18s, transform .15s;
+}
+.btn--primary { background: var(--brand); color: #fff; }
+.btn--primary:hover { background: var(--brand-d); }
+.btn--ghost-dark { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.18); }
+.btn--ghost-dark:hover { background: rgba(255,255,255,.16); }
+.btn--line { background: #fff; color: var(--ink); border-color: var(--line-2); }
+.btn--line:hover { border-color: var(--brand); color: var(--brand-d); }
 
-  /* ---------- дерево ---------- */
-  .tree { position: relative; padding-left: 54px; }
-  .tree-stem { position: absolute; left: 18px; top: 0; bottom: 0; width: 2px;
-    background: var(--rule); border-radius: 2px; overflow: hidden; }
-  .tree-stem i { display: block; width: 100%; height: var(--p, 0%);
-    background: var(--accent); transition: height 120ms linear; }
-  .tree-list { list-style: none; margin: 0; padding: 0; }
-  .tree-node { position: relative; padding: 0 0 34px; }
-  .tree-node:last-child { padding-bottom: 0; }
-  .tree-node::before { content: ""; position: absolute; left: -36px; top: 9px;
-    width: 10px; height: 10px; border-radius: 50%; background: var(--bg);
-    border: 2px solid var(--rule);
-    transition: border-color 300ms ease, background 300ms ease,
-                transform 300ms cubic-bezier(.22,.61,.36,1); }
-  .tree-node::after { content: ""; position: absolute; left: -26px; top: 15px; width: 24px;
-    height: 2px; background: var(--rule); transform: scaleX(0); transform-origin: left;
-    transition: transform 380ms cubic-bezier(.22,.61,.36,1), background 300ms ease; }
-  .tree-node.is-on::before { border-color: var(--accent); background: var(--accent);
-    transform: scale(1.25); }
-  .tree-node.is-on::after { transform: scaleX(1); background: var(--accent); }
-  .tree-node h3 { margin-bottom: 5px; transition: color 300ms ease; }
-  .tree-node.is-on h3 { color: var(--accent); }
-  .tree-node p { margin: 0; font-size: 15px; max-width: 62ch; }
+.promo-side {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  min-height: 230px;
+  background: var(--dark);
+}
+.promo-side img { width: 100%; height: 100%; object-fit: cover; }
+.promo-side-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, transparent, rgba(17,22,28,.92));
+  color: #fff;
+  font-size: 13px;
+}
+.promo-side-cap b { display: block; font-size: 15px; margin-bottom: 2px; }
 
-  @media (max-width: 1024px) {
-    .lead-grid { grid-template-columns: 1fr; }
-    .collage { height: 260px; }
-    .filters { grid-template-columns: 1fr 1fr; }
-    .f-count { grid-column: 1 / -1; align-items: flex-start; flex-direction: row; gap: 14px; }
-    .c-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  }
-  @media (max-width: 620px) {
-    .lead-in { padding-top: 104px; }
-    .filters { grid-template-columns: 1fr; top: 66px; }
-    .c-grid { grid-template-columns: 1fr; }
-    .tree { padding-left: 44px; }
-  }
+/* Trust perks strip */
+.perks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+.perk {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13px;
+}
+.perk-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--brand-soft);
+  color: var(--brand-d);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.perk b { display: block; font-size: 13.5px; color: var(--ink); }
+.perk span { color: var(--ink-3); font-size: 12px; }
+
+/* ── Catalog Section ── */
+.cat { padding: 26px 0 48px; }
+.cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.cat-top h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+.cat-note { font-size: 13px; color: var(--ink-3); }
+
+/* Category tabs */
+.cat-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+.cat-tabs::-webkit-scrollbar { display: none; }
+.cat-tab {
+  flex: none;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+}
+.cat-tab:hover { border-color: var(--brand); color: var(--ink); }
+.cat-tab.is-active { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+/* Filter bar */
+.filters {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.f-fld label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 5px;
+}
+.inp {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  background: #fff;
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+}
+.inp:focus { border-color: var(--brand); }
+.f-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  padding-bottom: 6px;
+}
+.f-meta b { color: var(--ink); font-size: 15px; }
+
+/* Product Grid */
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.p-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.p-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: #B6E3EA;
+}
+.p-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #ECEFF4;
+  overflow: hidden;
+  cursor: pointer;
+}
+.p-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+.p-card:hover .p-img img { transform: scale(1.04); }
+.p-badges {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+.badge-stock {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ok-bg);
+  color: #15803D;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-cat {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(17,22,28,.78);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.p-body {
+  padding: 14px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.p-sku { font-size: 11.5px; color: var(--ink-3); margin-bottom: 4px; }
+.p-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.p-title:hover { color: var(--brand-d); }
+.p-specs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.p-specs li {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  background: #F3F4F6;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.p-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.p-price-wrap b {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.p-price-wrap small {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.p-buy {
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .18s;
+}
+.p-buy:hover { background: var(--brand-d); }
+.p-buy.is-added { background: var(--ok); }
+
+.c-empty {
+  padding: 28px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r);
+  color: var(--ink-2);
+}
+
+/* ── Service & About Band ── */
+.band {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 46px 0;
+}
+.band-head { margin-bottom: 22px; }
+.band-head h2 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.band-head p { color: var(--ink-2); font-size: 14.5px; }
+.srv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.srv-card {
+  padding: 18px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: #FAFBFD;
+}
+.srv-card b { display: block; font-size: 15px; margin-bottom: 5px; }
+.srv-card p { font-size: 13.5px; color: var(--ink-2); }
+
+/* ── Contacts & Consultation ── */
+.contact-sec { padding: 48px 0 56px; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 24px;
+  align-items: start;
+}
+.c-box, .f-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.c-box h2, .f-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.c-list { margin-top: 16px; display: grid; gap: 12px; }
+.c-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.c-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.c-row span { color: var(--ink-3); }
+.c-row a { color: var(--brand-d); font-weight: 600; }
+
+.f-grid { display: grid; gap: 12px; margin-top: 14px; }
+.f-box label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+.f-status { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--ok); }
+.f-status.err { color: #DC2626; }
+
+/* ── Footer ── */
+.ftr {
+  background: var(--dark);
+  color: #94A3B8;
+  padding: 26px 0;
+  font-size: 13px;
+}
+.ftr-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ftr b { color: #fff; }
+
+/* ── Product Modal & Cart Drawer ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(17, 22, 28, .65);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.p-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: min(760px, 100%);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 24px 64px rgba(0,0,0,.35);
+  position: relative;
+}
+.p-modal-img { background: #ECEFF4; min-height: 280px; }
+.p-modal-img img { width: 100%; height: 100%; object-fit: cover; }
+.p-modal-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.m-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.cart-drawer-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(17,22,28,.55);
+  display: flex;
+  justify-content: flex-end;
+}
+.cart-drawer {
+  width: min(440px, 100%);
+  height: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px rgba(0,0,0,.22);
+}
+.cd-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cd-head h3 { font-size: 18px; font-weight: 800; }
+.cd-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cd-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.cd-item img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; }
+.cd-qty { display: inline-flex; align-items: center; gap: 6px; }
+.cd-qty button {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: #F9FAFB;
+  cursor: pointer;
+  font-weight: 700;
+}
+.cd-foot {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  background: #FAFBFD;
+}
+.cd-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1060px) {
+  .p-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .perks, .srv-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 780px) {
+  .hdr-in { grid-template-columns: 1fr auto; }
+  .search-bar { grid-column: 1 / -1; order: 3; max-width: none; }
+  .hdr-tel { display: none; }
+  .promo-grid, .contact-grid, .p-modal { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .f-meta { grid-column: 1 / -1; }
+  .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 520px) {
+  .perks, .srv-grid, .filters, .p-grid { grid-template-columns: 1fr; }
+  .topbar { display: none; }
+}
 </style>
 </head>
 <body>
 
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="topbar-left">
+      <span>м. Дубно, <b>вул. Забрама, 4</b></span>
+      <span>Пн–Сб: <b>09:00 – 18:00</b></span>
+      <span>Збірка та налаштування під зріст — <b>у вартості</b></span>
+    </div>
+    <div class="topbar-right">
+      <a href="#service">Сервіс і ремонт</a>
+      <a href="#contact">Контакти</a>
+    </div>
+  </div>
+</div>
+
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="#top">
-      <span class="logo-mark"><svg class="ic" aria-hidden="true"><use href="#i-bike"></use></svg></span>
-      Аватар
+    <a class="brand" href="#top">
+      <span class="brand-mark">А</span>
+      <span>Аватар<small>Вело · Електро · Мото</small></span>
     </a>
-    <nav class="menu" aria-label="Основна навігація">
-      <a href="#catalog">Каталог</a>
-      <a href="#why">Чому ми</a>
-      <a href="#service">Сервіс</a>
-      <a href="#contact">Контакти</a>
-    </nav>
-    <div class="hdr-side">
-      <a class="hdr-tel" href="tel:+380505220283">
-        <svg class="ic ic--sm anim-ic" data-anim="ring" aria-hidden="true"><use href="#i-phone"></use></svg>
-        050 522 02 83
-      </a>
-      <a class="btn btn--line btn--sm" href="#contact">Спитати</a>
+
+    <div class="search-bar" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q-search" type="search" placeholder="Пошук: велосипед, скутер, шолом, шина…" autocomplete="off">
+      <button class="search-clear" id="q-clear" type="button" hidden aria-label="Очистити пошук">✕</button>
     </div>
-    <button class="burger" type="button" aria-label="Відкрити навігацію" aria-expanded="false"><i></i></button>
+
+    <div class="hdr-actions">
+      <a class="hdr-tel" href="tel:+380505220283">050 522 02 83</a>
+      <button class="cart-btn" id="open-cart" type="button">
+        <span>Кошик</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
-  <section class="lead-in">
-    <div class="lead-grid">
-      <div>
-        <h1 data-reveal-text>Все для твоїх колісних</h1>
-        <p>Велосипеди, електроскутери, мотоцикли та запчастини. Спитаємо, де будете їздити,
-        і підберемо під задачу.</p>
-        <div class="lead-actions">
-          <a class="btn btn--hero" data-magnetic href="#catalog">
-            <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg> Дивитись каталог
-          </a>
-          <a class="link-quiet" href="tel:+380505220283">
-            <svg class="ic ic--sm anim-ic" data-anim="ring" aria-hidden="true"><use href="#i-phone"></use></svg>
-            050 522 02 83
-          </a>
+  <section class="promo">
+    <div class="wrap">
+      <div class="promo-grid">
+        <div class="promo-main">
+          <div>
+            <span class="promo-kicker">Магазин та майстерня · Дубно</span>
+            <h1 style="margin-top:12px">Велосипеди, електроскутери, мото та запчастини</h1>
+            <p style="margin-top:10px">Реальна наявність у магазині на вул. Забрама, 4. Збираємо, налаштовуємо гальма й передачі перед видачею — одразу сідаєте і їдете.</p>
+          </div>
+          <div class="promo-cta">
+            <a class="btn btn--primary" href="#catalog">Перейти до каталогу</a>
+            <a class="btn btn--ghost-dark" href="#contact">Підібрати за бюджетом</a>
+          </div>
+        </div>
+        <div class="promo-side">
+          <img src="../assets/img/avatar-hero.jpg" width="1600" height="1067" alt="Магазин Аватар у Дубні">
+          <div class="promo-side-cap">
+            <b>Офіційна гарантія та власний сервіс</b>
+            <span>Тест-драйв перед покупкою · Розстрочка · Запчастини в наявності</span>
+          </div>
         </div>
       </div>
-      <div class="collage rv" aria-hidden="true">
-        <figure><img src="../assets/img/avatar-hero.jpg" width="1600" height="1067" fetchpriority="high" alt=""></figure>
-        <figure><img src="../assets/img/avatar-g4.jpg" width="1200" height="800" loading="lazy" alt=""></figure>
-        <figure><img src="../assets/img/avatar-g3.jpg" width="1200" height="1801" loading="lazy" alt=""></figure>
+
+      <div class="perks">
+        <div class="perk">
+          <div class="perk-ic">✓</div>
+          <div><b>Збірка у вартості</b><span>Налаштуємо під ваш зріст</span></div>
+        </div>
+        <div class="perk">
+          <div class="perk-ic">⚡</div>
+          <div><b>Електросервіс</b><span>Акумулятори, контролери, колеса</span></div>
+        </div>
+        <div class="perk">
+          <div class="perk-ic">★</div>
+          <div><b>Офіційна гарантія</b><span>Чек та документи на кожну модель</span></div>
+        </div>
+        <div class="perk">
+          <div class="perk-ic">%</div>
+          <div><b>Зручна розстрочка</b><span>Підберемо комфортний платіж</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="cat" id="catalog">
     <div class="wrap">
-      <div class="cat-head">
-        <h2>Каталог</h2>
-        <p class="formnote" style="margin:0">Демонстраційний каталог. Фото, ціни та наявність —
-        приклад: поставимо ваші товари й залишки.</p>
+      <div class="cat-top">
+        <h2>Каталог товарів</h2>
+        <span class="cat-note">Демо-вітрина магазину: клік по товару відкриває характеристики, або додавайте в кошик</span>
       </div>
 
-      <div class="filters rv" id="filters" role="search">
-        <div class="field">
-          <label for="c-cat">Категорія</label>
-          <select class="inp" id="c-cat">
-            <option value="">Усі категорії</option>
-            <option value="velo">Велосипеди</option>
-            <option value="electro">Електроскутери</option>
-            <option value="moto">Мотоцикли</option>
-            <option value="parts">Запчастини</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="c-budget">Бюджет</label>
-          <select class="inp" id="c-budget">
-            <option value="">Будь-який</option>
+      <div class="cat-tabs" role="tablist" aria-label="Категорії товарів">
+        <button class="cat-tab is-active" type="button" data-tab="">Усі товари</button>
+        <button class="cat-tab" type="button" data-tab="velo">Велосипеди</button>
+        <button class="cat-tab" type="button" data-tab="electro">Електротранспорт</button>
+        <button class="cat-tab" type="button" data-tab="moto">Мототехніка</button>
+        <button class="cat-tab" type="button" data-tab="parts">Запчастини та аксесуари</button>
+      </div>
+
+      <div class="filters" id="filters">
+        <div class="f-fld">
+          <label for="f-budget">Бюджет</label>
+          <select class="inp" id="f-budget">
+            <option value="">Будь-який бюджет</option>
             <option value="low">до 10 000 ₴</option>
             <option value="mid">10 000 – 25 000 ₴</option>
             <option value="high">понад 25 000 ₴</option>
           </select>
         </div>
-        <div class="field">
-          <label for="c-task">Де будете їздити</label>
-          <select class="inp" id="c-task">
-            <option value="">Будь-де</option>
-            <option value="city">Місто й парк</option>
-            <option value="offroad">Ґрунтівки</option>
-            <option value="kids">Для дитини</option>
+        <div class="f-fld">
+          <label for="f-task">Призначення</label>
+          <select class="inp" id="f-task">
+            <option value="">Для будь-яких доріг</option>
+            <option value="city">Місто та парк</option>
+            <option value="offroad">Ґрунтівки та бездоріжжя</option>
             <option value="work">На роботу щодня</option>
           </select>
         </div>
-        <div class="field">
-          <label for="c-sort">Сортування</label>
-          <select class="inp" id="c-sort">
+        <div class="f-fld">
+          <label for="f-sort">Сортування</label>
+          <select class="inp" id="f-sort">
             <option value="">За замовчуванням</option>
             <option value="asc">Спочатку дешевші</option>
             <option value="desc">Спочатку дорожчі</option>
             <option value="name">За назвою</option>
           </select>
         </div>
-        <div class="f-count">
-          <span>Знайдено: <b data-cat-count>11</b></span>
-          <button class="btn btn--line btn--sm" type="button" data-cat-reset hidden>Скинути</button>
+        <div class="f-meta">
+          <span>Знайдено: <b id="p-count">11</b></span>
+          <button class="btn btn--line" id="f-reset" type="button" hidden>Скинути</button>
         </div>
       </div>
 
-      <div class="c-grid" data-cat-grid>
-        <article class="c-item" data-spotlight data-model data-cat="velo" data-budget="mid" data-task="city work" data-price="12400" data-name="Шосейний велосипед">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-bike"></use></svg><span class="c-tag">Велосипеди</span></div>
-          <div class="c-body"><h3>Шосейний велосипед</h3>
-            <ul class="c-specs"><li>Алюмінієва рама</li><li>18 швидкостей</li><li>Кліпси в комплекті</li></ul>
-            <div class="c-foot"><b class="c-price">12 400 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Шосейний велосипед"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="velo" data-budget="mid" data-task="offroad" data-price="10400" data-name="Гірський велосипед 27,5">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-bike"></use></svg><span class="c-tag">Велосипеди</span></div>
-          <div class="c-body"><h3>Гірський велосипед 27,5</h3>
-            <ul class="c-specs"><li>21 швидкість</li><li>Дискові гальма</li><li>Амортизаційна вилка</li></ul>
-            <div class="c-foot"><b class="c-price">10 400 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Гірський велосипед 27,5"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="velo" data-budget="low" data-task="city work" data-price="7200" data-name="Міський велосипед 26">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-bike"></use></svg><span class="c-tag">Велосипеди</span></div>
-          <div class="c-body"><h3>Міський велосипед 26</h3>
-            <ul class="c-specs"><li>7 швидкостей</li><li>Крила й багажник</li><li>Колеса 26"</li></ul>
-            <div class="c-foot"><b class="c-price">7 200 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Міський велосипед 26"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="electro" data-budget="mid" data-task="city work" data-price="18900" data-name="Електроскутер 500 Вт">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-scooter"></use></svg><span class="c-tag">Електроскутери</span></div>
-          <div class="c-body"><h3>Електроскутер 500 Вт</h3>
-            <ul class="c-specs"><li>Запас 45 км</li><li>25 км/год</li><li>Складна рама</li></ul>
-            <div class="c-foot"><b class="c-price">18 900 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Електроскутер 500 Вт"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="velo" data-budget="mid" data-task="city offroad work" data-price="13400" data-name="Електровелосипед">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-bike"></use></svg><span class="c-tag">Велосипеди</span></div>
-          <div class="c-body"><h3>Електровелосипед</h3>
-            <ul class="c-specs"><li>Мотор у колесі</li><li>Запас 50 км</li><li>Багажник</li></ul>
-            <div class="c-foot"><b class="c-price">13 400 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Електровелосипед"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="moto" data-budget="high" data-task="city work" data-price="32000" data-name="Скутер 50 см³">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-moto"></use></svg><span class="c-tag">Мотоцикли</span></div>
-          <div class="c-body"><h3>Скутер 50 см³</h3>
-            <ul class="c-specs"><li>Категорія AM</li><li>Економний</li><li>Документи</li></ul>
-            <div class="c-foot"><b class="c-price">32 000 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Скутер 50 см³"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="moto" data-budget="high" data-task="offroad" data-price="26800" data-name="Мопед 49 см³">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-moto"></use></svg><span class="c-tag">Мотоцикли</span></div>
-          <div class="c-body"><h3>Мопед 49 см³</h3>
-            <ul class="c-specs"><li>Просте обслуговування</li><li>Запчастини в наявності</li></ul>
-            <div class="c-foot"><b class="c-price">26 800 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Мопед 49 см³"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="moto" data-budget="low" data-task="city offroad work" data-price="2100" data-name="Шолом">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-shield"></use></svg><span class="c-tag">Мотоцикли</span></div>
-          <div class="c-body"><h3>Шолом</h3>
-            <ul class="c-specs"><li>Закритий</li><li>Захист підборіддя</li><li>Розміри S–XL</li></ul>
-            <div class="c-foot"><b class="c-price">2 100 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Шолом"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="parts" data-budget="high" data-task="city offroad" data-price="8900" data-name="Мотор-колесо 1000 Вт">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-battery"></use></svg><span class="c-tag">Запчастини</span></div>
-          <div class="c-body"><h3>Мотор-колесо 1000 Вт</h3>
-            <ul class="c-specs"><li>Для 26–28"</li><li>Контролер у комплекті</li></ul>
-            <div class="c-foot"><b class="c-price">8 900 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Мотор-колесо 1000 Вт"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="parts" data-budget="low" data-task="city offroad kids" data-price="650" data-name="Шина 26 дюймів">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-wheel"></use></svg><span class="c-tag">Запчастини</span></div>
-          <div class="c-body"><h3>Шина 26 дюймів</h3>
-            <ul class="c-specs"><li>Посилений протектор</li><li>Антипрокольний шар</li></ul>
-            <div class="c-foot"><b class="c-price">650 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Шину 26 дюймів"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-        <article class="c-item" data-spotlight data-model data-cat="parts" data-budget="low" data-task="city work" data-price="450" data-name="Замок">
-          <div class="c-photo c-photo--icon card-icon" aria-hidden="true"><svg class="ic c-photo-ic" aria-hidden="true"><use href="#i-shield"></use></svg><span class="c-tag">Запчастини</span></div>
-          <div class="c-body"><h3>Замок</h3>
-            <ul class="c-specs"><li>Тросовий</li><li>Код або ключ</li></ul>
-            <div class="c-foot"><b class="c-price">450 ₴</b>
-              <a class="c-go" href="#contact" aria-label="Спитати про Замок"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-phone"></use></svg></a></div>
-          </div>
-        </article>
-      </div>
-      <p class="c-empty" data-cat-empty hidden>За цими умовами нічого не знайшлось.
-        Скиньте фільтри або скажіть бюджет — підберемо вручну.</p>
-    </div>
-  </section>
-
-  <section class="band band-alt" id="why">
-    <div class="wrap">
-      <div class="sechead rv">
-        <h2>Чому нас обирають</h2>
-      </div>
-      <div class="tree rv" data-tree>
-        <div class="tree-stem" aria-hidden="true"><i></i></div>
-        <ol class="tree-list">
-          <li class="tree-node">
-            <div><h3>Гарантія на всі товари</h3>
-              <p>Офіційна, з документами. З питань ремонту телефонуйте — підкажемо одразу.</p></div>
-          </li>
-          <li class="tree-node">
-            <div><h3>Порадимо чесно</h3>
-              <p>Спитаємо, де будете їздити, і підберемо під задачу, а не під чек.</p></div>
-          </li>
-          <li class="tree-node">
-            <div><h3>Свій сервіс</h3>
-              <p>Запчастини в наявності, майстер на місці. Не чекаєте тижнями.</p></div>
-          </li>
-          <li class="tree-node">
-            <div><h3>Зборка у вартості</h3>
-              <p>Збираємо й налаштовуємо під зріст перед видачею — без доплат.</p></div>
-          </li>
-          <li class="tree-node">
-            <div><h3>Розстрочка</h3>
-              <p>Скажіть, який платіж комфортний — підберемо варіант.</p></div>
-          </li>
-        </ol>
-      </div>
+      <div class="p-grid" id="p-grid"></div>
+      <div class="c-empty" id="p-empty" hidden>За вашим запитом товарів не знайдено. Спробуйте скинути фільтри або напишіть нам — підберемо під ваш бюджет.</div>
     </div>
   </section>
 
   <section class="band" id="service">
-    <div class="wrap stack">
-      <div class="stack-head rv">
-        <h2>Сервіс і ремонт</h2>
-        <p class="lead">Обслуговуємо те, що продали, і те, що принесли.</p>
+    <div class="wrap">
+      <div class="band-head">
+        <h2>Сервіс і майстерня</h2>
+        <p>Обслуговуємо велосипеди та електротранспорт, які продаємо, а також ремонтуємо вашу техніку.</p>
       </div>
-      <ul class="ilist rv">
-        <li><span class="icon-box icon-box--sm"><svg class="ic" aria-hidden="true"><use href="#i-wrench"></use></svg></span>
-          <div><b>Налаштування</b><span>Гальма, перемикачі, тиск у шинах</span></div></li>
-        <li><span class="icon-box icon-box--sm"><svg class="ic" aria-hidden="true"><use href="#i-battery"></use></svg></span>
-          <div><b>Акумулятори</b><span>Діагностика, заміна комірок, зарядні</span></div></li>
-        <li><span class="icon-box icon-box--sm"><svg class="ic" aria-hidden="true"><use href="#i-gauge"></use></svg></span>
-          <div><b>Діагностика електро</b><span>Контролер, мотор-колесо, проводка</span></div></li>
-        <li><span class="icon-box icon-box--sm"><svg class="ic" aria-hidden="true"><use href="#i-shield"></use></svg></span>
-          <div><b>Передсезонна підготовка</b><span>Повне ТО перед сезоном</span></div></li>
-      </ul>
+      <div class="srv-grid">
+        <div class="srv-card"><b>Повне ТО та налаштування</b><p>Гальма, перемикачі, вісімки на колесах, заміна тросів і змащення.</p></div>
+        <div class="srv-card"><b>Акумулятори та батареї</b><p>Діагностика ємності, відновлення комірок, підбір зарядних пристроїв.</p></div>
+        <div class="srv-card"><b>Діагностика електро</b><p>Перевірка контролерів, мотор-коліс, ручок газу та проводки.</p></div>
+        <div class="srv-card"><b>Запчастини на місці</b><p>Камери, покришки, ланцюги, гальмівні колодки та аксесуари в наявності.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="band band-alt" id="contact">
-    <div class="wrap split split--wide">
-      <div class="rv">
-        <h2>Спитати або приїхати</h2>
-        <p>Підберемо під бюджет — телефоном або в магазині.</p>
-        <div style="margin-top:22px">
-          <div class="crow">
-            <span class="icon-box icon-box--sm"><svg class="ic anim-ic" data-anim="ring" aria-hidden="true"><use href="#i-phone"></use></svg></span>
-            <div><b>Телефон</b><span><a href="tel:+380505220283">+38 (050) 522-02-83</a></span></div>
-          </div>
-          <div class="crow">
-            <span class="icon-box icon-box--sm"><svg class="ic anim-ic" data-anim="hop" aria-hidden="true"><use href="#i-pin"></use></svg></span>
-            <div><b>Адреса</b><span>вул. Забрама, 4, Дубно</span></div>
-          </div>
-          <div class="crow">
-            <span class="icon-box icon-box--sm"><svg class="ic anim-ic" data-anim="fly" aria-hidden="true"><use href="#i-send"></use></svg></span>
-            <div><b>Instagram</b><span><a href="https://instagram.com/avatar_dubno" target="_blank" rel="noopener">@avatar_dubno</a></span></div>
-          </div>
-          <div class="crow" style="border:0">
-            <span class="icon-box icon-box--sm"><svg class="ic anim-ic" data-anim="flip" aria-hidden="true"><use href="#i-clock"></use></svg></span>
-            <div><b>Графік</b><span>Пн–Сб 9:00 – 18:00, Нд — вихідний</span></div>
-          </div>
+  <section class="contact-sec" id="contact">
+    <div class="wrap contact-grid">
+      <div class="c-box">
+        <h2>Магазин «Аватар» у Дубні</h2>
+        <p style="color:var(--ink-2)">Приходьте на тест-драйв або зателефонуйте — порадимо модель під ваш зріст і дороги.</p>
+        <div class="c-list">
+          <div class="c-row"><span>Телефон</span><a href="tel:+380505220283">+38 (050) 522-02-83</a></div>
+          <div class="c-row"><span>Адреса</span><b>вул. Забрама, 4, м. Дубно</b></div>
+          <div class="c-row"><span>Графік роботи</span><b>Пн–Сб 09:00–18:00, Нд — вихідний</b></div>
+          <div class="c-row"><span>Instagram</span><a href="https://instagram.com/avatar_dubno" target="_blank" rel="noopener">@avatar_dubno</a></div>
         </div>
       </div>
 
-      <form class="panel rv" data-form data-border-beam novalidate>
-        <h3>Підбір або питання</h3>
-        <p class="small">Опишіть, що шукаєте — підберемо варіанти й ціни.</p>
-        <div class="field">
-          <label for="av2-name">Ваше ім'я</label>
-          <input class="inp" id="av2-name" name="name" type="text" autocomplete="name" placeholder="Наприклад, Тарас...">
+      <form class="f-box" id="consult-form" novalidate>
+        <h3>Швидкий підбір або консультація</h3>
+        <p style="color:var(--ink-2);font-size:13.5px">Залиште контакти — підкажемо наявність, ціни та умови розстрочки.</p>
+        <div class="f-grid">
+          <div><label for="cf-name">Ваше ім'я</label><input class="inp" id="cf-name" name="name" placeholder="Тарас"></div>
+          <div><label for="cf-phone">Телефон *</label><input class="inp" id="cf-phone" name="phone" type="tel" required placeholder="+38 (0__) ___-__-__"></div>
+          <div><label for="cf-msg">Що шукаєте</label><textarea class="inp" id="cf-msg" name="message" rows="2" placeholder="Наприклад: гірський велосипед або електроскутер до 20 000 ₴"></textarea></div>
+          <button class="btn btn--primary" type="submit">Надіслати запит</button>
+          <div class="f-status" id="cf-status" role="status"></div>
         </div>
-        <div class="field">
-          <label for="av2-phone">Телефон</label>
-          <input class="inp" id="av2-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+38 (0__) ___-__-__...">
-        </div>
-        <div class="field">
-          <label for="av2-tg">Telegram (не обов'язково)</label>
-          <input class="inp" id="av2-tg" name="telegram" type="text" placeholder="@username..." spellcheck="false" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="av2-msg">Що потрібно</label>
-          <textarea class="inp" id="av2-msg" name="message" rows="3" placeholder="Велосипед для міста до 10 000 ₴..."></textarea>
-        </div>
-        <button class="btn btn--block" type="submit">Надіслати</button>
-        <div class="status" role="status"></div>
       </form>
     </div>
   </section>
+
 </main>
 
 <footer class="ftr">
-  <div class="wrap">
-    <div class="ftr-grid">
-      <div>
-        <a class="logo" href="#top" style="margin-bottom:12px">
-          <span class="logo-mark"><svg class="ic" aria-hidden="true"><use href="#i-bike"></use></svg></span>
-          Аватар
-        </a>
-        <p class="small measure">Магазин велосипедів, електроскутерів і мото в Дубні.
-        Свій сервіс і запчастини.</p>
-      </div>
-      <div>
-        <h4>Розділи</h4>
-        <a href="#catalog">Каталог</a><a href="#why">Чому ми</a><a href="#service">Сервіс</a>
-      </div>
-      <div>
-        <h4>Контакти</h4>
-        <a href="tel:+380505220283">050 522 02 83</a>
-        <a href="https://instagram.com/avatar_dubno" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-    <div class="ftr-bot">
-      <span>Аватар, Дубно</span>
-      <span>Макет сайту. Каталог, ціни та фото — приклад, замінимо на ваші.</span>
-    </div>
+  <div class="wrap ftr-in">
+    <span><b>Аватар</b> · Магазин велосипедів, електроскутерів та мото у Дубні</span>
+    <span>Демонстраційний макет інтернет-магазину</span>
   </div>
 </footer>
 
-<button class="up" type="button" aria-label="Догори"><svg class="ic" aria-hidden="true"><use href="#i-arrowUp"></use></svg></button>
+<!-- Модалка товару -->
+<div class="backdrop" id="p-modal-bg" hidden>
+  <div class="p-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <button class="m-close" id="pm-close" type="button" aria-label="Закрити">✕</button>
+    <div class="p-modal-img"><img id="pm-img" src="" alt=""></div>
+    <div class="p-modal-body">
+      <span class="p-sku" id="pm-sku"></span>
+      <h3 id="pm-title" style="font-size:21px;font-weight:800"></h3>
+      <div style="font-size:24px;font-weight:800;color:var(--brand-d)" id="pm-price"></div>
+      <ul class="p-specs" id="pm-specs"></ul>
+      <p id="pm-desc" style="font-size:13.5px;color:var(--ink-2)"></p>
+      <div style="margin-top:auto;display:flex;gap:10px;padding-top:10px">
+        <button class="btn btn--primary" id="pm-add" type="button" style="flex:1">Додати в кошик</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-<script>
-/* Липка панель фільтрів: тінь з'являється, коли вона «прилипла». */
-(function () {
-  var bar = document.getElementById("filters");
-  if (!bar) return;
-  var sentinel = document.createElement("div");
-  sentinel.style.cssText = "height:1px;margin-bottom:-1px";
-  bar.parentNode.insertBefore(sentinel, bar);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) {
-      bar.classList.toggle("is-stuck", !es[0].isIntersecting);
-    }, { threshold: 0 }).observe(sentinel);
-  }
-})();
-</script>
+<!-- Кошик -->
+<div class="cart-drawer-bg" id="cart-bg" hidden>
+  <div class="cart-drawer" role="dialog" aria-modal="true" aria-label="Кошик">
+    <div class="cd-head">
+      <h3>Кошик замовлення</h3>
+      <button class="m-close" id="cart-close" type="button" style="position:static" aria-label="Закрити кошик">✕</button>
+    </div>
+    <div class="cd-items" id="cart-items"></div>
+    <form class="cd-foot" id="cart-form" novalidate>
+      <div class="cd-total"><span>Разом:</span><span id="cart-total">0 ₴</span></div>
+      <div class="f-grid" style="margin-top:0">
+        <input class="inp" id="cart-name" placeholder="Ваше ім'я" required>
+        <input class="inp" id="cart-phone" type="tel" placeholder="+38 (0__) ___-__-__" required>
+        <select class="inp" id="cart-delivery">
+          <option>Самовивіз (м. Дубно, вул. Забрама, 4)</option>
+          <option>Доставка по Дубну та району</option>
+        </select>
+        <button class="btn btn--primary" type="submit">Оформити замовлення</button>
+        <div class="f-status" id="cart-status" role="status"></div>
+      </div>
+    </form>
+  </div>
+</div>
 
 <script src="../assets/lead-config.js"></script>
-<script src="../assets/sprite.js"></script>
-<script src="../assets/craft.js"></script>
-<script src="../assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var PRODUCTS = [
+    { id: "av-101", sku: "AV-101", name: "Шосейний велосипед 28\"", cat: "velo", catLabel: "Велосипеди", budget: "mid", tasks: ["city", "work"], price: 12400, img: "img/road_bike.jpg", specs: ["Алюмінієва рама", "18 швидкостей", "Кліпси в комплекті"], desc: "Легкий шосейний велосипед для швидкої їзди асфальтом та щоденних маршрутів." },
+    { id: "av-102", sku: "AV-102", name: "Гірський велосипед 27,5\"", cat: "velo", catLabel: "Велосипеди", budget: "mid", tasks: ["offroad", "city"], price: 10400, img: "img/mtb_bike.jpg", specs: ["21 швидкість", "Дискові гальма", "Амортизаційна вилка"], desc: "Надійний MTB для ґрунтових доріг, лісу та міських бордюрів. Повне налаштування перед видачею." },
+    { id: "av-103", sku: "AV-103", name: "Міський велосипед 26\"", cat: "velo", catLabel: "Велосипеди", budget: "low", tasks: ["city", "work"], price: 7200, img: "img/city_bike.jpg", specs: ["7 швидкостей", "Крила й багажник", "Зручна посадка"], desc: "Комфортний міський велосипед з багажником і крилами для щоденних поїздок." },
+    { id: "av-201", sku: "AV-201", name: "Електроскутер 500 Вт", cat: "electro", catLabel: "Електротранспорт", budget: "mid", tasks: ["city", "work"], price: 18900, img: "img/escooter.jpg", specs: ["Запас ходу 45 км", "До 25 км/год", "Складна рама"], desc: "Зручний міський електросамокат/скутер з ємною батареєю та дисковим гальмом." },
+    { id: "av-202", sku: "AV-202", name: "Електровелосипед Urban 28\"", cat: "electro", catLabel: "Електротранспорт", budget: "mid", tasks: ["city", "offroad", "work"], price: 13400, img: "img/ebike.jpg", specs: ["Мотор-асистент", "Запас до 50 км", "Багажник у комплекті"], desc: "Поєднує звичайне педалювання та електротягу — легко долає підйоми без втоми." },
+    { id: "av-301", sku: "AV-301", name: "Скутер 50 см³", cat: "moto", catLabel: "Мототехніка", budget: "high", tasks: ["city", "work"], price: 32000, img: "img/scooter_50.jpg", specs: ["Категорія AM", "Економна витрата", "Повний пакет документів"], desc: "Маневрений скутер для міста й передмістя. Офіційні документи та гарантійне ТО." },
+    { id: "av-302", sku: "AV-302", name: "Мопед 49 см³", cat: "moto", catLabel: "Мототехніка", budget: "high", tasks: ["offroad", "city"], price: 26800, img: "img/moped_49.jpg", specs: ["4-тактний двигун", "Просте обслуговування", "Запчастини в наявності"], desc: "Витривалий мопед для міста та сільських доріг. Усі витратники є у нас на сервісі." },
+    { id: "av-303", sku: "AV-303", name: "Мотошолом інтеграл", cat: "moto", catLabel: "Мототехніка", budget: "low", tasks: ["city", "offroad", "work"], price: 2100, img: "img/helmet.jpg", specs: ["Закритий захист", "Вентиляція", "Розміри S–XL"], desc: "Міцний закритий шолом із візором, що не запотіває, та зручною застібкою." },
+    { id: "av-401", sku: "AV-401", name: "Мотор-колесо 1000 Вт", cat: "parts", catLabel: "Запчастини", budget: "low", tasks: ["city", "offroad"], price: 8900, img: "img/hub_motor.jpg", specs: ["Під 26–28\"", "Контролер у комплекті", "Встановлення в сервісі"], desc: "Готовий комплект для переобладнання вашого велосипеда на електротягу." },
+    { id: "av-402", sku: "AV-402", name: "Покришка 26 дюймів", cat: "parts", catLabel: "Запчастини", budget: "low", tasks: ["city", "offroad"], price: 650, img: "img/bike_tire.jpg", specs: ["Посилений протектор", "Антипрокольний шар", "26×2.10"], desc: "Зносостійка велопокришка з захистом від проколів. Заміна в нашій майстерні за 15 хв." },
+    { id: "av-403", sku: "AV-403", name: "Велозамок U-Lock сталевий", cat: "parts", catLabel: "Запчастини", budget: "low", tasks: ["city", "work"], price: 450, img: "img/bike_lock.jpg", specs: ["Гартована дуга", "2 ключі", "Кріплення на раму"], desc: "Надійний замок для фіксації велосипеда або самоката біля роботи чи магазину." }
+  ];
+
+  var state = { tab: "", budget: "", task: "", sort: "", q: "" };
+  var cart = [];
+
+  var grid = document.getElementById("p-grid");
+  var emptyEl = document.getElementById("p-empty");
+  var countEl = document.getElementById("p-count");
+  var resetBtn = document.getElementById("f-reset");
+  var searchInp = document.getElementById("q-search");
+  var clearSearch = document.getElementById("q-clear");
+
+  function fmtPrice(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₴";
+  }
+
+  function inCart(id) {
+    return cart.find(function (c) { return c.id === id; });
+  }
+
+  function addToCart(id) {
+    var item = inCart(id);
+    if (item) item.qty += 1;
+    else {
+      var prod = PRODUCTS.find(function (p) { return p.id === id; });
+      if (prod) cart.push({ id: prod.id, name: prod.name, price: prod.price, img: prod.img, qty: 1 });
+    }
+    renderCart();
+    renderProducts();
+  }
+
+  function renderProducts() {
+    var list = PRODUCTS.filter(function (p) {
+      if (state.tab && p.cat !== state.tab) return false;
+      if (state.budget && p.budget !== state.budget) return false;
+      if (state.task && p.tasks.indexOf(state.task) === -1) return false;
+      if (state.q) {
+        var hay = (p.name + " " + p.catLabel + " " + p.specs.join(" ")).toLowerCase();
+        if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+      }
+      return true;
+    });
+
+    if (state.sort === "asc") list.sort(function (a, b) { return a.price - b.price; });
+    if (state.sort === "desc") list.sort(function (a, b) { return b.price - a.price; });
+    if (state.sort === "name") list.sort(function (a, b) { return a.name.localeCompare(b.name, "uk"); });
+
+    countEl.textContent = String(list.length);
+    var hasFilter = !!(state.tab || state.budget || state.task || state.sort || state.q);
+    resetBtn.hidden = !hasFilter;
+    emptyEl.hidden = list.length > 0;
+
+    grid.innerHTML = list.map(function (p) {
+      var added = inCart(p.id);
+      var monthly = Math.ceil(p.price / 6);
+      return '<article class="p-card">' +
+        '<div class="p-img" data-open="' + p.id + '">' +
+          '<img src="' + p.img + '" width="800" height="600" loading="lazy" alt="' + p.name + '">' +
+          '<div class="p-badges"><span class="badge-stock">В наявності</span><span class="badge-cat">' + p.catLabel + '</span></div>' +
+        '</div>' +
+        '<div class="p-body">' +
+          '<div class="p-sku">Арт. ' + p.sku + '</div>' +
+          '<h3 class="p-title" data-open="' + p.id + '">' + p.name + '</h3>' +
+          '<ul class="p-specs">' + p.specs.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' +
+          '<div class="p-foot">' +
+            '<div class="p-price-wrap"><b>' + fmtPrice(p.price) + '</b><small>від ' + fmtPrice(monthly) + '/міс</small></div>' +
+            '<button class="p-buy' + (added ? ' is-added' : '') + '" type="button" data-add="' + p.id + '">' + (added ? 'У кошику (' + added.qty + ')' : 'У кошик') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  // Events: tabs, selects, search
+  document.querySelectorAll(".cat-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      state.tab = t.getAttribute("data-tab") || "";
+      document.querySelectorAll(".cat-tab").forEach(function (b) {
+        b.classList.toggle("is-active", b === t);
+      });
+      renderProducts();
+    });
+  });
+
+  document.getElementById("f-budget").addEventListener("change", function (e) { state.budget = e.target.value; renderProducts(); });
+  document.getElementById("f-task").addEventListener("change", function (e) { state.task = e.target.value; renderProducts(); });
+  document.getElementById("f-sort").addEventListener("change", function (e) { state.sort = e.target.value; renderProducts(); });
+
+  searchInp.addEventListener("input", function () {
+    state.q = searchInp.value.trim();
+    clearSearch.hidden = !state.q;
+    renderProducts();
+  });
+  clearSearch.addEventListener("click", function () {
+    searchInp.value = "";
+    state.q = "";
+    clearSearch.hidden = true;
+    renderProducts();
+  });
+
+  resetBtn.addEventListener("click", function () {
+    state = { tab: "", budget: "", task: "", sort: "", q: "" };
+    searchInp.value = "";
+    clearSearch.hidden = true;
+    document.getElementById("f-budget").value = "";
+    document.getElementById("f-task").value = "";
+    document.getElementById("f-sort").value = "";
+    document.querySelectorAll(".cat-tab").forEach(function (b, i) { b.classList.toggle("is-active", i === 0); });
+    renderProducts();
+  });
+
+  // Product click & add to cart delegation
+  var modalBg = document.getElementById("p-modal-bg");
+  var currentModalId = null;
+  grid.addEventListener("click", function (e) {
+    var addBtn = e.target.closest("[data-add]");
+    if (addBtn) {
+      addToCart(addBtn.getAttribute("data-add"));
+      return;
+    }
+    var openEl = e.target.closest("[data-open]");
+    if (openEl) {
+      var prod = PRODUCTS.find(function (p) { return p.id === openEl.getAttribute("data-open"); });
+      if (!prod) return;
+      currentModalId = prod.id;
+      document.getElementById("pm-img").src = prod.img;
+      document.getElementById("pm-img").alt = prod.name;
+      document.getElementById("pm-sku").textContent = "Арт. " + prod.sku + " · В наявності";
+      document.getElementById("pm-title").textContent = prod.name;
+      document.getElementById("pm-price").textContent = fmtPrice(prod.price);
+      document.getElementById("pm-specs").innerHTML = prod.specs.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+      document.getElementById("pm-desc").textContent = prod.desc;
+      modalBg.hidden = false;
+    }
+  });
+  document.getElementById("pm-close").addEventListener("click", function () { modalBg.hidden = true; });
+  modalBg.addEventListener("click", function (e) { if (e.target === modalBg) modalBg.hidden = true; });
+  document.getElementById("pm-add").addEventListener("click", function () {
+    if (currentModalId) addToCart(currentModalId);
+    modalBg.hidden = true;
+    document.getElementById("cart-bg").hidden = false;
+  });
+
+  // Cart drawer
+  var cartBg = document.getElementById("cart-bg");
+  var cartItemsEl = document.getElementById("cart-items");
+  var cartTotalEl = document.getElementById("cart-total");
+  var cartCountEl = document.getElementById("cart-count");
+
+  function renderCart() {
+    var qtySum = cart.reduce(function (s, c) { return s + c.qty; }, 0);
+    var sum = cart.reduce(function (s, c) { return s + c.price * c.qty; }, 0);
+    cartCountEl.textContent = String(qtySum);
+    cartTotalEl.textContent = fmtPrice(sum);
+    if (!cart.length) {
+      cartItemsEl.innerHTML = '<p style="color:var(--ink-3);padding:20px 0;text-align:center">Кошик порожній. Оберіть товар у каталозі.</p>';
+      return;
+    }
+    cartItemsEl.innerHTML = cart.map(function (c) {
+      return '<div class="cd-item">' +
+        '<img src="' + c.img + '" alt="">' +
+        '<div><b style="font-size:13.5px;display:block">' + c.name + '</b><span style="font-size:13px;color:var(--ink-2)">' + fmtPrice(c.price) + '</span></div>' +
+        '<div class="cd-qty">' +
+          '<button type="button" data-dec="' + c.id + '">−</button>' +
+          '<span>' + c.qty + '</span>' +
+          '<button type="button" data-inc="' + c.id + '">+</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  cartItemsEl.addEventListener("click", function (e) {
+    var inc = e.target.closest("[data-inc]");
+    var dec = e.target.closest("[data-dec]");
+    if (inc) {
+      var it = inCart(inc.getAttribute("data-inc"));
+      if (it) it.qty += 1;
+    } else if (dec) {
+      var id = dec.getAttribute("data-dec");
+      var it2 = inCart(id);
+      if (it2) {
+        it2.qty -= 1;
+        if (it2.qty <= 0) cart = cart.filter(function (x) { return x.id !== id; });
+      }
+    }
+    renderCart();
+    renderProducts();
+  });
+
+  document.getElementById("open-cart").addEventListener("click", function () { cartBg.hidden = false; });
+  document.getElementById("cart-close").addEventListener("click", function () { cartBg.hidden = true; });
+  cartBg.addEventListener("click", function (e) { if (e.target === cartBg) cartBg.hidden = true; });
+
+  // Order & Consult forms (demo safe)
+  document.getElementById("cart-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var st = document.getElementById("cart-status");
+    var ph = document.getElementById("cart-phone").value.replace(/\D/g, "");
+    if (!cart.length) { st.className = "f-status err"; st.textContent = "Спочатку додайте товар у кошик"; return; }
+    if (ph.length < 10) { st.className = "f-status err"; st.textContent = "Перевірте номер телефону"; return; }
+    st.className = "f-status";
+    st.textContent = "Замовлення прийнято (демо-режим). Менеджер звʼяжеться найближчим часом.";
+    cart = [];
+    renderCart();
+    renderProducts();
+  });
+
+  document.getElementById("consult-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var st = document.getElementById("cf-status");
+    var ph = document.getElementById("cf-phone").value.replace(/\D/g, "");
+    if (ph.length < 10) { st.className = "f-status err"; st.textContent = "Вкажіть коректний номер телефону"; return; }
+    st.className = "f-status";
+    st.textContent = "Запит надіслано (демо-режим). Підберемо варіанти за вашим бюджетом.";
+    e.target.reset();
+  });
+
+  renderProducts();
+  renderCart();
+})();
+</script>
 </body>
 </html>
