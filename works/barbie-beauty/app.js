@@ -2,6 +2,14 @@
 (function () {
   "use strict";
 
+  if (!location.hash) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    window.addEventListener("load", function () {
+      if (!location.hash && window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, { once: true });
+  }
+
   var cfg = window.SH_LEAD || {};
   var COOLDOWN = 60 * 1000;
   var LS_KEY = "bb_last_send";
