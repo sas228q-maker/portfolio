@@ -278,18 +278,6 @@
         revGrid.scrollBy({ left: step, behavior: "smooth" });
       });
     }
-
-    document.querySelectorAll("[data-rev-style]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var isG = btn.getAttribute("data-rev-style") === "google";
-        revGrid.classList.toggle("is-google", isG);
-        document.querySelectorAll("[data-rev-style]").forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-      });
-    });
   }
 
   // ───────────────────────── ВІДПРАВКА ЗАЯВОК У TELEGRAM
