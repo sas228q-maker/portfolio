@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тарас Бульба — Ресторан української кухні у Дубні | Меню, банкети, доставка</title>
+<meta name="description" content="Ресторан «Тарас Бульба» у Дубні (вул. Грушевського, 184): традиційна українська кухня, мангал, банкети та швидке замовлення з собою чи доставкою.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тарас Бульба — Ресторан у Дубні">
+<meta property="og:description" content="Борщ з пампушками, вареники ручної ліпки, мангал і затишна зала на Грушевського, 184. Меню з цінами та замовлення онлайн.">
+<meta property="og:image" content="https://sas228q-maker.github.io/portfolio/works/taras-bulba/img/hero-borscht.jpg">
+<meta name="theme-color" content="#14100D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B83B24'/%3E%3Ctext x='32' y='45' font-size='32' font-family='Georgia,serif' font-weight='bold' fill='%23F6F1E9' text-anchor='middle'%3EТБ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #14100D;
+    --bg-dark-2: #1C1612;
+    --bg-linen: #F6F1E9;
+    --bg-linen-card: #EFE7DB;
+    --ink-light: #F5EFE6;
+    --ink-muted: #B9AA98;
+    --ink-dark: #1B1410;
+    --ink-dark-muted: #66584C;
+    --crimson: #B83B24;
+    --crimson-hover: #9E301C;
+    --gold: #D49A45;
+    --line-dark: rgba(245, 239, 230, .12);
+    --line-light: rgba(27, 20, 16, .12);
+    --maxw: 1220px;
+    --gut: clamp(18px, 4vw, 44px);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg-dark);
+    color: var(--ink-light);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  button, input, textarea, select { font: inherit; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gut); }
+
+  /* Header */
+  .hdr {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(20, 16, 13, .78);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .hdr-in {
+    max-width: var(--maxw); margin: 0 auto; padding: 14px var(--gut);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink-light);
+  }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--crimson), #8D2715);
+    border: 1px solid rgba(212, 154, 69, .45);
+    display: grid; place-items: center;
+    font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: .04em;
+    color: var(--ink-light);
+  }
+  .brand-txt strong {
+    display: block; font-family: var(--serif); font-size: 21px; font-weight: 700;
+    line-height: 1; letter-spacing: .01em;
+  }
+  .brand-txt span {
+    display: block; font-size: 11px; color: var(--ink-muted); letter-spacing: .08em; text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .nav { display: flex; align-items: center; gap: 26px; }
+  .nav a {
+    color: var(--ink-muted); text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav a:hover { color: var(--ink-light); }
+  .hdr-actions { display: flex; align-items: center; gap: 10px; }
+  .cart-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--crimson); color: #fff; border: 0; border-radius: 999px;
+    padding: 9px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .cart-btn:hover { background: var(--crimson-hover); transform: translateY(-1px); }
+  .cart-count {
+    background: rgba(20, 16, 13, .35); border-radius: 999px;
+    padding: 2px 8px; font-size: 12px; font-weight: 700;
+  }
+  .menu-toggle {
+    display: none; background: transparent; border: 1px solid var(--line-dark);
+    color: var(--ink-light); border-radius: 10px; padding: 7px 11px; cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; min-height: 100svh; display: flex; align-items: flex-end;
+    padding: 120px 0 64px; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 45%;
+    transform: scale(1.03);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      rgba(20, 16, 13, .62) 0%,
+      rgba(20, 16, 13, .26) 38%,
+      rgba(20, 16, 13, .78) 76%,
+      rgba(20, 16, 13, .97) 100%);
+  }
+  .hero-in {
+    position: relative; z-index: 2; width: 100%;
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+    gap: 32px; align-items: end;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(44px, 6.4vw, 84px); line-height: .96; letter-spacing: -.01em;
+    margin: 0 0 18px; color: var(--ink-light);
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); font-weight: 500; }
+  .hero-lead {
+    max-width: 52ch; font-size: clamp(15.5px, 1.5vw, 18px);
+    color: #DFD5C7; margin: 0 0 28px;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--crimson); color: #fff; border: 0; border-radius: 999px;
+    padding: 13px 24px; font-size: 14.5px; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: var(--crimson-hover); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245, 239, 230, .08); color: var(--ink-light);
+    border: 1px solid rgba(245, 239, 230, .24); border-radius: 999px;
+    padding: 13px 22px; font-size: 14.5px; font-weight: 500; cursor: pointer;
+    text-decoration: none; transition: background .2s, border-color .2s;
+  }
+  .btn-ghost:hover { background: rgba(245, 239, 230, .14); border-color: rgba(245, 239, 230, .42); }
+
+  .hero-card {
+    background: rgba(20, 16, 13, .76);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(212, 154, 69, .28);
+    border-radius: 18px; padding: 22px;
+    display: grid; gap: 14px;
+  }
+  .hero-stat { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .hero-stat strong { font-family: var(--serif); font-size: 32px; color: var(--gold); line-height: 1; }
+  .hero-stat span { font-size: 13px; color: var(--ink-muted); }
+  .hero-meta {
+    border-top: 1px solid var(--line-dark); padding-top: 12px;
+    display: grid; gap: 6px; font-size: 13.5px; color: #DFD5C7;
+  }
+  .hero-meta a { color: var(--gold); text-decoration: none; font-weight: 600; }
+
+  /* Signature Trio */
+  .section-dark { padding: 88px 0; background: var(--bg-dark); }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    flex-wrap: wrap; margin-bottom: 38px;
+  }
+  .sec-head h2 {
+    font-family: var(--serif); font-size: clamp(34px, 4.4vw, 54px);
+    line-height: 1; margin: 0; font-weight: 600;
+  }
+  .sec-head p { max-width: 44ch; margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .trio-card {
+    background: var(--bg-dark-2); border: 1px solid var(--line-dark);
+    border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .25s, border-color .25s;
+  }
+  .trio-card:hover { transform: translateY(-4px); border-color: rgba(212, 154, 69, .38); }
+  .trio-img { aspect-ratio: 4 / 3; overflow: hidden; background: #0E0B09; }
+  .trio-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .trio-card:hover .trio-img img { transform: scale(1.04); }
+  .trio-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .trio-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .trio-top h3 { font-family: var(--serif); font-size: 25px; margin: 0; font-weight: 600; }
+  .price-tag { font-weight: 700; color: var(--gold); font-size: 16px; white-space: nowrap; }
+  .trio-body p { margin: 0 0 12px; font-size: 14px; color: var(--ink-muted); flex: 1; }
+  .add-mini {
+    align-self: flex-start; background: transparent;
+    border: 1px solid rgba(212, 154, 69, .45); color: var(--ink-light);
+    border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: background .2s, color .2s;
+  }
+  .add-mini:hover { background: var(--gold); color: var(--bg-dark); }
+
+  /* Linen Menu Section */
+  .section-linen {
+    padding: 92px 0; background: var(--bg-linen); color: var(--ink-dark);
+  }
+  .section-linen .eyebrow { color: var(--crimson); }
+  .section-linen .eyebrow::before { background: var(--crimson); }
+  .section-linen .sec-head p { color: var(--ink-dark-muted); }
+
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px;
+  }
+  .tab {
+    background: transparent; border: 1px solid var(--line-light); color: var(--ink-dark-muted);
+    border-radius: 999px; padding: 9px 18px; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+  .tab:hover { border-color: var(--ink-dark); color: var(--ink-dark); }
+  .tab.is-active {
+    background: var(--crimson); border-color: var(--crimson); color: #fff;
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  }
+  .dish {
+    background: var(--bg-linen-card); border: 1px solid var(--line-light);
+    border-radius: 14px; padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    transition: border-color .2s, transform .15s;
+  }
+  .dish:hover { border-color: rgba(184, 59, 36, .42); transform: translateY(-2px); }
+  .dish-info h4 {
+    font-family: var(--serif); font-size: 22px; font-weight: 700; margin: 0 0 4px;
+    color: var(--ink-dark); line-height: 1.15;
+  }
+  .dish-wt {
+    display: inline-block; font-size: 12px; color: var(--ink-dark-muted);
+    font-weight: 600; margin-bottom: 5px;
+  }
+  .dish-info p { margin: 0; font-size: 13.5px; color: var(--ink-dark-muted); }
+  .dish-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0;
+  }
+  .dish-price { font-weight: 700; font-size: 16.5px; color: var(--crimson); white-space: nowrap; }
+  .btn-add {
+    background: var(--ink-dark); color: var(--bg-linen); border: 0;
+    border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: background .2s;
+  }
+  .btn-add:hover { background: var(--crimson); }
+
+  /* Hall & Banquets */
+  .hall-grid {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 36px; align-items: center;
+  }
+  .hall-photo {
+    border-radius: 20px; overflow: hidden; border: 1px solid var(--line-dark);
+    aspect-ratio: 16 / 10;
+  }
+  .hall-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hall-list {
+    list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 12px;
+  }
+  .hall-list li {
+    padding-left: 22px; position: relative; color: #DFD5C7; font-size: 15px;
+  }
+  .hall-list li::before {
+    content: ""; position: absolute; left: 0; top: 9px;
+    width: 8px; height: 8px; border-radius: 999px; background: var(--gold);
+  }
+
+  /* Footer */
+  .ftr {
+    background: #0D0A08; border-top: 1px solid var(--line-dark); padding: 56px 0 34px;
+  }
+  .ftr-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; margin-bottom: 34px;
+  }
+  .ftr h3 { font-family: var(--serif); font-size: 28px; margin: 0 0 10px; }
+  .ftr h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); margin: 0 0 12px; }
+  .ftr p, .ftr a { color: var(--ink-muted); font-size: 14.5px; text-decoration: none; margin: 0 0 6px; display: block; }
+  .ftr a:hover { color: var(--ink-light); }
+  .ftr-bot {
+    border-top: 1px solid var(--line-dark); padding-top: 20px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    font-size: 12.5px; color: #8B7D6F;
+  }
+
+  /* Cart / Booking Drawer */
+  .backdrop {
+    position: fixed; inset: 0; z-index: 60; background: rgba(10, 8, 6, .72);
+    backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .backdrop.is-open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 70;
+    width: min(440px, 100vw); background: #1A1410; color: var(--ink-light);
+    border-left: 1px solid var(--line-dark);
+    transform: translateX(100%); transition: transform .28s ease;
+    display: flex; flex-direction: column;
+  }
+  .drawer.is-open { transform: translateX(0); }
+  .drawer-head {
+    padding: 20px 22px; border-bottom: 1px solid var(--line-dark);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drawer-head h3 { font-family: var(--serif); font-size: 26px; margin: 0; }
+  .close-btn {
+    background: transparent; border: 1px solid var(--line-dark); color: var(--ink-light);
+    width: 34px; height: 34px; border-radius: 999px; cursor: pointer; font-size: 18px;
+  }
+  .drawer-body { padding: 18px 22px; overflow-y: auto; flex: 1; display: grid; gap: 16px; align-content: start; }
+  .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .mode-pill {
+    background: var(--bg-dark); border: 1px solid var(--line-dark); color: var(--ink-muted);
+    border-radius: 10px; padding: 8px 6px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .mode-pill.is-active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .cart-items { display: grid; gap: 10px; }
+  .cart-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: var(--bg-dark); border: 1px solid var(--line-dark);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .cart-row strong { display: block; font-size: 14px; }
+  .cart-row span { font-size: 12.5px; color: var(--gold); }
+  .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+  .qty-ctrl button {
+    width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--line-dark);
+    background: transparent; color: var(--ink-light); cursor: pointer;
+  }
+  .empty-cart { font-size: 13.5px; color: var(--ink-muted); padding: 12px; background: var(--bg-dark); border-radius: 12px; }
+  .form-grid { display: grid; gap: 10px; }
+  .field {
+    width: 100%; background: var(--bg-dark); border: 1px solid var(--line-dark);
+    color: var(--ink-light); border-radius: 10px; padding: 11px 13px; font-size: 14px;
+  }
+  .field:focus { outline: none; border-color: var(--gold); }
+  .drawer-foot {
+    padding: 16px 22px 22px; border-top: 1px solid var(--line-dark); display: grid; gap: 12px;
+  }
+  .total-line { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; }
+  .total-line span:last-child { color: var(--gold); }
+  .ok-box {
+    background: rgba(212, 154, 69, .12); border: 1px solid rgba(212, 154, 69, .45);
+    border-radius: 12px; padding: 14px; font-size: 13.5px; color: #F5EFE6;
+  }
+  .ok-box pre {
+    margin: 10px 0 0; white-space: pre-wrap; font-family: var(--sans); font-size: 12.5px;
+    color: var(--ink-muted); background: rgba(0, 0, 0, .28); padding: 10px; border-radius: 8px;
+  }
+
+  @media (max-width: 960px) {
+    .hero-in, .hall-grid, .ftr-grid { grid-template-columns: 1fr; }
+    .trio { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .brand-mark { width: 32px; height: 32px; font-size: 15px; }
+    .brand-txt strong { font-size: 17px; white-space: nowrap; }
+    .brand-txt span { font-size: 9.5px; white-space: nowrap; }
+    .cart-btn { padding: 7px 12px; font-size: 12.5px; }
+    .hero { padding: 104px 0 48px; }
+    .nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: #14100D; border-bottom: 1px solid var(--line-dark);
+      padding: 16px var(--gut); flex-direction: column; align-items: flex-start; gap: 14px;
+    }
+    .nav.is-open { display: flex; }
+    .menu-toggle { display: inline-block; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">ТБ</span>
+      <span class="brand-txt">
+        <strong>Тарас Бульба</strong>
+        <span>Ресторан · Дубно</span>
+      </span>
+    </a>
+    <nav class="nav" id="navMenu">
+      <a href="#signature">Хіти кухні</a>
+      <a href="#menu">Меню й ціни</a>
+      <a href="#banquets">Зала й банкети</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="cart-btn" id="openCartBtn" type="button">
+        <span>Замовлення</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-bg" src="img/hero-borscht.jpg" alt="Український борщ з пампушками у ресторані Тарас Бульба, Дубно">
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Дубно · вул. Грушевського, 184</div>
+        <h1>Справжня <em>українська</em> кухня з душею</h1>
+        <p class="hero-lead">
+          Домашній борщ з пампушками, вареники ручної ліпки, страви на мангалі та затишна зала для родинних свят і банкетів. Замовляйте столик або їжу з собою онлайн.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#menu">Дивитись меню й ціни</a>
+          <button class="btn-ghost" type="button" onclick="openDrawer('table')">Забронювати стіл</button>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-stat">
+          <strong>4.0 ★</strong>
+          <span>105+ відгуків у Google</span>
+        </div>
+        <div class="hero-meta">
+          <div><strong>Адреса:</strong> вул. Михайла Грушевського, 184, Дубно</div>
+          <div><strong>Формат:</strong> Зала, банкети, самовивіз і доставка</div>
+          <div><strong>Телефон:</strong> <a href="tel:+380930130390">+380 93 013 03 90</a></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-dark" id="signature">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Фірмова подача</div>
+          <h2>Те, заради чого повертаються</h2>
+        </div>
+        <p>Класичні рецепти без зайвого пафосу: щедрі порції, свіжі продукти та гаряча подача прямо до столу або на винос.</p>
+      </div>
+
+      <div class="trio">
+        <article class="trio-card">
+          <div class="trio-img"><img src="img/hero-borscht.jpg" alt="Борщ український з пампушками"></div>
+          <div class="trio-body">
+            <div class="trio-top">
+              <h3>Борщ з пампушками</h3>
+              <span class="price-tag">145 ₴</span>
+            </div>
+            <p>Насичений буряковий бульйон на реберцях, сметана, часникові пампушки та сало із зеленню.</p>
+            <button class="add-mini" type="button" onclick="addDish('Борщ з пампушками', 145)">+ Додати в замовлення</button>
+          </div>
+        </article>
+
+        <article class="trio-card">
+          <div class="trio-img"><img src="img/dish-varenyky.jpg" alt="Вареники та деруни зі сметаною"></div>
+          <div class="trio-body">
+            <div class="trio-top">
+              <h3>Вареники та деруни</h3>
+              <span class="price-tag">155 ₴</span>
+            </div>
+            <p>Ручна ліпка з картоплею та шкварками, а також рум'яні деруни з густою домашньою сметаною.</p>
+            <button class="add-mini" type="button" onclick="addDish('Вареники з картоплею та шкварками', 155)">+ Додати в замовлення</button>
+          </div>
+        </article>
+
+        <article class="trio-card">
+          <div class="trio-img"><img src="img/dish-mangal.jpg" alt="Мангал-асорті на дерев'яній дошці"></div>
+          <div class="trio-body">
+            <div class="trio-top">
+              <h3>Мангал-асорті</h3>
+              <span class="price-tag">460 ₴</span>
+            </div>
+            <p>Соковитий свинний шашлик, глазуровані реберця на вугіллі, печені овочі та фірмова аджика.</p>
+            <button class="add-mini" type="button" onclick="addDish('Мангал-асорті на компанію', 460)">+ Додати в замовлення</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-linen" id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Меню закладу</div>
+          <h2>Страви та орієнтовні ціни</h2>
+        </div>
+        <p>Натисніть «+ Додати», щоб зібрати кошик на самовивіз або доставку по Дубну — ціни можна легко змінити під ваш актуальний прайс.</p>
+      </div>
+
+      <div class="tabs" id="menuTabs">
+        <button class="tab is-active" type="button" data-cat="all">Усі страви</button>
+        <button class="tab" type="button" data-cat="first">Перші страви</button>
+        <button class="tab" type="button" data-cat="varenyky">Вареники й деруни</button>
+        <button class="tab" type="button" data-cat="grill">Мангал і гаряче</button>
+        <button class="tab" type="button" data-cat="salads">Салати й закуски</button>
+        <button class="tab" type="button" data-cat="drinks">Напої</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section class="section-dark" id="banquets">
+    <div class="wrap hall-grid">
+      <div class="hall-photo">
+        <img src="img/interior-hall.jpg" alt="Інтер'єр затишної зали ресторану Тарас Бульба">
+      </div>
+      <div>
+        <div class="eyebrow">Зала та події</div>
+        <h2 style="font-family: var(--serif); font-size: clamp(34px, 4.2vw, 52px); line-height: 1.02; margin: 0 0 14px;">
+          Місце для теплих зустрічей і банкетів
+        </h2>
+        <p style="color: var(--ink-muted); margin: 0;">
+          Простора зала з натурального дерева на вул. Грушевського підходить як для тихої вечері, так і для великих родинних свят.
+        </p>
+        <ul class="hall-list">
+          <li>Дні народження, хрестини, корпоративи та сімейні застілля</li>
+          <li>Можливість погодити індивідуальне банкетне меню заздалегідь</li>
+          <li>Швидке приготування страв на винос та доставка по Дубну</li>
+        </ul>
+        <button class="btn-primary" type="button" onclick="openDrawer('table')">Забронювати столик чи банкет</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr" id="contacts">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <h3>Тарас Бульба</h3>
+        <p>Ресторан традиційної української кухні у місті Дубно. Смачно, по-домашньому, з турботою про кожного гостя.</p>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <a href="tel:+380930130390">+380 93 013 03 90</a>
+        <p>вул. Михайла Грушевського, 184, Дубно, Рівненська обл., 35600</p>
+      </div>
+      <div>
+        <h4>Навігація</h4>
+        <a href="https://www.google.com/maps/search/?api=1&query=50.3914,25.7554346" target="_blank" rel="noopener">Відкрити на Google Картах →</a>
+        <a href="#menu">Переглянути меню</a>
+        <a href="javascript:void(0)" onclick="openDrawer('delivery')">Оформити замовлення</a>
+      </div>
+    </div>
+    <div class="ftr-bot">
+      <span>Ресторан «Тарас Бульба» · Дубно</span>
+      <span>Демонстраційний макет сайту (заявки автоматично надходять у Telegram закладу)</span>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>Ваше замовлення</h3>
+    <button class="close-btn" type="button" onclick="closeDrawer()" aria-label="Закрити">×</button>
+  </div>
+  <div class="drawer-body">
+    <div class="mode-pills" id="modePills">
+      <button class="mode-pill is-active" type="button" data-mode="delivery" onclick="setMode('delivery')">Доставка</button>
+      <button class="mode-pill" type="button" data-mode="pickup" onclick="setMode('pickup')">Самовивіз</button>
+      <button class="mode-pill" type="button" data-mode="table" onclick="setMode('table')">Бронь столу</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <form class="form-grid" id="orderForm" onsubmit="submitOrder(event)">
+      <input class="field" id="fName" type="text" placeholder="Ваше ім'я" required>
+      <input class="field" id="fPhone" type="tel" placeholder="Телефон (+380...)" required>
+      <input class="field" id="fAddr" type="text" placeholder="Адреса доставки по Дубну (або к-сть гостей)">
+      <textarea class="field" id="fNote" rows="2" placeholder="Коментар до замовлення чи час візиту"></textarea>
+    </form>
+
+    <div class="ok-box" id="okBox" style="display:none"></div>
+  </div>
+  <div class="drawer-foot">
+    <div class="total-line">
+      <span>Разом:</span>
+      <span id="cartTotal">0 ₴</span>
+    </div>
+    <button class="btn-primary" style="width:100%; justify-content:center;" type="submit" form="orderForm">
+      Надіслати замовлення
+    </button>
+  </div>
+</aside>
+
+<script>
+  const DISHES = [
+    { cat: 'first', name: 'Борщ з пампушками', wt: '350 г', price: 145, desc: 'На реберцях зі сметаною, часниковими пампушками та салом.' },
+    { cat: 'first', name: 'Бограч по-закарпатськи', wt: '350 г', price: 175, desc: 'Густий м\'ясний суп з паприкою, копченостями та овочами.' },
+    { cat: 'first', name: 'Солянка м\'ясна збірна', wt: '350 г', price: 165, desc: 'Кілька видів м\'яса, оливки, лимон та сметана.' },
+    { cat: 'first', name: 'Курячий бульйон з локшиною', wt: '300 г', price: 110, desc: 'Домашній бульйон з курячим філе, зеленню та яйцем.' },
+
+    { cat: 'varenyky', name: 'Вареники з картоплею та шкварками', wt: '280 г', price: 140, desc: 'Ручна ліпка, карамелізована цибуля та сметана.' },
+    { cat: 'varenyky', name: 'Вареники з м\'ясом', wt: '280 г', price: 165, desc: 'Соковита м\'ясна начинка з маслом та шкварками.' },
+    { cat: 'varenyky', name: 'Деруни по-домашньому зі сметаною', wt: '250 г', price: 135, desc: 'Хрусткі картопляні деруни з густою сметаною.' },
+    { cat: 'varenyky', name: 'Деруни в горщику з грибами', wt: '320 г', price: 185, desc: 'Запечені під вершково-грибним соусом та сиром.' },
+
+    { cat: 'grill', name: 'Мангал-асорті на компанію', wt: '900 г', price: 460, desc: 'Шашлик зі свинної шиї, ребра на вугіллі, овочі-гриль, аджика.' },
+    { cat: 'grill', name: 'Шашлик зі свинної шиї', wt: '250 г', price: 220, desc: 'З маринованою цибулею, лавашем та соусом.' },
+    { cat: 'grill', name: 'Свинні реберця в медовій глазурі', wt: '350 г', price: 265, desc: 'Томлені й доведені на мангалі до рум\'яної скоринки.' },
+    { cat: 'grill', name: 'Котлета по-київськи з пюре', wt: '320 г', price: 195, desc: 'Хрустка паніровка з вершковим маслом і зеленню всередині.' },
+
+    { cat: 'salads', name: 'Салат з теплим курячим філе', wt: '250 г', price: 165, desc: 'Мікс салату, чері, сухарики та гірчично-медова заправка.' },
+    { cat: 'salads', name: 'Українська нарізка «Під чарочку»', wt: '300 г', price: 180, desc: 'Сало, буженина, квашені огірочки, грінки з часником та хрін.' },
+    { cat: 'salads', name: 'Оселедець з молодою картоплею', wt: '260 г', price: 150, desc: 'Маринована цибуля, духмяна олія та кріп.' },
+    { cat: 'salads', name: 'Салат «Грецький» класичний', wt: '240 г', price: 145, desc: 'Свіжі овочі, сир фета, оливки та орегано.' },
+
+    { cat: 'drinks', name: 'Узвар із сухофруктів', wt: '1 л', price: 95, desc: 'Насичений домашній узвар з яблук, груш та чорносливу.' },
+    { cat: 'drinks', name: 'Морс журавлиновий', wt: '1 л', price: 110, desc: 'Освіжаючий ягідний напій власного приготування.' },
+  ];
+
+  let activeCat = 'all';
+  let mode = 'delivery';
+  const cart = new Map();
+
+  function renderMenu() {
+    const grid = document.getElementById('menuGrid');
+    const list = activeCat === 'all' ? DISHES : DISHES.filter(d => d.cat === activeCat);
+    grid.innerHTML = list.map(d => `
+      <article class="dish">
+        <div class="dish-info">
+          <h4>${d.name}</h4>
+          <span class="dish-wt">${d.wt}</span>
+          <p>${d.desc}</p>
+        </div>
+        <div class="dish-right">
+          <span class="dish-price">${d.price} ₴</span>
+          <button class="btn-add" type="button" onclick="addDish('${d.name.replace(/'/g, "\\'")}', ${d.price})">+ Додати</button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  document.getElementById('menuTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    activeCat = btn.dataset.cat;
+    renderMenu();
+  });
+
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('is-open');
+  });
+
+  function addDish(name, price) {
+    const cur = cart.get(name) || { name, price, qty: 0 };
+    cur.qty += 1;
+    cart.set(name, cur);
+    updateCartUI();
+  }
+
+  function chQty(name, delta) {
+    const cur = cart.get(name);
+    if (!cur) return;
+    cur.qty += delta;
+    if (cur.qty <= 0) cart.delete(name);
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    let total = 0, count = 0;
+    const rows = [];
+    cart.forEach(item => {
+      total += item.price * item.qty;
+      count += item.qty;
+      rows.push(`
+        <div class="cart-row">
+          <div>
+            <strong>${item.name}</strong>
+            <span>${item.price * item.qty} ₴</span>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" onclick="chQty('${item.name.replace(/'/g, "\\'")}', -1)">−</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="chQty('${item.name.replace(/'/g, "\\'")}', 1)">+</button>
+          </div>
+        </div>
+      `);
+    });
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = total + ' ₴';
+    document.getElementById('cartItems').innerHTML = rows.length
+      ? rows.join('')
+      : '<div class="empty-cart">Кошик порожній — додайте страви з меню або забронюйте столик нижче.</div>';
+  }
+
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll('.mode-pill').forEach(p => p.classList.toggle('is-active', p.dataset.mode === m));
+    const addr = document.getElementById('fAddr');
+    if (m === 'delivery') addr.placeholder = 'Адреса доставки по Дубну';
+    else if (m === 'pickup') addr.placeholder = 'На котру годину заберете (Грушевського, 184)';
+    else addr.placeholder = 'Кількість гостей та бажаний час';
+  }
+
+  function openDrawer(m) {
+    if (m) setMode(m);
+    document.getElementById('backdrop').classList.add('is-open');
+    document.getElementById('drawer').classList.add('is-open');
+    document.getElementById('drawer').setAttribute('aria-hidden', 'false');
+  }
+  function closeDrawer() {
+    document.getElementById('backdrop').classList.remove('is-open');
+    document.getElementById('drawer').classList.remove('is-open');
+    document.getElementById('drawer').setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('openCartBtn').addEventListener('click', () => openDrawer());
+
+  function submitOrder(e) {
+    e.preventDefault();
+    const modeLabel = { delivery: 'Доставка', pickup: 'Самовивіз', table: 'Бронь столу' }[mode];
+    const items = [];
+    let total = 0;
+    cart.forEach(i => { items.push(`• ${i.name} × ${i.qty} = ${i.price * i.qty} ₴`); total += i.price * i.qty; });
+    const msg = [
+      `Нова заявка — Ресторан «Тарас Бульба»`,
+      `Тип: ${modeLabel}`,
+      `Ім'я: ${document.getElementById('fName').value}`,
+      `Телефон: ${document.getElementById('fPhone').value}`,
+      document.getElementById('fAddr').value ? `Деталі: ${document.getElementById('fAddr').value}` : '',
+      document.getElementById('fNote').value ? `Коментар: ${document.getElementById('fNote').value}` : '',
+      items.length ? `\nСтрави:\n${items.join('\n')}\nРазом: ${total} ₴` : ''
+    ].filter(Boolean).join('\n');
+
+    const box = document.getElementById('okBox');
+    box.style.display = 'block';
+    box.innerHTML = `<strong>Демо-макет:</strong> ось так заявка миттєво приходить вам у Telegram:<pre>${msg}</pre>`;
+  }
+
+  renderMenu();
+  updateCartUI();
+</script>
+</body>
+</html>
