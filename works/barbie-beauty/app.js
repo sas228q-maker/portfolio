@@ -290,6 +290,7 @@
 
   var lb = document.getElementById("lightbox");
   var lbImg = lb ? lb.querySelector("img") : null;
+  var lbVid = lb ? lb.querySelector(".lb-video") : null;
   var lbCap = lb ? lb.querySelector("figcaption") : null;
   var lbCnt = lb ? lb.querySelector(".lb-cnt") : null;
   var lbClose = lb ? lb.querySelector(".lb-close") : null;
@@ -306,11 +307,26 @@
     if (!lb || !lbImg || !list.length) return;
     lbIdx = (idx + list.length) % list.length;
     var card = list[lbIdx];
-    var img = card.querySelector("img");
-    var vid = card.querySelector("video");
-    if (!img && !vid) return;
-    lbImg.src = img ? (img.currentSrc || img.src) : vid.getAttribute("poster");
-    lbImg.alt = img ? img.alt : (card.getAttribute("data-caption") || "Barbie Beauty");
+    var vSrc = card.getAttribute("data-video");
+    if (vSrc && lbVid) {
+      lbImg.hidden = true;
+      lbImg.removeAttribute("src");
+      lbVid.hidden = false;
+      lbVid.src = vSrc;
+      lbVid.play().catch(function () {});
+    } else {
+      if (lbVid) {
+        lbVid.pause();
+        lbVid.removeAttribute("src");
+        lbVid.load();
+        lbVid.hidden = true;
+      }
+      var img = card.querySelector("img");
+      if (!img) return;
+      lbImg.hidden = false;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+    }
     if (lbCap) lbCap.textContent = card.getAttribute("data-caption") || "";
     if (lbCnt) lbCnt.textContent = (lbIdx + 1) + " / " + list.length;
     lb.hidden = false;
@@ -319,6 +335,12 @@
 
   function closeLightbox() {
     if (!lb) return;
+    if (lbVid) {
+      lbVid.pause();
+      lbVid.removeAttribute("src");
+      lbVid.load();
+      lbVid.hidden = true;
+    }
     lb.hidden = true;
     document.body.style.overflow = "";
   }

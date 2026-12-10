@@ -861,6 +861,47 @@ h1, h2, h3 { text-wrap: balance; }
   transform: translateY(-4px);
   box-shadow: 0 20px 44px -20px rgba(255, 46, 136, .7);
 }
+.gal-card--vid { cursor: pointer; }
+.vid-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: rgba(11, 9, 16, .68);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 79, 163, .85);
+  box-shadow: 0 10px 28px rgba(255, 46, 136, .45);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform .22s ease, background .22s ease;
+}
+.vid-play svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  margin-left: 3px;
+}
+.gal-card--vid:hover .vid-play {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--hot);
+}
+.lb-fig video.lb-video {
+  max-width: 90vw;
+  max-height: 78vh;
+  border-radius: 14px;
+  background: #000;
+  display: block;
+}
+.lb-fig video.lb-video[hidden],
+.lb-fig img[hidden] {
+  display: none;
+}
+
 .gal-card img,
 .gal-card video {
   width: 100%;
