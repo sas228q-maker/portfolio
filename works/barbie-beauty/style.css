@@ -1970,20 +1970,19 @@ a.contact-item:hover {
 .masters {
   padding: 36px 0 18px;
 }
+/* Карточка мастера: большое фото сверху, подпись снизу.
+   Раньше фото было 88x112 в узкой полоске — лица не видно. */
 .masters-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
 }
 .master-card {
-  flex: 1 1 300px;
-  max-width: 380px;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
   background: rgba(255, 255, 255, .04);
   border: 1px solid rgba(255, 79, 163, .22);
   border-radius: 18px;
@@ -1995,23 +1994,26 @@ a.contact-item:hover {
   background: rgba(255, 79, 163, .08);
 }
 .master-photo {
-  width: 88px;
-  height: 112px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   flex-shrink: 0;
-  border-radius: 12px;
   overflow: hidden;
   background: #140f1a;
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
 }
 .master-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center 10%;
   display: block;
+  transition: transform .5s cubic-bezier(.22, .61, .36, 1);
 }
+.master-card:hover .master-photo img { transform: scale(1.05); }
 .master-info {
   min-width: 0;
+  padding: 15px 17px 17px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -2062,4 +2064,16 @@ a.contact-item:hover {
     max-width: 310px;
     scroll-snap-align: start;
   }
+}
+
+
+/* ── мастера: адаптив под крупные фото */
+@media (max-width: 860px) {
+  .masters-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .master-info { padding: 13px 14px 15px; }
+  .master-info h3 { font-size: 17px; }
+}
+@media (max-width: 560px) {
+  .masters-grid { grid-template-columns: 1fr; }
+  .master-photo { aspect-ratio: 3 / 4; }
 }
