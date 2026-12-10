@@ -1866,116 +1866,86 @@ a.contact-item:hover {
 }
 .pr li:hover i { color: var(--hot-2); }
 
-/* ───────────────────────── НАШІ МАЙСТРИ */
+/* ───────────────────────── НАШІ МАЙСТРИ (компактний ряд) */
 .masters {
-  padding: 68px 0 32px;
+  padding: 36px 0 18px;
 }
 .masters-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 18px;
-  margin-top: 26px;
+  gap: 14px;
+  margin-top: 20px;
 }
 .master-card {
-  position: relative;
-  flex: 0 1 300px;
-  width: 100%;
-  aspect-ratio: 4 / 5;
+  flex: 1 1 300px;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: rgba(255, 255, 255, .04);
   border: 1px solid rgba(255, 79, 163, .22);
-  border-radius: 22px;
-  overflow: hidden;
-  background: #140f1a;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .42);
-  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  border-radius: 18px;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease;
 }
 .master-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-3px);
   border-color: var(--hot);
-  box-shadow: 0 24px 48px rgba(255, 79, 163, .18);
+  background: rgba(255, 79, 163, .08);
 }
 .master-photo {
-  position: absolute;
-  inset: 0;
+  width: 88px;
+  height: 112px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #140f1a;
+  border: 1px solid rgba(255, 255, 255, .1);
 }
 .master-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 15%;
   display: block;
-  transition: transform .5s ease;
-}
-.master-card:hover .master-photo img {
-  transform: scale(1.04);
-}
-.master-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(11, 9, 16, .08) 0%, rgba(11, 9, 16, .22) 48%, rgba(11, 9, 16, .92) 100%);
-}
-.master-num {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(11, 9, 16, .65);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 79, 163, .38);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: var(--hot-2);
 }
 .master-info {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  padding: 18px 20px 20px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
 }
 .master-role {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 79, 163, .18);
-  border: 1px solid rgba(255, 79, 163, .35);
   font-size: 11.5px;
   font-weight: 600;
-  color: #ffd1e8;
+  color: var(--hot-2);
+  letter-spacing: .02em;
 }
 .master-info h3 {
-  margin: 2px 0 6px;
-  font-size: 24px;
+  margin: 0;
+  font-size: 19px;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.1;
   color: #fff;
 }
 .master-pick {
+  margin-top: 4px;
   display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
+  padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(255, 79, 163, .16);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 79, 163, .14);
   border: 1px solid var(--hot);
   color: #fff;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  transition: background .2s ease, transform .15s ease;
+  transition: background .2s ease;
 }
 .master-pick:hover {
   background: var(--hot);
-  transform: translateX(2px);
 }
 @media (max-width: 720px) {
   .masters-grid {
@@ -1983,13 +1953,13 @@ a.contact-item:hover {
     justify-content: flex-start;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 6px;
+    padding-bottom: 4px;
     scrollbar-width: none;
   }
   .masters-grid::-webkit-scrollbar { display: none; }
   .master-card {
-    flex: 0 0 76vw;
-    max-width: 290px;
+    flex: 0 0 80vw;
+    max-width: 310px;
     scroll-snap-align: start;
   }
 }
