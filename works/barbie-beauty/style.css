@@ -861,10 +861,12 @@ h1, h2, h3 { text-wrap: balance; }
   transform: translateY(-4px);
   box-shadow: 0 20px 44px -20px rgba(255, 46, 136, .7);
 }
-.gal-card img {
+.gal-card img,
+.gal-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform .55s var(--ease), filter .4s ease;
 }
 .gal-card:hover img { transform: scale(1.05); }

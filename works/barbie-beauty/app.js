@@ -307,9 +307,10 @@
     lbIdx = (idx + list.length) % list.length;
     var card = list[lbIdx];
     var img = card.querySelector("img");
-    if (!img) return;
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt;
+    var vid = card.querySelector("video");
+    if (!img && !vid) return;
+    lbImg.src = img ? (img.currentSrc || img.src) : vid.getAttribute("poster");
+    lbImg.alt = img ? img.alt : (card.getAttribute("data-caption") || "Barbie Beauty");
     if (lbCap) lbCap.textContent = card.getAttribute("data-caption") || "";
     if (lbCnt) lbCnt.textContent = (lbIdx + 1) + " / " + list.length;
     lb.hidden = false;
