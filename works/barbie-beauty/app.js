@@ -274,6 +274,20 @@
     });
   });
 
+  var galPrev = document.querySelector(".gal-arrow--prev");
+  var galNext = document.querySelector(".gal-arrow--next");
+  if (galStrip && galPrev && galNext) {
+    var scrollStep = function () {
+      return Math.max(260, Math.round(galStrip.clientWidth * 0.78));
+    };
+    galPrev.addEventListener("click", function () {
+      galStrip.scrollBy({ left: -scrollStep(), behavior: "smooth" });
+    });
+    galNext.addEventListener("click", function () {
+      galStrip.scrollBy({ left: scrollStep(), behavior: "smooth" });
+    });
+  }
+
   var lb = document.getElementById("lightbox");
   var lbImg = lb ? lb.querySelector("img") : null;
   var lbCap = lb ? lb.querySelector("figcaption") : null;

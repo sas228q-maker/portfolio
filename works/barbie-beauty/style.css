@@ -780,46 +780,86 @@ h1, h2, h3 { text-wrap: balance; }
 .gal {
   padding: 56px 0;
   border-top: 1px solid var(--line);
-  background: var(--bg-2);
+  background: radial-gradient(80% 50% at 50% 0%, rgba(255, 46, 136, .08), transparent 65%), var(--bg-2);
+}
+.gal .wrap {
+  max-width: 1380px;
 }
 .gal-hd {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .gal-sub {
   font-size: 14.5px;
   color: var(--ink-2);
-  max-width: 48ch;
+  max-width: 52ch;
 }
+.gal-tab i {
+  font-style: normal;
+  opacity: .72;
+  margin-left: 4px;
+  font-size: 11.5px;
+}
+.gal-stage {
+  position: relative;
+}
+.gal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 79, 163, .45);
+  background: rgba(11, 9, 16, .78);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .15s ease;
+}
+.gal-arrow:hover {
+  background: var(--hot);
+  border-color: var(--hot);
+  transform: translateY(-50%) scale(1.06);
+}
+.gal-arrow--prev { left: 10px; }
+.gal-arrow--next { right: 10px; }
 
-/* На телефоні — горизонтальна карусель зі snap */
+/* Горизонтальна карусель зі snap */
 .gal-strip {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-bottom: 8px;
+  scroll-behavior: smooth;
+  padding: 4px 2px 10px;
   scrollbar-width: none;
 }
 .gal-strip::-webkit-scrollbar { display: none; }
 
 .gal-card {
   position: relative;
-  flex: 0 0 74%;
+  flex: 0 0 76%;
   scroll-snap-align: start;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 79, 163, .18);
   background: var(--bg-3);
   cursor: zoom-in;
   transition: border-color .25s ease, transform .25s var(--ease), box-shadow .3s ease;
 }
 .gal-card:hover {
-  border-color: rgba(255, 46, 136, .6);
-  box-shadow: 0 18px 40px -22px rgba(255, 46, 136, .65);
+  border-color: rgba(255, 46, 136, .72);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -20px rgba(255, 46, 136, .7);
 }
 .gal-card img {
   width: 100%;
@@ -1709,12 +1749,13 @@ a.contact-item:hover {
     justify-content: space-between;
   }
   .gal-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-    overflow: visible;
   }
-  .gal-card { flex: none; }
+  .gal-card {
+    flex: 0 0 calc((100% - 48px) / 4);
+  }
+  .gal-arrow--prev { left: -18px; }
+  .gal-arrow--next { right: -18px; }
 
   .rev-hd {
     flex-direction: row;
