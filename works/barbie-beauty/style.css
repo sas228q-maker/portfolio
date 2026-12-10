@@ -2077,3 +2077,59 @@ a.contact-item:hover {
   .masters-grid { grid-template-columns: 1fr; }
   .master-photo { aspect-ratio: 3 / 4; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   МОБИЛЬНЫЙ ГЕРОЙ: фото отдельным блоком сверху, текст под ним.
+   Раньше фото уходило под текст и на экране оставался только лоб.
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 720px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 0 0 38px;
+    align-items: initial;
+  }
+  .hero-bg {
+    position: relative;
+    inset: auto;
+    height: 56vh;
+    height: 56svh;
+    min-height: 330px;
+    max-height: 540px;
+  }
+  .hero-bg picture,
+  .hero-bg img {
+    object-position: 50% 16%;
+  }
+  .hero-bg::after {
+    background: linear-gradient(180deg,
+      rgba(11, 9, 16, .38) 0%,
+      rgba(11, 9, 16, .04) 24%,
+      rgba(11, 9, 16, .48) 64%,
+      var(--bg) 100%);
+  }
+  .hero-ring { display: none; }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 26px; }
+  .hero-tx { max-width: none; }
+
+  /* ── мастера: свайп-карусель, а не три фото столбиком ── */
+  .masters { overflow-x: clip; }
+  .masters-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -18px;
+    padding: 0 18px 12px;
+    scrollbar-width: none;
+  }
+  .masters-grid::-webkit-scrollbar { display: none; }
+  .master-card {
+    flex: 0 0 76%;
+    scroll-snap-align: center;
+  }
+  .master-photo { aspect-ratio: 4 / 5; }
+}
