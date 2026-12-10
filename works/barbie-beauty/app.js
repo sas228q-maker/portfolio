@@ -371,6 +371,8 @@
   var revPrev = document.querySelector(".rev-arrow--prev");
   var revNext = document.querySelector(".rev-arrow--next");
   var gmapsUrl = "https://www.google.com/maps/place/Barbie+beauty/data=!4m7!3m6!1s0x472f9dbf8cca3af3:0x9f88e9499ed58a12!8m2!3d50.4177265!4d25.7396978!16s%2Fg%2F11y1xm83k6!19sChIJ8zrKjL-dL0cREorVnknpiJ8?authuser=0&hl=uk";
+  var igUrl = "https://www.instagram.com/barbie_beauty_dubno/";
+  var igSvg = '<svg class="rev-ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
 
   if (revGrid) {
     // Додаємо зірки та посилання Google у кожну картку для режиму «Як у Google»
@@ -389,11 +391,21 @@
         });
         card.appendChild(btn);
       }
-      var meta = document.createElement("div");
-      meta.className = "rev-g-meta";
-      meta.innerHTML = '<span class="rev-g-stars">' + starSvg + starSvg + starSvg + starSvg + starSvg + '</span>' +
-        '<a class="rev-g-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">' + gSvg + '<span>Відгук у Google ↗</span></a>';
-      card.appendChild(meta);
+      // мета-строка зависит от источника: из Instagram не может быть ссылки на Google
+      if (card.getAttribute("data-src") === "instagram") {
+        var igMeta = document.createElement("div");
+        igMeta.className = "rev-ig-meta";
+        igMeta.innerHTML = '<span class="rev-ig-tag">Instagram</span>' +
+          '<a class="rev-ig-link" href="' + igUrl + '" target="_blank" rel="noopener">' + igSvg +
+          '<span>Відгук в Instagram ↗</span></a>';
+        card.appendChild(igMeta);
+      } else {
+        var meta = document.createElement("div");
+        meta.className = "rev-g-meta";
+        meta.innerHTML = '<span class="rev-g-stars">' + starSvg + starSvg + starSvg + starSvg + starSvg + '</span>' +
+          '<a class="rev-g-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">' + gSvg + '<span>Відгук у Google ↗</span></a>';
+        card.appendChild(meta);
+      }
     });
 
     function syncRevControls() {
@@ -419,6 +431,28 @@
         revGrid.scrollBy({ left: step, behavior: "smooth" });
       });
     }
+    // ── вкладки источников отзывов (Google / Instagram)
+    var revTabs = document.querySelectorAll("[data-rev-tab]");
+    function applyRevTab(src) {
+      revGrid.querySelectorAll(".rev-card").forEach(function (card) {
+        var match = card.getAttribute("data-src") === src;
+        card.hidden = !match;
+        if (match) card.classList.add("in");
+      });
+      revTabs.forEach(function (t) {
+        var on = t.getAttribute("data-rev-tab") === src;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      revGrid.scrollLeft = 0;
+      syncRevControls();
+    }
+    revTabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        applyRevTab(t.getAttribute("data-rev-tab"));
+      });
+    });
+    if (revTabs.length) applyRevTab("google");
   }
 
   // ───────────────────────── ВІДПРАВКА ЗАЯВОК У TELEGRAM
