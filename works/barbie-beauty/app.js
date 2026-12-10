@@ -105,6 +105,24 @@
     });
   });
 
+  document.querySelectorAll("[data-master-pick]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var val = el.getAttribute("data-master-pick");
+      setBookMode("booking");
+      var mCs = document.querySelector('[data-cselect="master"]');
+      if (mCs && val) {
+        var inp = mCs.querySelector('input[name="master"]');
+        var valEl = mCs.querySelector(".cselect-val");
+        var opt = mCs.querySelector('.cselect-opt[data-val="' + val + '"]');
+        if (inp) inp.value = val;
+        if (valEl) valEl.textContent = val;
+        mCs.querySelectorAll(".cselect-opt").forEach(function (o) {
+          o.classList.toggle("is-selected", o === opt);
+        });
+      }
+    });
+  });
+
   // ───────────────────────── КАСТОМНІ ДРОПДАУНИ (послуга, майстер, дата, час)
   var dateCs = document.querySelector('[data-cselect="date"]');
   if (dateCs) {
