@@ -1866,14 +1866,11 @@ a.contact-item:hover {
 /* Фільтри галереї */
 .gal-tabs {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
   padding-bottom: 4px;
   margin-bottom: 20px;
 }
-.gal-tabs::-webkit-scrollbar { display: none; }
 .gal-tab {
   flex: none;
   padding: 8px 15px;
@@ -1886,6 +1883,25 @@ a.contact-item:hover {
   font-weight: 600;
   cursor: pointer;
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+@media (max-width: 720px) {
+  .gal-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .gal-tab {
+    width: 100%;
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gal-tab:first-child {
+    grid-column: 1 / -1;
+  }
 }
 .gal-tab:hover { border-color: var(--line-2); color: var(--ink); }
 .gal-tab.is-active {
