@@ -505,6 +505,37 @@
 
   function send(form, kind, done) {
     var text = buildText(form, kind);
+    var payload = {
+      kind: kind,
+      name: field(form, "name"),
+      phone: field(form, "phone"),
+      company: field(form, "company"),
+      service: field(form, "service"),
+      master: field(form, "master"),
+      date: field(form, "date"),
+      time: field(form, "time")
+    };
+
+    // режим Cloudflare Pages: заявку принимает серверная функция,
+    // токен бота в браузер не попадает
+    if (cfg.endpoint) {
+      fetch(cfg.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) {
+          return r.json().then(function (j) { return j || {}; }).catch(function () { return {}; });
+        })
+        .then(function (j) {
+          if (j.ok) done(true);
+          else done(false, j.error || "Не вдалося надіслати");
+        })
+        .catch(function () { done(false, "Немає звʼязку, спробуйте ще"); });
+      return;
+    }
+
+    // прямой режим (GitHub Pages): токен лежит в lead-config.js
     if (!cfg.token || !cfg.chat) {
       done(false, "Не налаштовано прийом заявок");
       return;
