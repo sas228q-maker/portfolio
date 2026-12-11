@@ -1864,18 +1864,7 @@ a.contact-item:hover {
   .rv { opacity: 1; transform: none; }
 }
 
-/* Тимчасова водянка для демо-стенду (прибрати при перенесенні на бойовий домен) */
-.demo-wm {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  user-select: none;
-  opacity: .14;
-  background-repeat: repeat;
-  background-size: 260px 200px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200'%3E%3Cg transform='rotate(-24 130 100)' fill='%23FF55A1' font-family='Arial,sans-serif' font-weight='700' font-size='15' letter-spacing='1.8'%3E%3Ctext x='14' y='92'%3E%D0%A2%D0%95%D0%A1%D0%A2-%D0%A1%D0%A2%D0%95%D0%9D%D0%94 %C2%B7 @Sanik9991%3C/text%3E%3Ctext x='54' y='124' fill='%23ffffff' font-size='12'%3EPREVIEW ONLY%3C/text%3E%3C/g%3E%3C/svg%3E");
-}
+/* водяной знак снят для боевого домена */
 
 /* Клікабельні чіпи послуг на титулці */
 .hero-chips {
@@ -2218,3 +2207,123 @@ a.contact-item:hover {
 @media (max-width: 620px) {
   .rev-tab { padding: 8px 14px; font-size: 13px; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ШАПКА СЕКЦИИ (.sec-hd) — раньше класса вообще не было в CSS,
+   из-за этого блок «Наші майстри» выпадал из общего стиля:
+   другой шрифт, без капса, кикер без трекинга.
+   ═══════════════════════════════════════════════════════════ */
+.sec-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 26px;
+}
+.sec-hd-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sec-hd h2 {
+  font-family: var(--disp);
+  font-size: clamp(32px, 8vw, 52px);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+  text-wrap: balance;
+}
+.sec-hd h2 span { color: var(--hot); }
+.sec-note {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .sec-hd { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sec-note { font-size: 14px; }
+}
+
+/* ─────────────────────── ПАКЕТ УСЛУГ (мультивыбор в форме записи) */
+.cselect-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.cselect-chips[hidden] { display: none; }
+.svc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 46, 136, .13);
+  border: 1px solid rgba(255, 46, 136, .42);
+  font-size: 12.5px;
+  line-height: 1.2;
+  color: var(--ink);
+  max-width: 100%;
+}
+.svc-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+.svc-chip button {
+  flex: 0 0 auto;
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  color: var(--hot);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.svc-chip button:hover { background: var(--hot); color: #12070f; }
+.svc-chip button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.cselect[data-multi] .cselect-opt.is-selected::after {
+  content: "✓";
+  margin-left: auto;
+  color: var(--hot);
+  font-weight: 700;
+}
+.cselect[data-multi] .cselect-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cselect-hint {
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* кнопка закрытия списка при мультивыборе */
+.cselect-done {
+  position: sticky;
+  bottom: 0;
+  margin-top: 4px;
+  padding: 11px 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--hot);
+  background: linear-gradient(180deg, rgba(20,16,24,.92), rgba(20,16,24,.99));
+  border-top: 1px solid rgba(255,46,136,.28);
+  cursor: pointer;
+}
+.cselect-done:hover { color: #fff; background: rgba(255,46,136,.18); }
+.cselect-done:focus-visible { outline: 2px solid var(--hot); outline-offset: -2px; }
