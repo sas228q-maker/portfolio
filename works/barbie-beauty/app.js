@@ -642,8 +642,10 @@
       return;
     }
 
-    // прямой режим (GitHub Pages): токен лежит в lead-config.js
+    // прямой режим (GitHub Pages): токена в портфолио больше нет
     if (!cfg.token || !cfg.chat) {
+      // демо-режим: показываем «Дякуємо», никуда не отправляем
+      if (cfg.demo) { setTimeout(function () { done(true); }, 320); return; }
       done(false, "Не налаштовано прийом заявок");
       return;
     }

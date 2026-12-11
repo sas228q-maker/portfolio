@@ -150,7 +150,12 @@
   function sendToTelegram(form, formName, onDone) {
     var cfg = window.SH_LEAD;
     var text = leadText(form, formName);
-    if (!cfg || !cfg.token || !cfg.chat) { onDone(false, "not-configured", text); return; }
+    if (!cfg || !cfg.token || !cfg.chat) {
+      // демо-режим: витрина портфолио, заявка никуда не уходит
+      if (cfg && cfg.demo) { setTimeout(function () { onDone(true, "", text); }, 320); return; }
+      onDone(false, "not-configured", text);
+      return;
+    }
     var body = new URLSearchParams({
       chat_id: cfg.chat, text: text, parse_mode: "HTML", disable_web_page_preview: "true"
     });
