@@ -616,6 +616,7 @@
       name: field(form, "name"),
       phone: field(form, "phone"),
       company: field(form, "company"),
+      comment: field(form, "comment"),
       service: field(form, "service"),
       services: selectedServiceLabels(),
       master: field(form, "master"),
@@ -642,10 +643,8 @@
       return;
     }
 
-    // прямой режим (GitHub Pages): токена в портфолио больше нет
+    // прямой режим (GitHub Pages): токен лежит в lead-config.js
     if (!cfg.token || !cfg.chat) {
-      // демо-режим: показываем «Дякуємо», никуда не отправляем
-      if (cfg.demo) { setTimeout(function () { done(true); }, 320); return; }
       done(false, "Не налаштовано прийом заявок");
       return;
     }
